@@ -756,6 +756,9 @@
       <button class="nav-item" onclick="nav('book')" id="nav-book">
         <span class="nav-emoji">📖</span> Ном
       </button>
+      <button class="nav-item" onclick="nav('courses')" id="nav-courses">
+        <span class="nav-emoji">🎓</span> Сургалт
+      </button>
       <button class="nav-item" onclick="nav('appointments')" id="nav-appointments">
         <span class="nav-emoji">📅</span> Цаг захиалгууд
         <span class="badge hidden" id="badge-appointments">0</span>
@@ -1049,6 +1052,7 @@ const PAGE_TITLES = {
   dashboard:    'Хяналтын самбар',
   articles:     'Нийтлэлүүд',
   book:         'Ном',
+  courses:      'Сургалт',
   appointments: 'Цаг захиалгууд',
   messages:     'Захиааны ирсэн',
   stories:      'Ирсэн түүхүүд',
@@ -1064,7 +1068,7 @@ function nav(page) {
   document.getElementById('topbarActions').innerHTML = '';
   document.getElementById('pageContent').innerHTML = '<div class="spinner-wrap"><div class="spinner"></div></div>';
 
-  const pages = { dashboard, articles, book: bookAdmin, appointments, messages, stories, subscribers, users };
+  const pages = { dashboard, articles, book: bookAdmin, courses: coursesAdmin, appointments, messages, stories, subscribers, users };
   if (pages[page]) pages[page]();
 }
 
@@ -1208,13 +1212,15 @@ function renderArticlesPage() {
 function openArticleForm(id) {
   const a = id ? articlesData.find(x => x.id === id) : null;
   const title = a ? 'Нийтлэл засах' : 'Нийтлэл нэмэх';
+  const currentCat = a?.category === 'Таны түүх' ? 'Уншигчдын түүх' : (a?.category || 'Амьдралын түүх');
+  const catOptions = ['Амьдралын түүх','Өдрийн тэмдэглэл','Аяллын тэмдэглэл','Бичих тухай','Уншигчдын түүх']
+    .map(c => '<option' + (currentCat === c ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
 
   const body = `
     <div class="form-group"><label>Гарчиг</label>
       <input type="text" id="af-title" value="${esc(a?.title || '')}" /></div>
     <div class="form-group"><label>Ангилал</label>
-      <input type="text" id="af-category" value="${esc(a?.category || '')}" placeholder="Таны түүх" />
-      <p style="font-size:.8rem;color:#8a6848;margin-top:6px">Уншигчийн найруулсан түүхийг «Таны түүх» гэж бичвэл нүүрэнд тусдаа хэсэгт гарна.</p></div>
+      <select id="af-category">${catOptions}</select></div>
     <div class="form-group"><label>Бүлэг</label>
       <input type="text" id="af-chapter" value="${esc(a?.chapter || '')}" /></div>
     <div class="form-group"><label>Товч тайлбар</label>
@@ -1686,6 +1692,89 @@ async function deleteMessage(id) {
   } catch (e) {
     toast('Алдаа: ' + e.message, 'error');
   }
+}
+
+/* =====================================================
+   PAGE: COURSES / LINKS
+   ===================================================== */
+const AFFILIATE_DEFAULTS = [
+  { id: 'online-business-mongolia', title: 'Online Business Mongolia' },
+  { id: 'samply-manifest-academy', title: 'Samply Manifest Academy' },
+  { id: 'dwa', title: 'DWA – Digital World Academy' }
+];
+
+async function coursesAdmin() {
+  const pc = document.getElementById('pageContent');
+  let ig = '';
+  const saved = {};
+  let waitRows = [];
+  try {
+    const contact = await db.collection('site').doc('contact').get();
+    if (contact.exists) ig = contact.data().instagram || '';
+  } catch (e) { /* rules may not be deployed yet */ }
+  try {
+    const snap = await db.collection('affiliates').get();
+    snap.docs.forEach(d => { saved[d.id] = d.data(); });
+  } catch (e) { /* ignore */ }
+  try {
+    const snap = await db.collection('waitlist').orderBy('createdAt','desc').get();
+    waitRows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { /* ignore */ }
+
+  const forms = AFFILIATE_DEFAULTS.map(item => {
+    const row = saved[item.id] || {};
+    return `<div class="section-card" style="margin-bottom:14px">
+      <div class="section-header"><h3>${esc(item.title)}</h3></div>
+      <div class="form-group"><label>Товч тайлбар</label>
+        <input type="text" id="aff-desc-${item.id}" value="${esc(row.description || '')}" /></div>
+      <div class="form-group"><label>Холбоос</label>
+        <input type="url" id="aff-url-${item.id}" value="${esc(row.url || '')}" placeholder="https://" /></div>
+      <button class="btn btn-primary" onclick="saveAffiliate('${item.id}')">Хадгалах</button>
+    </div>`;
+  }).join('');
+
+  pc.innerHTML = `
+    <div class="section-card" style="margin-bottom:18px">
+      <div class="section-header"><h3>Instagram</h3></div>
+      <p style="font-size:.9rem;color:#6b5344;margin-bottom:12px">Холбоос хоосон бол сайт дээр гарахгүй.</p>
+      <div class="form-group"><label>Холбоос</label>
+        <input type="url" id="igUrl" value="${esc(ig)}" placeholder="https://" /></div>
+      <button class="btn btn-primary" onclick="saveInstagram()">Хадгалах</button>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;color:var(--w5);margin:8px 0 12px">Холбоосууд</h3>
+    ${forms}
+    <div class="section-card">
+      <div class="section-header"><h3>Хүлээлгийн жагсаалт</h3></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>И-мэйл</th><th>Сургалт</th><th>Огноо</th></tr></thead>
+          <tbody>
+            ${waitRows.length ? waitRows.map(w => `<tr><td>${esc(w.email || '')}</td><td>${esc(w.course || '')}</td><td>${fmtDate(w.createdAt)}</td></tr>`).join('') : '<tr><td colspan="3"><div class="empty-state">Хоосон</div></td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+async function saveInstagram() {
+  const instagram = document.getElementById('igUrl').value.trim();
+  if (instagram && !/^https?:\/\//i.test(instagram)) { toast('Холбоос http эсвэл https байх ёстой.', 'error'); return; }
+  try {
+    await db.collection('site').doc('contact').set({ instagram }, { merge: true });
+    toast('Хадгалагдлаа.', 'success');
+  } catch (e) { toast('Алдаа: ' + e.message, 'error'); }
+}
+
+async function saveAffiliate(id) {
+  const item = AFFILIATE_DEFAULTS.find(x => x.id === id);
+  const description = document.getElementById('aff-desc-' + id).value.trim();
+  const url = document.getElementById('aff-url-' + id).value.trim();
+  if (url && !/^https?:\/\//i.test(url)) { toast('Холбоос http эсвэл https байх ёстой.', 'error'); return; }
+  try {
+    await db.collection('affiliates').doc(id).set({ title: item.title, description, url }, { merge: true });
+    toast('Хадгалагдлаа.', 'success');
+  } catch (e) { toast('Алдаа: ' + e.message, 'error'); }
 }
 
 /* =====================================================
