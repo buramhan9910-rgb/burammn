@@ -400,6 +400,19 @@ button,input,textarea,select{font-family:inherit}
 .ltr-field select{appearance:none;cursor:pointer;color:rgba(250,246,241,.85)}
 .ltr-field select option{background:var(--w6);color:#faf6f1}
 .ltr-field textarea{height:110px;resize:vertical;min-height:88px}
+.story-box textarea{min-height:220px;height:240px}
+.story-choice{display:flex;flex-direction:column;gap:8px}
+.story-choice label,.consent-line{
+  display:flex;gap:10px;align-items:flex-start;max-width:100%;min-width:0;
+  text-transform:none;letter-spacing:0;font-weight:400;
+  font-size:14.5px;line-height:1.55;color:rgba(250,246,241,.86);
+}
+.consent-line span,.story-choice label{min-width:0}
+.consent-line span{flex:1;overflow-wrap:anywhere}
+.story-choice input,.consent-line input{width:auto;margin-top:3px;flex-shrink:0;accent-color:var(--w3)}
+.story-note{font-size:12.5px;line-height:1.65;color:rgba(250,246,241,.48)}
+.contact-band{position:relative}
+.hp{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;padding:0;overflow:hidden;opacity:0;pointer-events:none}
 .strip-btn{
   display:inline-flex;align-items:center;justify-content:center;
   background:var(--w3);color:#fff;border:none;
@@ -530,7 +543,7 @@ button,input,textarea,select{font-family:inherit}
   .footer-copy{flex-direction:column;text-align:center}
   .band{padding:32px 16px}
   .art-modal-inner{padding:36px 18px 32px}
-  #toastWrap{left:12px;right:12px;max-width:none}
+  #toastWrap{left:12px;right:12px;width:auto;max-width:calc(100vw - 24px);min-width:0}
 }
 </style>
 </head>
@@ -543,7 +556,7 @@ button,input,textarea,select{font-family:inherit}
   <a class="nl" href="#articles" onclick="closeMob()">Бичвэр</a>
   <a class="nl" href="#book" onclick="closeMob()">Ном</a>
   <a class="nl" href="#training" onclick="closeMob()">Сургалт</a>
-  <a class="nl" href="#contact" onclick="closeMob()">Захиа бичих</a>
+  <a class="nl" href="#story" onclick="closeMob()">Түүхээ явуулах</a>
 </div>
 
 <div class="topbar">
@@ -571,7 +584,7 @@ button,input,textarea,select{font-family:inherit}
       <a class="nl" href="#articles">Бичвэр</a>
       <a class="nl" href="#book">Ном</a>
       <a class="nl" href="#training">Сургалт</a>
-      <a class="nl nl-cta" href="#contact">Захиа бичих</a>
+      <a class="nl nl-cta" href="#story">Түүхээ явуулах</a>
     </div>
     <button id="authBtn" type="button">Нэвтрэх</button>
     <button class="ham-btn" id="hamBtn" type="button" aria-label="Цэс" aria-expanded="false" onclick="toggleMob()">
@@ -619,6 +632,12 @@ button,input,textarea,select{font-family:inherit}
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="readerStories" class="rv is-hidden">
+        <div class="sec-label"><h2>Таны түүх</h2></div>
+        <p class="quiet-note">Хүмүүсийн явуулсан түүх. Зөвшөөрсний дараа л найруулагдаж энд гардаг.</p>
+        <div class="card-grid" id="storyGrid"></div>
       </section>
 
       <section id="articles" class="rv">
@@ -673,7 +692,7 @@ button,input,textarea,select{font-family:inherit}
           <div>
             <h3>Бичих, түүх ярих</h3>
             <p>Бичих, өөрийн түүхээ ярихыг хүссэн хүмүүстэй хамт суудаг. Өдөр, бүлэг тогтсон хойно энд бичнэ. Сонирхож байвал захиа үлдээгээрэй.</p>
-            <a class="place-link" href="#contact" data-topic="Сургалт">Сургалтын талаар асуух</a>
+            <a class="place-link" href="mailto:buramhan9910@gmail.com">Сургалтын талаар асуух</a>
           </div>
         </div>
       </section>
@@ -705,12 +724,12 @@ button,input,textarea,select{font-family:inherit}
   <cite>Бурмаа Батмөнх</cite>
 </div>
 
-<section class="contact-band rv" id="contact">
+<section class="contact-band rv" id="story">
   <div class="contact-inner">
     <div>
-      <p class="contact-kicker">Холбоо барих</p>
-      <h2>Надад захиа бичээрэй.</h2>
-      <p class="contact-lead">Ном, сургалт, хамтын ажил, эсвэл зүгээр мэндчилгээ. Доор үлдээгээрэй, эсвэл шууд имэйлээр явуулаарай.</p>
+      <p class="contact-kicker">Таны түүх</p>
+      <h2>Чиний түүх хэн нэгэнд гэрэл болж магадгүй.</h2>
+      <p class="contact-lead">Амьдралаасаа хуваалцаарай. Би анхааралтай уншина. Зөвшөөрсөн үед чинь л найруулж, бусдад хүргэнэ. Нэрээ нууж болно. Нийтлэхээс өмнө чамд харуулна.</p>
       <a class="contact-mail" href="mailto:buramhan9910@gmail.com">buramhan9910@gmail.com</a>
       <a class="contact-fb" href="https://www.facebook.com/burmaa.batmunkh.2025/" target="_blank" rel="noopener noreferrer me">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.1 5.66 21.24 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.1 22 12.07z"/></svg>
@@ -718,27 +737,33 @@ button,input,textarea,select{font-family:inherit}
       </a>
     </div>
     <form class="ltr-form" id="letterForm" onsubmit="return false">
+      <div class="hp" aria-hidden="true">
+        <label for="storyCompany">Компани</label>
+        <input id="storyCompany" name="company" type="text" tabindex="-1" autocomplete="off">
+      </div>
       <div class="ltr-field">
-        <label for="letterName">Нэр</label>
-        <input id="letterName" name="name" type="text" autocomplete="name" placeholder="Таны нэр">
+        <label for="letterName">Нэр эсвэл хоч нэр <span style="font-weight:400;letter-spacing:0;text-transform:none">(заавал биш)</span></label>
+        <input id="letterName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Хоосон орхиж болно">
       </div>
       <div class="ltr-field">
         <label for="letterEmail">Имэйл</label>
-        <input id="letterEmail" name="email" type="email" autocomplete="email" placeholder="Таны имэйл" required>
+        <input id="letterEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Хариу бичих хаяг" required>
+      </div>
+      <div class="ltr-field story-box">
+        <label for="letterMessage">Түүх</label>
+        <textarea id="letterMessage" name="story" maxlength="20000" placeholder="Юу болсныг өөрийн үгээр бичээрэй" required></textarea>
       </div>
       <div class="ltr-field">
-        <label for="letterTopic">Сэдэв</label>
-        <select id="letterTopic" name="topic">
-          <option>Мэндчилгээ</option>
-          <option>Ном, редактор</option>
-          <option>Сургалт</option>
-          <option>Хамтран ажиллах</option>
-        </select>
+        <span class="story-choice" role="radiogroup" aria-label="Хэрхэн нийтлэх">
+          <label><input type="radio" name="publishAs" value="name"> Нэрээрээ нийтлэх</label>
+          <label><input type="radio" name="publishAs" value="anonymous"> Нэрээ нууж нийтлэх</label>
+        </span>
       </div>
-      <div class="ltr-field">
-        <label for="letterMessage">Захиа</label>
-        <textarea id="letterMessage" name="message" placeholder="Энд бичээрэй" required></textarea>
-      </div>
+      <label class="consent-line" for="storyConsent">
+        <input id="storyConsent" type="checkbox" required>
+        <span>Түүхийг минь найруулан нийтлэхийг зөвшөөрч байна; нийтлэхээс өмнө надад харуулна</span>
+      </label>
+      <p class="story-note">Түүхийг зөвхөн Бурмаа уншина. Зөвшөөрөлгүйгээр нийтлэхгүй.</p>
       <button class="strip-btn" id="letterSend" type="submit">Илгээх</button>
       <p class="form-note" id="letterNote" role="status"></p>
     </form>
@@ -767,7 +792,7 @@ button,input,textarea,select{font-family:inherit}
       <p class="f-col-title">Холбоо барих</p>
       <div class="f-links">
         <a class="f-link" href="mailto:buramhan9910@gmail.com">buramhan9910@gmail.com</a>
-        <a class="f-link" href="#contact">Захиа бичих</a>
+        <a class="f-link" href="#story">Түүхээ явуулах</a>
         <a class="f-link f-fb" href="https://www.facebook.com/burmaa.batmunkh.2025/" target="_blank" rel="noopener noreferrer me">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.1 5.66 21.24 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.1 22 12.07z"/></svg>
           Facebook
@@ -857,12 +882,6 @@ const obs = new IntersectionObserver(entries => {
 }, {threshold: 0.08});
 document.querySelectorAll('.rv').forEach(el => obs.observe(el));
 
-document.querySelectorAll('[data-topic]').forEach(link => {
-  link.addEventListener('click', () => {
-    const sel = document.getElementById('letterTopic');
-    if (sel) sel.value = link.dataset.topic;
-  });
-});
 </script>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -1010,33 +1029,42 @@ document.getElementById('subForm').addEventListener('submit', async () => {
 document.getElementById('letterForm').addEventListener('submit', async () => {
   const name = document.getElementById('letterName').value.trim();
   const email = document.getElementById('letterEmail').value.trim();
-  const topic = document.getElementById('letterTopic').value;
-  const message = document.getElementById('letterMessage').value.trim();
+  const story = document.getElementById('letterMessage').value.trim();
+  const publishAs = document.querySelector('input[name="publishAs"]:checked')?.value || '';
+  const consent = document.getElementById('storyConsent').checked;
+  const honeypot = document.getElementById('storyCompany').value.trim();
   const note = document.getElementById('letterNote');
   const btn = document.getElementById('letterSend');
   note.textContent = '';
+  if (honeypot) { note.textContent = 'Хүлээн авлаа. Би уншаад, хариу бичнэ.'; return; }
   if (!validEmail(email)) { note.textContent = 'Имэйл хаягаа зөв оруулна уу.'; return; }
-  if (!message) { note.textContent = 'Захиагаа бичнэ үү.'; return; }
-  if (!db) { note.textContent = 'Яг одоо илгээж чадсангүй. Шууд имэйлээр явуулаарай.'; return; }
+  if (story.length < 20) { note.textContent = 'Түүхээ жаахан дэлгэрэнгүй бичээрэй.'; return; }
+  if (story.length > 20000) { note.textContent = 'Түүх хэт урт байна. Хувааж илгээж болно.'; return; }
+  if (publishAs !== 'name' && publishAs !== 'anonymous') { note.textContent = 'Нэрээрээ, эсвэл нэрээ нууж нийтлэхийг сонгоно уу.'; return; }
+  if (publishAs === 'name' && !name) { note.textContent = 'Нэрээрээ нийтлэх бол нэрээ эсвэл хоч нэрээ бичнэ үү.'; return; }
+  if (!consent) { note.textContent = 'Нийтлэхийн зөвшөөрлөө тэмдэглэнэ үү.'; return; }
+  if (!db) { note.textContent = 'Яг одоо хадгалж чадсангүй. Имэйлээр явуулаарай.'; return; }
   btn.disabled = true;
   btn.textContent = 'Илгээж байна…';
   try {
-    await db.collection('messages').add({
-      name: name || 'Нэргүй',
-      isAnonymous: !name,
+    await db.collection('stories').add({
+      name: name.slice(0, 80),
       email,
-      topic,
-      message: message.slice(0, 5000),
-      status: 'unread',
+      story: story.slice(0, 20000),
+      publishAs,
+      consent: true,
+      status: 'new',
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    note.textContent = 'Захиа ирлээ. Баярлалаа.';
+    note.textContent = 'Хүлээн авлаа. Би уншаад, хариу бичнэ.';
     document.getElementById('letterName').value = '';
     document.getElementById('letterEmail').value = '';
     document.getElementById('letterMessage').value = '';
+    document.getElementById('storyConsent').checked = false;
+    document.querySelectorAll('input[name="publishAs"]').forEach(el => { el.checked = false; });
   } catch (e) {
     console.warn(e);
-    note.textContent = 'Илгээж чадсангүй. Шууд имэйлээр явуулаарай.';
+    note.textContent = 'Одоогоор хадгалж чадсангүй. Дараа дахин илгээнэ үү, эсвэл имэйлээр явуулаарай.';
   }
   btn.disabled = false;
   btn.textContent = 'Илгээх';
@@ -1060,11 +1088,47 @@ function showArticlesQuiet() {
   document.getElementById('artListBlock').classList.add('is-hidden');
 }
 
+function isReaderStory(a) {
+  return String(a.category || '').trim() === 'Таны түүх';
+}
+
+function articleCardHtml(a, wide) {
+  const paid = !!a.isPaid;
+  const badge = paid ? '<span class="card-badge b-paid">Нэвтэрсэн уншигчдад</span>' : '<span class="card-badge b-free">Нээлттэй</span>';
+  const thumb = a.imageUrl
+    ? `<div class="card-thumb"><img src="${esc(a.imageUrl)}" alt=""></div>`
+    : `<div class="card-thumb">${ARTICLE_SVG}</div>`;
+  const bits = [fmtD(a.createdAt), a.readTime ? a.readTime + ' мин' : ''].filter(Boolean);
+  return `<article class="card${wide ? ' w2' : ''}" onclick="openArticleModal('${esc(a.id)}')">
+    ${thumb}
+    <div class="card-body">
+      ${badge}
+      <p class="card-cat">${esc(a.category || '')}</p>
+      <h3 class="card-title">${esc(a.title || '')}</h3>
+      <p class="card-excerpt">${esc(a.excerpt || '')}</p>
+      <p class="card-meta">${bits.map(esc).join(' · ')}</p>
+    </div>
+  </article>`;
+}
+
+function renderReaderStories(items) {
+  const sec = document.getElementById('readerStories');
+  if (!sec) return;
+  if (!items.length) { sec.classList.add('is-hidden'); return; }
+  sec.classList.remove('is-hidden');
+  sec.classList.add('in');
+  const grid = document.getElementById('storyGrid');
+  grid.innerHTML = items.map((a, i) => articleCardHtml(a, i === 0 && items.length !== 2)).join('');
+}
+
 function renderArticles(list) {
   const pub = list.filter(a => a.published !== false);
-  if (!pub.length) { showArticlesQuiet(); return; }
-  const featured = pub.find(a => a.featured) || null;
-  const rest = featured ? pub.filter(a => a.id !== featured.id) : pub.slice();
+  const reader = pub.filter(isReaderStory);
+  const posts = pub.filter(a => !isReaderStory(a));
+  renderReaderStories(reader);
+  if (!posts.length) { showArticlesQuiet(); return; }
+  const featured = posts.find(a => a.featured) || null;
+  const rest = featured ? posts.filter(a => a.id !== featured.id) : posts.slice();
   const ordered = featured ? [featured, ...rest] : rest;
   const cards = ordered.slice(0, 3);
   const more = ordered.slice(3);
