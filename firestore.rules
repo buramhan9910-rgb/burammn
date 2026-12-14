@@ -26,6 +26,18 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Book record: cover, short note, Mbook link. Public read, admin write.
+    match /books/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Book chapters: visitors read published text only. Admin writes.
+    match /chapters/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
     // Users: own doc read/write, admin can manage all
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;

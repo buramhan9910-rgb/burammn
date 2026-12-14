@@ -62,6 +62,9 @@
       box-shadow: 0 8px 40px rgba(30,18,8,.15);
       border: 1px solid var(--line);
     }
+    @media (max-width: 480px) {
+      .login-card { margin: 16px; padding: 32px 20px; width: auto; }
+    }
 
     .login-logo {
       text-align: center;
@@ -718,7 +721,7 @@
     <div id="loginError"></div>
     <div class="form-group">
       <label>И-мэйл</label>
-      <input type="email" id="loginEmail" placeholder="admin@buram.mn" autocomplete="username" />
+      <input type="email" id="loginEmail" placeholder="И-мэйл хаяг" autocomplete="username" />
     </div>
     <div class="form-group">
       <label>Нууц үг</label>
@@ -746,6 +749,9 @@
       </button>
       <button class="nav-item" onclick="nav('articles')" id="nav-articles">
         <span class="nav-emoji">📝</span> Нийтлэлүүд
+      </button>
+      <button class="nav-item" onclick="nav('book')" id="nav-book">
+        <span class="nav-emoji">📖</span> Ном
       </button>
       <button class="nav-item" onclick="nav('appointments')" id="nav-appointments">
         <span class="nav-emoji">📅</span> Цаг захиалгууд
@@ -1033,6 +1039,7 @@ function loadBadges() {
 const PAGE_TITLES = {
   dashboard:    'Хяналтын самбар',
   articles:     'Нийтлэлүүд',
+  book:         'Ном',
   appointments: 'Цаг захиалгууд',
   messages:     'Захиааны ирсэн',
   subscribers:  'Захиалагчид',
@@ -1047,7 +1054,7 @@ function nav(page) {
   document.getElementById('topbarActions').innerHTML = '';
   document.getElementById('pageContent').innerHTML = '<div class="spinner-wrap"><div class="spinner"></div></div>';
 
-  const pages = { dashboard, articles, appointments, messages, subscribers, users };
+  const pages = { dashboard, articles, book: bookAdmin, appointments, messages, subscribers, users };
   if (pages[page]) pages[page]();
 }
 
@@ -1272,6 +1279,197 @@ async function confirmDeleteArticle(id) {
     toast('Нийтлэл устгагдлаа.', 'success');
     closeModal();
     articles();
+  } catch (e) {
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+/* =====================================================
+   PAGE: BOOK  (books/hicheehgui + chapters)
+   ===================================================== */
+const BOOK_DOC = 'hicheehgui';
+let chaptersData = [];
+
+function httpUrlOrEmpty(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  try {
+    const url = new URL(raw);
+    if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+  } catch (e) { /* invalid */ }
+  return null;
+}
+
+async function bookAdmin() {
+  document.getElementById('topbarActions').innerHTML = `
+    <button class="btn btn-primary" onclick="openChapterForm()">+ Бүлэг нэмэх</button>
+  `;
+  const pc = document.getElementById('pageContent');
+  try {
+    const [bookSnap, chapSnap] = await Promise.all([
+      db.collection('books').doc(BOOK_DOC).get(),
+      db.collection('chapters').get()
+    ]);
+    const book = bookSnap.exists ? bookSnap.data() : {};
+    chaptersData = chapSnap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (Number(a.number) || 0) - (Number(b.number) || 0));
+    pc.innerHTML = `
+      <div class="section-card" style="margin-bottom:18px">
+        <div class="section-header"><h3>Хичээхгүй байх эрх</h3></div>
+        <div style="padding:4px 4px 8px">
+          <p style="font-size:.9rem;color:#6b5344;line-height:1.6;margin-bottom:14px">Оршил ба эхний гурван бүлэг сайт дээр аль хэдийн уншигдана. Энд дарвал тэр текстийг админ дээр хадгалж, дараа нь засах боломжтой. 4-р бүлгээс хойшхийг оруулахгүй.</p>
+          <button class="btn btn-secondary" style="margin-bottom:16px" onclick="importFreeChapters()">Үнэгүй бүлгүүдийг оруулах</button>
+          <div class="form-group"><label>Богино тайлбар <span style="font-weight:400;color:#999">(хоосон бол сайт дээр гарахгүй)</span></label>
+            <textarea id="bk-desc">${esc(book.description || '')}</textarea></div>
+          <div class="form-group"><label>Хавтасны зургийн холбоос <span style="font-weight:400;color:#999">(хоосон бол зураг гарахгүй)</span></label>
+            <input type="url" id="bk-cover" value="${esc(book.coverUrl || '')}" placeholder="https://" /></div>
+          <div class="form-group"><label>Mbook холбоос <span style="font-weight:400;color:#999">(хоосон бол товч гарахгүй)</span></label>
+            <input type="url" id="bk-mbook" value="${esc(book.mbookUrl || '')}" placeholder="https://" /></div>
+          <button class="btn btn-primary" onclick="saveBookSettings()">Хадгалах</button>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-header"><h3>Бүлгүүд</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr>
+              <th>Дугаар</th><th>Гарчиг</th><th>Сайт дээр</th><th>Үйлдэл</th>
+            </tr></thead>
+            <tbody>
+              ${chaptersData.length === 0 ? `<tr><td colspan="4"><div class="empty-state">Бүлэг хараахан алга</div></td></tr>` :
+                chaptersData.map(c => `
+                  <tr>
+                    <td>${esc(String(c.number || '—'))}</td>
+                    <td>${esc(c.title || '—')}</td>
+                    <td>${c.published ? '<span style="color:#1a6640;font-size:12px;font-weight:600">Харуулна</span>' : '<span style="color:#8b1a1a;font-size:12px">Нуусан</span>'}</td>
+                    <td class="narrow"><div class="actions-cell">
+                      <button class="btn btn-secondary btn-sm" onclick="openChapterForm('${c.id}')">✏ Засах</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteChapter('${c.id}')">🗑</button>
+                    </div></td>
+                  </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    pc.innerHTML = `<div class="section-card"><div class="empty-state">Номыг уншиж чадсангүй. Firestore-ийн дүрэм шинэчлэгдсэн эсэхийг шалгана уу.</div></div>`;
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+async function importFreeChapters() {
+  if (!confirm('Оршил ба эхний гурван бүлгийг хадгалах уу? Дараагийн бүлгүүд орохгүй.')) return;
+  try {
+    const res = await fetch('/data/book-free.json');
+    if (!res.ok) throw new Error('Файл олдсонгүй');
+    const data = await res.json();
+    const list = (data.chapters || []).filter(ch => Number(ch.number) <= 3 && String(ch.content || '').trim());
+    if (!list.length) throw new Error('Үнэгүй бүлэг алга');
+    for (const ch of list) {
+      const n = Number(ch.number);
+      const id = n === 0 ? 'orshil' : String(n);
+      await db.collection('chapters').doc(id).set({
+        number: n,
+        title: ch.title || '',
+        content: ch.content,
+        published: true,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+    }
+    toast('Үнэгүй бүлгүүд хадгалагдлаа.', 'success');
+    bookAdmin();
+  } catch (e) {
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+async function saveBookSettings() {
+  const description = document.getElementById('bk-desc').value.trim();
+  const cover = httpUrlOrEmpty(document.getElementById('bk-cover').value);
+  const mbook = httpUrlOrEmpty(document.getElementById('bk-mbook').value);
+  if (cover === null || mbook === null) {
+    toast('Холбоос http эсвэл https байх ёстой.', 'error');
+    return;
+  }
+  try {
+    await db.collection('books').doc(BOOK_DOC).set({
+      title: 'Хичээхгүй байх эрх',
+      description,
+      coverUrl: cover,
+      mbookUrl: mbook,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    toast('Номын мэдээлэл хадгалагдлаа.', 'success');
+  } catch (e) {
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+function openChapterForm(id) {
+  const c = id ? chaptersData.find(x => x.id === id) : null;
+  const body = `
+    <div class="form-group"><label>Бүлгийн дугаар</label>
+      <input type="number" id="ch-number" min="1" value="${c?.number || ''}" /></div>
+    <div class="form-group"><label>Гарчиг</label>
+      <input type="text" id="ch-title" value="${esc(c?.title || '')}" /></div>
+    <div class="form-group"><label>Текст</label>
+      <textarea id="ch-content" style="min-height:200px">${esc(c?.content || '')}</textarea></div>
+    <div class="checkbox-row">
+      <input type="checkbox" id="ch-published" ${c?.published ? 'checked' : ''} />
+      <label for="ch-published">Сайт дээр харуулах</label>
+    </div>
+  `;
+  const footer = `
+    <button class="btn btn-secondary" onclick="closeModal()">Болих</button>
+    <button class="btn btn-primary" onclick="saveChapter('${id || ''}')">Хадгалах</button>
+  `;
+  openModal(c ? 'Бүлэг засах' : 'Бүлэг нэмэх', body, footer, true);
+}
+
+async function saveChapter(id) {
+  const number = parseInt(document.getElementById('ch-number').value, 10);
+  const title = document.getElementById('ch-title').value.trim();
+  const content = document.getElementById('ch-content').value.trim();
+  const published = document.getElementById('ch-published').checked;
+  if (!number || number < 1) { toast('Бүлгийн дугаараа оруулна уу.', 'error'); return; }
+  if (!title) { toast('Гарчиг оруулна уу.', 'error'); return; }
+  if (!content) { toast('Текстийг оруулна уу.', 'error'); return; }
+  const data = { number, title, content, published };
+  try {
+    if (id) {
+      await db.collection('chapters').doc(id).update({
+        ...data,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      toast('Бүлэг шинэчлэгдлээ.', 'success');
+    } else {
+      await db.collection('chapters').add({
+        ...data,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      toast('Бүлэг нэмэгдлээ.', 'success');
+    }
+    closeModal();
+    bookAdmin();
+  } catch (e) {
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+function deleteChapter(id) {
+  openModal('Устгах', '<p style="font-size:.95rem;color:var(--ink)">Энэ бүлгийг устгах уу?</p>',
+    `<button class="btn btn-secondary" onclick="closeModal()">Болих</button>
+     <button class="btn btn-danger" onclick="confirmDeleteChapter('${id}')">Устгах</button>`);
+}
+
+async function confirmDeleteChapter(id) {
+  try {
+    await db.collection('chapters').doc(id).delete();
+    toast('Бүлэг устгагдлаа.', 'success');
+    closeModal();
+    bookAdmin();
   } catch (e) {
     toast('Алдаа: ' + e.message, 'error');
   }

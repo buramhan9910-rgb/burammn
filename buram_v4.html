@@ -3,9 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buram.mn — Бурмаа Батмөнх</title>
+<title>Бурмаа Батмөнх — Дотно · Buram.mn</title>
+<meta name="description" content="Бурмаа Батмөнх — сэтгүүлч, номын редактор, бичгийн багш. Монголын үндэсний телевизэд 22 жил. Дотно.">
+<meta property="og:title" content="Бурмаа Батмөнх — Дотно · Buram.mn">
+<meta property="og:description" content="Сэтгүүлч, номын редактор, бичгийн багш. Монголын үндэсний телевизэд 22 жил.">
+<meta property="og:image" content="https://www.buram.mn/images/burmaa.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.buram.mn/">
+<link rel="me" href="https://www.facebook.com/burmaa.batmunkh.2025/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%235e3410' width='64' height='64' rx='12'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23faf6f1'%3EБ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="images/burmaa.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -23,32 +32,36 @@
   --line:  #e6d6c4;
   --sans:  'DM Sans', sans-serif;
   --serif: 'Cormorant Garamond', serif;
+  --photo: #e6e4e1;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
+button,input,textarea,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--w3);outline-offset:2px}
+.is-hidden{display:none !important}
 
-/* ─── TOP BAR ─── */
 .topbar{
   background:var(--w5);
   display:flex;justify-content:space-between;align-items:center;
-  padding:7px 32px;font-size:11.5px;
-  color:rgba(250,246,241,.55);letter-spacing:.04em;
+  gap:12px;flex-wrap:wrap;
+  padding:7px 32px;font-size:12px;
+  color:rgba(250,246,241,.7);letter-spacing:.02em;
 }
-.topbar a{color:rgba(250,246,241,.55);transition:color .15s}
+.topbar a{color:rgba(250,246,241,.7);transition:color .15s}
 .topbar a:hover{color:var(--w2)}
-.tb-left{display:flex;gap:20px;align-items:center}
-.tb-right{display:flex;gap:8px}
+.tb-left{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .tb-soc{
   display:inline-flex;align-items:center;justify-content:center;
-  width:26px;height:26px;border-radius:5px;font-size:11px;font-weight:700;
-  border:1px solid rgba(255,255,255,.12);transition:background .15s;
+  width:28px;height:28px;border-radius:5px;
+  border:1px solid rgba(255,255,255,.18);color:rgba(250,246,241,.85);
+  transition:background .15s;
 }
 .tb-soc:hover{background:rgba(255,255,255,.12)}
+.tb-soc svg{width:15px;height:15px;display:block}
 
-/* ─── MASTHEAD ─── */
 .masthead{
   text-align:center;
   padding:28px 32px 20px;
@@ -56,122 +69,107 @@ img{max-width:100%;display:block}
   position:relative;
 }
 .masthead::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  content:'';position:absolute;left:0;right:0;bottom:-2px;height:3px;
   background:linear-gradient(90deg,transparent,var(--w3) 30%,var(--w5) 70%,transparent);
-  bottom:-2px;
 }
 .masthead-eye{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
 .masthead-name{
-  font-family:var(--serif);font-size:56px;font-weight:700;
-  color:var(--w5);letter-spacing:.06em;line-height:1;
+  font-family:var(--serif);font-weight:700;color:var(--w5);line-height:1;
+  font-size:clamp(34px, 6vw, 56px);letter-spacing:.02em;
 }
 .masthead-sub{
   font-family:var(--serif);font-style:italic;
-  font-size:16px;color:var(--ink3);margin-top:8px;
+  font-size:17px;color:var(--ink3);margin-top:8px;
 }
 
-/* ─── NAV ─── */
 .nav{
   position:sticky;top:0;z-index:200;
   background:rgba(250,246,241,.97);
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
-  transition:box-shadow .3s;
 }
 .nav.scrolled{box-shadow:0 2px 16px rgba(94,52,16,.08)}
 .nav-wrap{
   max-width:1220px;margin:0 auto;
-  display:flex;align-items:stretch;
-  padding:0 20px;
-  overflow-x:auto;scrollbar-width:none;
+  display:flex;align-items:center;
+  padding:0 20px;min-height:50px;gap:8px;
 }
-.nav-wrap::-webkit-scrollbar{display:none}
+.nav-brand{display:none;font-family:var(--serif);font-weight:700;font-size:22px;color:var(--w5);margin-right:auto}
+.nav-links{display:flex;align-items:stretch;flex:1;min-width:0}
 .nl{
   display:flex;align-items:center;
   font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--ink3);padding:0 14px;height:46px;
+  color:var(--ink3);padding:0 14px;height:50px;
   border-bottom:2px solid transparent;
   white-space:nowrap;transition:color .15s,border-color .15s;
-  cursor:pointer;
 }
-.nl:hover,.nl.on{color:var(--w5);border-bottom-color:var(--w3)}
+.nl:hover{color:var(--w5);border-bottom-color:var(--w3)}
 .nl-cta{
-  margin-left:auto;flex-shrink:0;
+  margin-left:auto;align-self:center;
   background:var(--w4);color:var(--white)!important;
-  margin:6px 0 6px 10px;padding:0 18px;border-radius:4px;
-  height:34px;font-weight:500;border-bottom:none!important;
-  transition:background .15s;
+  padding:0 16px;border-radius:4px;
+  height:34px;font-weight:500;border-bottom:none;
 }
-.nl-cta:hover{background:var(--w5)}
-/* Ham for mobile */
+#authBtn{align-self:center}
+.nl-cta:hover{background:var(--w5);color:#fff}
+#authBtn{
+  flex-shrink:1;max-width:42vw;overflow:hidden;text-overflow:ellipsis;
+  background:transparent;border:1.5px solid var(--line);border-radius:4px;
+  padding:0 14px;height:34px;cursor:pointer;
+  font-size:12px;color:var(--ink3);white-space:nowrap;
+}
+#authBtn:hover{border-color:var(--w3);color:var(--w4)}
 .ham-btn{display:none;background:none;border:none;cursor:pointer;padding:10px;flex-direction:column;gap:5px}
-.ham-btn span{display:block;width:20px;height:1.5px;background:var(--ink3);border-radius:2px;transition:all .25s}
-.ham-btn.open span:nth-child(1){transform:rotate(45deg) translate(4px,5px)}
+.ham-btn span{display:block;width:20px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.ham-btn.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .ham-btn.open span:nth-child(2){opacity:0}
-.ham-btn.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px)}
+.ham-btn.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 
-/* Mobile drawer */
 .mobile-nav{
   display:none;position:fixed;inset:0;z-index:300;
   background:var(--bg);flex-direction:column;
   align-items:center;justify-content:center;gap:4px;
-  opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;
 }
-.mobile-nav.open{display:flex;opacity:1;transform:translateY(0)}
-.mobile-nav .nl{font-size:22px;height:56px;letter-spacing:.04em}
-.mob-close{position:absolute;top:16px;right:20px;font-size:22px;background:none;border:none;cursor:pointer;color:var(--ink3)}
+.mobile-nav.open{display:flex}
+.mobile-nav .nl{font-size:22px;height:52px;letter-spacing:.04em;text-transform:none;font-family:var(--serif)}
+.mob-close{position:absolute;top:16px;right:20px;font-size:22px;background:none;border:none;cursor:pointer;color:var(--ink3);padding:8px}
 
-/* ─── PAGE WRAP ─── */
 .page{max-width:1220px;margin:0 auto;padding:28px 20px}
-
-/* ─── 2-COL LAYOUT ─── */
 .layout{display:grid;grid-template-columns:1fr 316px;gap:40px;align-items:start}
+@media(min-width:921px){.sidebar{position:sticky;top:74px}}
 
-/* ─── HERO ─── */
 .hero{
-  display:grid;grid-template-columns:1fr 340px;
+  display:grid;grid-template-columns:minmax(240px,400px) 1fr;
   border:1px solid var(--line);border-radius:6px;
   overflow:hidden;margin-bottom:36px;background:var(--white);
 }
-.hero-photo{
-  background:var(--w1);aspect-ratio:4/3;
-  display:flex;align-items:center;justify-content:center;
-  flex-direction:column;gap:14px;position:relative;overflow:hidden;
-}
-.hero-photo .ph-icon{width:64px;height:64px;opacity:.18}
-.hero-photo .ph-label{font-size:12px;color:var(--ink3);opacity:.6;letter-spacing:.06em}
-.hero-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero-photo{background:var(--photo);aspect-ratio:1229/1600;position:relative;overflow:hidden}
+.about-photo{position:relative;overflow:hidden}
+.hero-photo img,.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
 .hero-body{
-  padding:32px 28px;display:flex;flex-direction:column;
-  justify-content:center;border-left:1px solid var(--line);
+  padding:36px 32px;display:flex;flex-direction:column;justify-content:center;
+  border-left:1px solid var(--line);
 }
 .hero-tag{
-  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--w4);font-weight:600;margin-bottom:14px;
   display:flex;align-items:center;gap:8px;
 }
 .hero-tag::before{content:'';width:18px;height:1.5px;background:var(--w3)}
 .hero-h1{
-  font-family:var(--serif);font-size:26px;font-weight:700;
-  color:var(--w5);line-height:1.3;margin-bottom:16px;
+  font-family:var(--serif);font-size:clamp(28px, 3vw, 36px);font-weight:700;
+  color:var(--w5);line-height:1.2;margin-bottom:14px;
 }
-.hero-excerpt{font-size:14px;line-height:1.9;color:var(--ink2);margin-bottom:20px}
-.hero-meta{font-size:12px;color:var(--ink3);display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.hero-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--w2);align-self:center}
+.hero-excerpt{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-bottom:22px}
 .read-more{
   display:inline-flex;align-items:center;gap:8px;width:fit-content;
-  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  font-size:13px;font-weight:600;letter-spacing:.06em;
   color:var(--w5);border-bottom:1.5px solid var(--w3);padding-bottom:2px;
-  transition:color .15s,border-color .15s;
 }
 .read-more:hover{color:var(--w3)}
-.read-more svg{width:13px;height:13px;transition:transform .2s}
-.read-more:hover svg{transform:translateX(3px)}
+.read-more svg{width:14px;height:14px}
 
-/* ─── SECTION LABEL ─── */
-.sec-label{
-  display:flex;align-items:center;gap:14px;margin-bottom:18px;
-}
+.sec-label{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .sec-label::before{content:'';width:4px;height:18px;background:var(--w3);border-radius:2px;flex-shrink:0}
 .sec-label h2{
   font-family:var(--serif);font-size:16px;font-weight:700;
@@ -179,788 +177,699 @@ img{max-width:100%;display:block}
 }
 .sec-label::after{content:'';flex:1;height:1px;background:var(--line)}
 
-/* ─── ARTICLE CARDS (grid) ─── */
+.about-card{
+  display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:center;
+  background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:22px;margin-bottom:36px;
+}
+.about-photo{
+  width:180px;aspect-ratio:1229/1600;border-radius:8px;overflow:hidden;background:var(--photo);
+}
+.about-name{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--w5);line-height:1.1}
+.about-role{font-size:13px;color:var(--ink3);margin:6px 0 12px}
+.about-bio{font-size:15px;line-height:1.85;color:var(--ink2);margin-bottom:14px}
+.s-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.s-tag{font-size:12px;padding:4px 10px;border-radius:12px;background:var(--w1);border:1px solid var(--w2);color:var(--ink2)}
+.s-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s-stat{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 8px;text-align:center}
+.s-stat-n{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--w5);line-height:1}
+.s-stat-l{font-size:11.5px;color:var(--ink3);margin-top:4px;line-height:1.35}
+
+.quiet-note,.place-card{
+  background:var(--white);border:1px solid var(--line);border-radius:6px;
+}
+.quiet-note{padding:22px 24px;margin-bottom:28px;font-size:15px;line-height:1.75;color:var(--ink2)}
+.place-card{
+  display:grid;grid-template-columns:92px 1fr;gap:20px;align-items:center;
+  padding:20px 22px;margin-bottom:28px;
+}
+.place-card h3{font-family:var(--serif);font-size:26px;color:var(--w5);line-height:1.2;margin-bottom:6px}
+.place-card p{font-size:14.5px;line-height:1.8;color:var(--ink2);margin-bottom:12px}
+.place-link{font-size:13.5px;font-weight:600;color:var(--w5);border-bottom:1.5px solid var(--w3);padding-bottom:1px}
+.place-link:hover{color:var(--w4)}
+.book-card{
+  display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;
+  background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:20px 22px;margin-bottom:28px;
+}
+.book-cover{
+  width:150px;aspect-ratio:2/3;border-radius:2px 10px 10px 2px;overflow:hidden;position:relative;
+  background:linear-gradient(90deg,#3d220c 0 14px,#e4c9a8 14px 18px,#f6efe6 18px);
+  border:1px solid #e3d0bb;
+  box-shadow:4px 8px 16px rgba(50,26,4,.12);
+}
+.book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
+.book-badge{
+  display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:600;color:var(--w5);background:var(--w1);border:1px solid var(--w2);
+  border-radius:99px;padding:3px 10px;
+}
+.book-card{align-items:start}
+.book-title{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--w5);line-height:1.15;margin:8px 0 0}
+.book-sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink2);margin-top:4px}
+.book-desc{font-size:15px;line-height:1.8;color:var(--ink2);margin-top:12px}
+.book-desc + .book-desc{margin-top:8px}
+.toc{list-style:none;margin:0 0 28px;background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.toc li{border-top:1px solid var(--line)}
+.toc li:first-child{border-top:none}
+.toc-part,.toc-locked{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 16px}
+.toc-part{font-family:var(--serif);font-weight:700;color:var(--w5);background:var(--bg);font-size:16px}
+.toc button{display:flex;justify-content:space-between;gap:12px;align-items:baseline;width:100%;background:none;border:none;padding:11px 16px;cursor:pointer;text-align:left;color:var(--ink);font-size:15px;line-height:1.45}
+.toc button:hover{color:var(--w4)}
+.toc-go{flex-shrink:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--w4);font-weight:600}
+.toc-locked span:first-child{color:var(--ink3);font-size:15px;line-height:1.45}
+.toc-soon{flex-shrink:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.book-md p{font-family:var(--serif);font-size:18px;line-height:1.85;color:var(--ink);margin:0 0 1.05em}
+.book-md em{font-style:italic}
+.book-md blockquote{margin:1.1em 0 1.3em;padding:12px 16px;border-left:3px solid var(--w3);background:var(--w1);font-family:var(--serif);font-size:17px;line-height:1.7;color:var(--w5)}
+.book-md blockquote p{margin:0;font-size:17px}
+.book-read{
+  margin-top:14px;background:none;border:none;padding:0 0 2px;cursor:pointer;
+  font-size:14px;font-weight:600;color:var(--w5);border-bottom:1.5px solid var(--w3);
+}
+.book-read:hover{color:var(--w4)}
+.book-turn{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.book-turn button{
+  background:none;border:1px solid var(--line);border-radius:5px;padding:10px 14px;
+  cursor:pointer;color:var(--w5);font-size:14px;
+}
+.book-turn button:hover{border-color:var(--w3)}
+.book-end{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.book-end p{font-family:var(--serif);font-size:20px;font-style:italic;color:var(--w5);line-height:1.45;margin:0}
+.book-mbook{
+  display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--w5);
+  border-bottom:1.5px solid var(--w3);padding-bottom:1px;
+}
+.teach-visual{
+  width:88px;height:116px;border-radius:4px;border:1px solid var(--w2);
+  background-color:#fff;
+  background-image:repeating-linear-gradient(#fff,#fff 16px,var(--line) 16px,var(--line) 17px);
+}
+
 .card-grid{
   display:grid;grid-template-columns:1fr 1fr;
   border:1px solid var(--line);border-radius:6px;overflow:hidden;
-  background:var(--line);gap:1px;margin-bottom:36px;
+  background:var(--line);gap:1px;margin-bottom:28px;
 }
 .card{background:var(--white);cursor:pointer;transition:background .15s}
 .card:hover{background:#fffdf9}
 .card:hover .card-title{color:var(--w4)}
-/* Wide card */
-.card.w2{grid-column:span 2;display:grid;grid-template-columns:220px 1fr;gap:0}
-.card.w2 .card-thumb{height:100%;aspect-ratio:auto;border-radius:0;border-right:1px solid var(--line);border-bottom:none}
-/* Thumb */
+.card.w2{grid-column:span 2;display:grid;grid-template-columns:220px 1fr}
+.card.w2 .card-thumb{height:100%;aspect-ratio:auto;border-right:1px solid var(--line)}
 .card-thumb{
   width:100%;aspect-ratio:16/9;background:var(--w1);
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-.card-thumb svg{width:28px;height:28px;opacity:.18}
+.card-thumb svg{width:28px;height:28px;opacity:.28}
 .card-thumb img{width:100%;height:100%;object-fit:cover}
-.card-body{padding:20px}
+.card-body{padding:18px 20px}
 .card-badge{
-  display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
-  font-weight:700;padding:3px 9px;border-radius:3px;margin-bottom:10px;
+  display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  font-weight:700;padding:3px 8px;border-radius:3px;margin-bottom:8px;
 }
 .b-free{background:#e6f4ec;color:#1a6638}
 .b-paid{background:var(--w1);color:var(--w4)}
-.b-new {background:#fff5e6;color:#8a4800}
-.card-cat{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin-bottom:8px}
-.card-title{
-  font-family:var(--serif);font-size:19px;font-weight:700;
-  color:var(--w5);line-height:1.3;margin-bottom:10px;
-  transition:color .15s;
+.card-cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin-bottom:6px}
+.card-title{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--w5);line-height:1.3;margin-bottom:8px}
+.card.w2 .card-title{font-size:24px}
+.card-excerpt{
+  font-size:13.5px;line-height:1.75;color:var(--ink2);margin-bottom:10px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
-.card.w2 .card-title{font-size:22px}
-.card-excerpt{font-size:13px;line-height:1.8;color:var(--ink2);margin-bottom:12px;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card-meta{font-size:11.5px;color:var(--ink3);display:flex;gap:10px;align-items:center}
-.card-meta-dot{width:2px;height:2px;border-radius:50%;background:var(--w2)}
+.card-meta{font-size:12px;color:var(--ink3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 
-/* ─── LIST ARTICLES ─── */
-.art-list{margin-bottom:36px}
+.art-list{margin-bottom:28px}
 .art-item{
-  display:flex;align-items:flex-start;gap:16px;
-  padding:18px 0;border-bottom:1px solid var(--line);
-  cursor:pointer;
+  display:flex;align-items:flex-start;gap:14px;
+  padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;
 }
-.art-item:last-child{border-bottom:none}
+.art-item:first-child{border-top:1px solid var(--line)}
 .art-item:hover .art-item-title{color:var(--w4)}
-.art-num{
-  font-family:var(--serif);font-size:30px;font-weight:400;
-  color:var(--w2);line-height:1;width:30px;flex-shrink:0;
-  text-align:right;margin-top:2px;
-}
 .art-thumb{
-  width:80px;height:60px;background:var(--w1);
-  border-radius:4px;flex-shrink:0;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-}
-.art-thumb svg{width:20px;height:20px;opacity:.18}
-.art-thumb img{width:100%;height:100%;object-fit:cover}
-.art-info{flex:1}
-.art-cat{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--w4);font-weight:600;margin-bottom:5px}
-.art-item-title{
-  font-family:var(--serif);font-size:17px;font-weight:600;
-  color:var(--w5);line-height:1.35;transition:color .15s;
-}
-.art-item-meta{font-size:11.5px;color:var(--ink3);margin-top:6px}
-
-/* ─── SIDEBAR ─── */
-.sidebar{display:flex;flex-direction:column;gap:24px}
-
-/* Author card */
-.s-author{
-  border:1px solid var(--line);border-radius:6px;
-  overflow:hidden;background:var(--white);
-}
-.s-author-top{
-  background:var(--w4);padding:18px 20px;
-  display:flex;align-items:center;gap:14px;
-}
-.s-avatar{
-  width:60px;height:60px;border-radius:50%;flex-shrink:0;
-  background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.28);
+  width:72px;height:54px;background:var(--w1);border-radius:4px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-.s-avatar svg{width:30px;height:30px;opacity:.55}
-.s-avatar img{width:100%;height:100%;object-fit:cover}
-.s-name{font-family:var(--serif);font-size:20px;font-weight:700;color:#fff;line-height:1.1}
-.s-role{font-size:10.5px;color:rgba(255,255,255,.65);margin-top:3px}
-.s-body{padding:18px 20px}
-.s-bio{font-size:13px;line-height:1.85;color:var(--ink2);margin-bottom:14px}
-.s-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.s-tag{font-size:10.5px;padding:4px 10px;border-radius:12px;background:var(--w1);border:1px solid var(--w2);color:var(--ink2)}
-.s-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.s-stat{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px;text-align:center}
-.s-stat-n{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--w5)}
-.s-stat-l{font-size:10px;color:var(--ink3);margin-top:2px}
-.s-btn{
-  display:block;width:100%;padding:11px;text-align:center;
-  background:var(--w5);color:var(--white);border-radius:4px;
-  font-size:13px;font-weight:500;transition:background .15s;
-}
-.s-btn:hover{background:var(--w6)}
+.art-thumb svg{width:20px;height:20px;opacity:.28}
+.art-thumb img{width:100%;height:100%;object-fit:cover}
+.art-cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--w4);font-weight:600;margin-bottom:4px}
+.art-item-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--w5);line-height:1.35}
+.art-item-meta{font-size:12px;color:var(--ink3);margin-top:4px}
 
-/* Sidebar section box */
+.sidebar{display:flex;flex-direction:column;gap:24px}
 .s-box{border:1px solid var(--line);border-radius:6px;background:var(--white);overflow:hidden}
 .s-box-head{
   display:flex;align-items:center;gap:10px;
   padding:13px 18px;border-bottom:1px solid var(--line);background:var(--bg);
 }
-.s-box-head::before{content:'';width:3px;height:14px;background:var(--w3);border-radius:2px;flex-shrink:0}
-.s-box-head h3{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--w5)}
-.s-box-body{padding:14px 18px}
-
-/* Podcast mini */
-.pod-row{
-  display:flex;align-items:center;gap:12px;
-  padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;
-}
-.pod-row:last-child{border-bottom:none;padding-bottom:0}
-.pod-row:hover .pod-title{color:var(--w4)}
-.pod-ico{
-  width:42px;height:42px;background:var(--w3);border-radius:7px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-}
-.pod-ico svg{width:17px;height:17px}
-.pod-info{flex:1}
-.pod-title{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--w5);line-height:1.3;transition:color .15s}
-.pod-meta{font-size:11px;color:var(--ink3);margin-top:3px}
-.play-btn{
-  width:32px;height:32px;border-radius:50%;background:var(--w1);border:none;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  transition:background .15s;margin-left:4px;
-}
-.play-btn:hover{background:var(--w2)}
-.play-btn svg{width:10px;height:10px;fill:var(--w5);margin-left:1px}
-
-/* Service list */
+.s-box-head::before{content:'';width:3px;height:14px;background:var(--w3);border-radius:2px}
+.s-box-head h3{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--w5)}
+.s-box-body{padding:6px 18px 12px}
 .svc-row{
   display:flex;align-items:center;gap:10px;
-  padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;
+  padding:12px 0;border-bottom:1px solid var(--line);
 }
-.svc-row:last-child{border-bottom:none;padding-bottom:0}
+.svc-row:last-child{border-bottom:none}
 .svc-row:hover .svc-name{color:var(--w4)}
-.svc-em{font-size:18px;width:26px;text-align:center;flex-shrink:0}
-.svc-name{font-size:13.5px;font-weight:500;color:var(--w5);flex:1;transition:color .15s}
-.svc-price{font-size:11px;color:var(--ink3)}
-.svc-arr{color:var(--w2);font-size:14px}
+.svc-name{font-size:14.5px;font-weight:500;color:var(--w5);flex:1}
+.svc-arr{color:var(--w3);font-size:16px}
 
-/* Subscribe */
 .s-sub{
   background:linear-gradient(145deg,var(--w5) 0%,var(--w6) 100%);
-  border-radius:6px;padding:22px 20px;text-align:center;
+  border-radius:6px;padding:22px 20px;
 }
-.s-sub h3{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--w2);margin-bottom:8px;line-height:1.25}
-.s-sub p{font-size:12.5px;color:rgba(250,246,241,.55);line-height:1.75;margin-bottom:16px}
+.s-sub h3{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--w2);margin-bottom:8px;line-height:1.25}
+.s-sub p{font-size:13px;color:rgba(250,246,241,.62);line-height:1.7;margin-bottom:14px}
 .s-sub input{
-  width:100%;padding:10px 13px;
-  border:1px solid rgba(255,255,255,.15);border-radius:4px;
-  background:rgba(255,255,255,.09);color:var(--bg);
-  font-family:var(--sans);font-size:13px;outline:none;
-  margin-bottom:8px;transition:border-color .15s;
+  width:100%;padding:11px 13px;margin-bottom:8px;
+  border:1px solid rgba(255,255,255,.18);border-radius:4px;
+  background:rgba(255,255,255,.08);color:var(--bg);font-size:16px;outline:none;
 }
-.s-sub input::placeholder{color:rgba(250,246,241,.38)}
+.s-sub input::placeholder{color:rgba(250,246,241,.4)}
 .s-sub input:focus{border-color:var(--w3)}
 .s-sub button{
-  width:100%;padding:10px;background:var(--w3);color:#fff;
-  border:none;border-radius:4px;font-family:var(--sans);font-size:13px;font-weight:600;
-  cursor:pointer;transition:background .15s;
+  width:100%;padding:11px;background:var(--w3);color:#fff;
+  border:none;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer;
 }
 .s-sub button:hover{background:var(--w4)}
-.s-sub small{display:block;font-size:10px;color:rgba(250,246,241,.3);margin-top:8px}
+.s-sub button:disabled{opacity:.6;cursor:default}
+.s-sub small{display:block;font-size:11px;color:rgba(250,246,241,.38);margin-top:8px}
 
-/* Testimonials mini */
-.testi-row{padding:12px 0;border-bottom:1px solid var(--line)}
-.testi-row:last-child{border-bottom:none;padding-bottom:0}
-.testi-stars{color:var(--w3);font-size:12px;letter-spacing:2px;margin-bottom:5px}
-.testi-txt{font-size:13px;font-style:italic;color:var(--ink2);line-height:1.7}
-.testi-nm{font-size:11px;color:var(--ink3);font-weight:500;margin-top:6px}
-
-/* ─── PULLQUOTE ─── */
-.pq-band{
+.band{
   background:var(--w1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  padding:40px 32px;text-align:center;margin:36px 0;position:relative;overflow:hidden;
+  padding:42px 28px;text-align:center;
 }
-.pq-band::before{
-  content:'\201C';position:absolute;top:-20px;left:50%;transform:translateX(-50%);
-  font-family:var(--serif);font-size:220px;color:rgba(184,132,90,.08);line-height:1;
+.band p{
+  font-family:var(--serif);font-size:clamp(22px, 3vw, 28px);font-style:italic;
+  color:var(--w5);line-height:1.55;max-width:680px;margin:0 auto;
 }
-.pq-band q{
-  font-family:var(--serif);font-size:26px;font-style:italic;
-  color:var(--w5);line-height:1.65;display:block;max-width:680px;margin:0 auto;position:relative;
-}
-.pq-band cite{display:block;margin-top:14px;font-size:11.5px;color:var(--ink3);letter-spacing:.12em}
+.band cite{display:block;margin-top:12px;font-style:normal;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--ink3)}
 
-/* ─── APPOINTMENT STRIP ─── */
-.appt-strip{
-  background:var(--w5);
-  display:grid;grid-template-columns:1fr auto;
-  gap:24px;align-items:center;
-  padding:32px 40px;margin-bottom:0;
+.contact-band{background:var(--w6);padding:48px 28px}
+.contact-inner{
+  max-width:1220px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
 }
-.appt-h{font-family:var(--serif);font-size:28px;font-style:italic;color:var(--w2);margin-bottom:8px;line-height:1.3}
-.appt-p{font-size:13.5px;color:rgba(250,246,241,.6);line-height:1.75;margin-bottom:18px}
-.appt-prices{display:flex;gap:14px;flex-wrap:wrap}
-.aprice{
-  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
-  border-radius:5px;padding:10px 16px;text-align:center;
-}
-.aprice-dur{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(250,246,241,.45);margin-bottom:4px}
-.aprice-amt{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--w2)}
-.appt-btn{
-  background:var(--w3);color:#fff;border:none;
-  padding:16px 30px;border-radius:5px;font-family:var(--sans);
-  font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;
-  transition:background .15s,transform .15s;flex-shrink:0;
-}
-.appt-btn:hover{background:var(--w4);transform:translateY(-2px)}
-
-/* ─── TWO STRIPS ─── */
-.two-strips{
-  display:grid;grid-template-columns:1fr 1fr;
-  border-top:3px solid var(--w3);
-}
-.strip{
-  padding:36px 40px;
-  position:relative;overflow:hidden;
-}
-.strip-appt{background:var(--w5);}
-.strip-letter{background:var(--w6);}
-.strip-appt::after{
-  content:'';position:absolute;bottom:-40px;right:-40px;
-  width:160px;height:160px;border-radius:50%;
-  background:rgba(255,255,255,.04);pointer-events:none;
-}
-.strip-letter::after{
-  content:'';position:absolute;top:-40px;left:-40px;
-  width:160px;height:160px;border-radius:50%;
-  background:rgba(255,255,255,.04);pointer-events:none;
-}
-.strip-label{
-  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(250,246,241,.35);font-weight:600;margin-bottom:14px;
+.contact-kicker{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(250,246,241,.45);font-weight:600;margin-bottom:12px;
   display:flex;align-items:center;gap:10px;
 }
-.strip-label::before{content:'';width:18px;height:1px;background:var(--w3)}
-.strip-h{font-family:var(--serif);font-size:26px;font-style:italic;color:var(--w2);margin-bottom:8px;line-height:1.3}
-.strip-p{font-size:13.5px;color:rgba(250,246,241,.58);line-height:1.8;margin-bottom:20px}
-.appt-prices{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.aprice{
-  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);
-  border-radius:5px;padding:10px 16px;text-align:center;
+.contact-kicker::before{content:'';width:18px;height:1px;background:var(--w3)}
+.contact-band h2{font-family:var(--serif);font-size:clamp(28px, 4vw, 36px);font-style:italic;color:var(--w2);line-height:1.25;margin-bottom:10px}
+.contact-lead{font-size:14.5px;color:rgba(250,246,241,.66);line-height:1.75;margin-bottom:18px;max-width:460px}
+.contact-mail{
+  display:inline-block;font-size:16px;color:var(--w2);
+  border-bottom:1px solid rgba(223,200,168,.45);margin-bottom:14px;
 }
-.aprice-dur{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(250,246,241,.4);margin-bottom:4px}
-.aprice-amt{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--w2)}
-.strip-btn{
+.contact-mail:hover{color:#fff}
+.contact-fb{
   display:inline-flex;align-items:center;gap:8px;
-  background:var(--w3);color:#fff;border:none;
-  padding:14px 28px;border-radius:5px;font-family:var(--sans);
-  font-size:13.5px;font-weight:600;cursor:pointer;
-  transition:background .15s,transform .15s;
+  color:rgba(250,246,241,.8);font-size:14px;margin-left:16px;
 }
-.strip-btn:hover{background:var(--w4);transform:translateY(-2px)}
-/* Letter form inside strip */
+.contact-fb svg{width:16px;height:16px}
+.contact-fb:hover{color:#fff}
 .ltr-form{display:flex;flex-direction:column;gap:12px}
 .ltr-field{display:flex;flex-direction:column;gap:5px}
-.ltr-field label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,246,241,.4);font-weight:600}
-.ltr-field input,
-.ltr-field select,
-.ltr-field textarea{
-  padding:10px 13px;
-  border:1px solid rgba(255,255,255,.13);border-radius:5px;
-  background:rgba(255,255,255,.07);color:var(--bg);
-  font-family:var(--sans);font-size:13.5px;outline:none;
-  transition:border-color .15s;
+.ltr-field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,246,241,.5);font-weight:600}
+.ltr-field input,.ltr-field select,.ltr-field textarea{
+  padding:11px 13px;border:1px solid rgba(255,255,255,.16);border-radius:5px;
+  background:rgba(255,255,255,.07);color:#faf6f1;font-size:16px;outline:none;width:100%;
 }
-.ltr-field input::placeholder,
-.ltr-field textarea::placeholder{color:rgba(250,246,241,.3)}
-.ltr-field input:focus,
-.ltr-field select:focus,
-.ltr-field textarea:focus{border-color:var(--w3)}
-.ltr-field select{appearance:none;cursor:pointer;color:rgba(250,246,241,.7)}
-.ltr-field select option{background:var(--w6);color:var(--bg)}
-.ltr-field textarea{height:90px;resize:none}
-@media(max-width:860px){.two-strips{grid-template-columns:1fr}}
-@media(max-width:540px){.strip{padding:28px 20px}}
+.ltr-field input::placeholder,.ltr-field textarea::placeholder{color:rgba(250,246,241,.35)}
+.ltr-field input:focus,.ltr-field select:focus,.ltr-field textarea:focus{border-color:var(--w3)}
+.ltr-field select{appearance:none;cursor:pointer;color:rgba(250,246,241,.85)}
+.ltr-field select option{background:var(--w6);color:#faf6f1}
+.ltr-field textarea{height:110px;resize:vertical;min-height:88px}
+.strip-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--w3);color:#fff;border:none;
+  padding:13px 22px;border-radius:5px;font-size:14.5px;font-weight:600;cursor:pointer;
+}
+.strip-btn:hover{background:var(--w4)}
+.strip-btn:disabled{opacity:.65;cursor:default}
+.form-note{min-height:1.2em;font-size:13px;color:var(--w2)}
 
-/* ─── FOOTER ─── */
-.footer{background:var(--w6);padding:40px 32px 20px}
+.footer{background:var(--w6);padding:40px 28px 20px;border-top:1px solid rgba(255,255,255,.06)}
 .footer-grid{
-  max-width:1220px;margin:0 auto;
-  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
-  gap:32px;padding-bottom:28px;
-  border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:20px;
+  max-width:1220px;margin:0 auto 20px;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;
+  padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);
 }
-.f-logo{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--w2);margin-bottom:6px}
-.f-tag{font-size:13px;color:rgba(250,246,241,.38);line-height:1.75;margin-bottom:16px}
-.f-socs{display:flex;gap:8px}
+.f-logo{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--w2);margin-bottom:6px}
+.f-tag{font-size:14px;color:rgba(250,246,241,.45);line-height:1.7;margin-bottom:14px}
 .f-soc{
-  width:34px;height:34px;border-radius:6px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
-  display:flex;align-items:center;justify-content:center;
-  font-size:12px;color:rgba(250,246,241,.45);transition:all .15s;
+  width:36px;height:36px;border-radius:6px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  display:inline-flex;align-items:center;justify-content:center;color:rgba(250,246,241,.75);
 }
-.f-soc:hover{background:rgba(255,255,255,.13);color:var(--w2)}
-.f-col-title{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,241,.35);font-weight:600;margin-bottom:14px}
-.f-links{display:flex;flex-direction:column;gap:10px}
-.f-link{font-size:13px;color:rgba(250,246,241,.48);transition:color .15s}
-.f-link:hover{color:var(--w3)}
-.footer-copy{max-width:1220px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(250,246,241,.22)}
+.f-soc:hover{background:rgba(255,255,255,.14);color:var(--w2)}
+.f-soc svg{width:16px;height:16px}
+.f-col-title{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,246,241,.4);font-weight:600;margin-bottom:12px}
+.f-links{display:flex;flex-direction:column;gap:9px}
+.f-link{font-size:14px;color:rgba(250,246,241,.58)}
+.f-link:hover{color:var(--w2)}
+.f-fb{display:inline-flex;align-items:center;gap:8px}
+.f-fb svg{width:14px;height:14px}
+.footer-copy{
+  max-width:1220px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:12px;color:rgba(250,246,241,.32);
+}
+.footer-copy a:hover{color:rgba(250,246,241,.6)}
 
-/* ─── REVEAL ─── */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
-.rv.in{opacity:1;transform:translateY(0)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
 
-/* ─── MOBILE ─── */
+#articleModal,#bookModal{
+  display:none;position:fixed;inset:0;z-index:2000;
+  align-items:flex-start;justify-content:center;
+  background:rgba(20,12,5,.65);padding:24px 16px;overflow-y:auto;
+}
+.art-modal-inner{position:relative;background:var(--bg);border-radius:10px;max-width:740px;width:100%;padding:48px 48px 56px;margin:0 auto}
+.art-modal-close{
+  position:absolute;top:14px;right:14px;background:none;
+  border:1.5px solid var(--line);font-size:16px;cursor:pointer;color:var(--ink3);
+  width:34px;height:34px;border-radius:50%;
+}
+.art-modal-cat{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em}
+.art-modal-title{font-family:var(--serif);font-size:clamp(24px,4vw,34px);font-weight:700;color:var(--ink);line-height:1.22;margin:10px 0 12px}
+.art-modal-info{font-size:13px;color:var(--ink3);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.art-body p{font-family:var(--serif);font-size:18px;line-height:1.85;color:var(--ink);margin:0 0 18px}
+.art-paywall{text-align:center;padding:28px 12px 8px}
+.art-pw-btn{background:var(--w5);color:#fff;border:none;border-radius:5px;padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer;margin-top:10px}
+
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(30,18,8,.55);align-items:center;justify-content:center;padding:16px;
+}
+.modal-card{background:#fff;border-radius:10px;width:min(400px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+.auth-tabs{display:flex;border-bottom:1px solid var(--line)}
+.auth-tabs button{flex:1;padding:15px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-size:14px;color:var(--ink3)}
+.auth-tabs button.on{color:var(--w5);font-weight:600;border-bottom-color:var(--w3)}
+.modal-pad{padding:22px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.field input{
+  width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:6px;
+  font-size:16px;outline:none;background:var(--bg);
+}
+.field input:focus{border-color:var(--w3)}
+.primary-btn,.ghost-btn{width:100%;padding:12px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer}
+.primary-btn{background:var(--w5);color:#fff;border:none}
+.ghost-btn{margin-top:8px;background:none;border:1.5px solid var(--line);color:var(--ink3)}
+.auth-err{font-size:13px;color:#9c2f24;margin-top:10px;min-height:18px}
+
+#toastWrap{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:min(360px,calc(100% - 24px))}
+.toast{
+  background:#1e1208;color:#fff;padding:12px 16px;border-radius:6px;
+  font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:auto;
+}
+.toast.success{background:#1e6b3a}
+.toast.error{background:#9c2f24}
+
 @media(max-width:920px){
   .layout{grid-template-columns:1fr}
-  .sidebar{display:none}
-  .hero{grid-template-columns:1fr}
-  .hero-body{border-left:none;border-top:1px solid var(--line)}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .appt-strip{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .hero{grid-template-columns:1fr;justify-items:center}
+  .hero-body{border-left:none;border-top:1px solid var(--line);width:100%}
+  .hero-photo{width:min(100%,440px);max-height:none}
+  .contact-inner,.footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .nav-brand,.ham-btn{display:flex}
+  .nav-wrap{padding:0 10px 0 16px}
 }
 @media(max-width:640px){
-  /* Masthead */
-  .masthead-name{font-size:34px;letter-spacing:.03em}
-  .masthead-eye{font-size:10px;letter-spacing:.12em}
-  .masthead-sub{font-size:13px}
-  .masthead{padding:16px 14px 14px}
-  /* Nav */
-  .nav-links{display:none}
-  .ham-btn{display:flex}
-  /* Page */
+  .topbar{padding:8px 14px}
+  .tb-mail{display:none}
+  .masthead{padding:18px 16px 14px}
   .page{padding:16px 12px}
-  .topbar{padding:6px 14px;font-size:10.5px}
-  /* Hero */
-  .hero{border-radius:4px}
-  .hero-photo{aspect-ratio:16/9}
-  .hero-body{padding:18px 16px}
-  .hero-h1{font-size:20px;margin-bottom:10px}
-  .hero-excerpt{font-size:13px;line-height:1.75;-webkit-line-clamp:3}
-  .hero-meta{font-size:11px;gap:8px;margin-bottom:14px}
-  /* Cards — нэг багана, зураг + текст хажуу хажуугаар */
-  .card-grid{grid-template-columns:1fr;gap:1px}
-  .card.w2{grid-column:span 1;display:flex;flex-direction:row;gap:0}
-  .card.w2 .card-thumb{width:110px;height:auto;flex-shrink:0;aspect-ratio:auto;border-right:1px solid var(--line);border-bottom:none}
-  .card.w2 .card-body{padding:14px}
-  .card.w2 .card-title{font-size:15px}
-  /* Regular cards — жижиг дэлгэцэнд хэвтээ layout */
-  .card:not(.w2){display:flex;flex-direction:row;gap:0}
-  .card:not(.w2) .card-thumb{width:90px;height:auto;flex-shrink:0;aspect-ratio:1/1;border-right:1px solid var(--line)}
-  .card:not(.w2) .card-body{padding:12px}
-  .card-title{font-size:14.5px;margin-bottom:6px}
+  .hero-body{padding:20px 16px}
+  .hero-excerpt{font-size:15px}
+  .about-card{grid-template-columns:1fr;justify-items:center;text-align:center;padding:18px 16px}
+  .about-photo{width:min(200px,70%)}
+  .s-tags,.s-stats{width:100%}
+  .s-tags{justify-content:center}
+  .place-card,.book-card{grid-template-columns:96px 1fr;gap:14px;padding:16px}
+  .book-cover{width:96px}
+  .book-title{font-size:24px}
+  .book-visual,.teach-visual{width:72px;height:96px}
+  .place-card h3{font-size:22px}
+  .card-grid{grid-template-columns:1fr}
+  .card.w2{grid-column:auto;display:flex;flex-direction:column}
+  .card.w2 .card-thumb{height:auto;aspect-ratio:16/9;border-right:none;border-bottom:1px solid var(--line)}
   .card-excerpt{display:none}
-  .card-meta{font-size:11px}
-  /* Article list */
-  .art-num{display:none}
-  .art-thumb{width:64px;height:50px}
-  .art-item-title{font-size:14.5px}
-  .art-item{gap:10px;padding:12px 0}
-  /* Section labels */
-  .sec-label{margin-bottom:12px}
-  .sec-label h2{font-size:13px}
-  /* Strips */
-  .strip{padding:24px 16px}
-  .strip-h{font-size:20px}
-  .strip-p{font-size:13px;margin-bottom:16px}
-  .appt-prices{gap:8px}
-  .aprice{padding:8px 12px;flex:1;min-width:0}
-  .aprice-amt{font-size:18px}
-  .strip-btn{width:100%;justify-content:center;padding:13px}
-  /* Pullquote */
-  .pq-band{padding:28px 16px}
-  .pq-band q{font-size:19px}
-  /* Footer */
+  .contact-band{padding:32px 16px}
+  .contact-fb{margin-left:0;margin-top:8px}
   .footer{padding:28px 16px 16px}
-  .footer-grid{grid-template-columns:1fr}
-  .footer-copy{flex-direction:column;gap:6px;text-align:center}
+  .footer-copy{flex-direction:column;text-align:center}
+  .band{padding:32px 16px}
+  .art-modal-inner{padding:36px 18px 32px}
+  #toastWrap{left:12px;right:12px;max-width:none}
 }
-
-/* ─── ARTICLE MODAL ─── */
-#articleModal{display:none;position:fixed;inset:0;z-index:2000;align-items:flex-start;justify-content:center;background:rgba(20,12,5,.65);backdrop-filter:blur(4px);padding:24px 16px;overflow-y:auto}
-.art-modal-inner{position:relative;background:var(--w1);border-radius:10px;max-width:740px;width:100%;padding:52px 60px 60px;margin:0 auto}
-.art-modal-close{position:absolute;top:14px;right:14px;background:none;border:1.5px solid var(--line);font-size:16px;cursor:pointer;color:var(--ink3);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background .15s}
-.art-modal-close:hover{background:var(--w3)}
-.art-modal-meta{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.art-modal-cat{font-family:var(--sans);font-size:11.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em}
-.art-modal-title{font-family:var(--serif);font-size:clamp(22px,4vw,34px);font-weight:700;color:var(--ink);line-height:1.22;margin:0 0 14px}
-.art-modal-info{font-family:var(--sans);font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:8px;margin-bottom:36px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
-.art-body p,.art-body-preview p{font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--ink);margin:0 0 22px}
-.art-paywall{text-align:center;padding:56px 24px 8px;background:linear-gradient(to bottom,transparent,var(--w1) 35%);margin-top:-70px;position:relative}
-.art-paywall-inner{display:inline-flex;flex-direction:column;align-items:center;gap:12px}
-.art-paywall-inner>span{font-size:36px}
-.art-paywall-inner>p{font-family:var(--sans);font-size:15px;color:var(--ink);margin:0;font-weight:500}
-.art-pw-btn{background:var(--w5);color:#fff;border:none;border-radius:5px;padding:11px 28px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s}
-.art-pw-btn:hover{opacity:.85}
-.art-skeleton{animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-@media(max-width:640px){.art-modal-inner{padding:36px 22px 40px}}
 </style>
 </head>
-<body>
+<body id="top">
 
-<!-- Mobile nav -->
 <div class="mobile-nav" id="mobileNav">
-  <button class="mob-close" onclick="closeMob()">✕</button>
-  <a class="nl" href="#" onclick="closeMob()">Нүүр</a>
-  <a class="nl" href="#articles" onclick="closeMob()">Бичвэрүүд</a>
+  <button class="mob-close" type="button" onclick="closeMob()" aria-label="Цэс хаах">✕</button>
+  <a class="nl" href="#top" onclick="closeMob()">Нүүр</a>
+  <a class="nl" href="#about" onclick="closeMob()">Миний тухай</a>
+  <a class="nl" href="#articles" onclick="closeMob()">Бичвэр</a>
   <a class="nl" href="#book" onclick="closeMob()">Ном</a>
-  <a class="nl" href="#podcast" onclick="closeMob()">Подкаст</a>
-  <a class="nl" href="#services" onclick="closeMob()">Үйлчилгээ</a>
-  <a class="nl" href="#appointment" onclick="closeMob()">💙 Цаг авах</a>
+  <a class="nl" href="#training" onclick="closeMob()">Сургалт</a>
+  <a class="nl" href="#contact" onclick="closeMob()">Захиа бичих</a>
 </div>
 
-<!-- TOP BAR -->
 <div class="topbar">
   <div class="tb-left">
     <span>Бурмаа Батмөнх</span>
-    <a href="mailto:info@buram.mn">info@buram.mn</a>
+    <a class="tb-mail" href="mailto:buramhan9910@gmail.com">buramhan9910@gmail.com</a>
   </div>
-  <div class="tb-right">
-    <a class="tb-soc" href="https://www.facebook.com/profile.php?id=61580819760713" target="_blank">f</a>
-    <a class="tb-soc" href="#">ig</a>
-    <a class="tb-soc" href="#">yt</a>
-  </div>
+  <a class="tb-soc" href="https://www.facebook.com/burmaa.batmunkh.2025/" target="_blank" rel="noopener noreferrer me" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.1 5.66 21.24 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.1 22 12.07z"/></svg>
+  </a>
 </div>
 
-<!-- MASTHEAD -->
-<div class="masthead">
-  <p class="masthead-eye">Сэтгүүлч · Зохиолч · Чиний найз · Бали, Индонез</p>
-  <div class="masthead-name">Buram.mn</div>
-  <p class="masthead-sub">Чи ганцаараа биш — хуваалцаж, эдгэрч, хамтдаа давъя</p>
-</div>
+<header class="masthead">
+  <p class="masthead-eye">Дотно · Buram.mn</p>
+  <h1 class="masthead-name">Бурмаа Батмөнх</h1>
+  <p class="masthead-sub">Сэтгүүлч. Номын редактор. Бичиж, түүх ярихыг заадаг.</p>
+</header>
 
-<!-- NAV -->
-<nav class="nav" id="mainNav">
-  <div class="nav-wrap" id="navLinks">
-    <a class="nl on" href="#">Нүүр</a>
-    <a class="nl" href="#articles">Бичвэрүүд</a>
-    <a class="nl" href="#book">Ном</a>
-    <a class="nl" href="#podcast">Подкаст</a>
-    <a class="nl" href="#services">Үйлчилгээ</a>
-    <a class="nl" href="#training">Сургалт</a>
-    <a class="nl" href="#contact">Холбоо</a>
-    <a class="nl nl-cta" href="#appointment">💙 Цаг авах</a>
-    <button id="authBtn" style="margin-left:8px;flex-shrink:0;background:transparent;border:1.5px solid var(--line);border-radius:4px;padding:0 14px;height:34px;cursor:pointer;font-family:var(--sans);font-size:12px;color:var(--ink3);transition:all .15s;white-space:nowrap" onmouseover="this.style.borderColor='var(--w3)';this.style.color='var(--w4)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--ink3)'">Нэвтрэх</button>
-    <button class="ham-btn" id="hamBtn" onclick="toggleMob()">
+<nav class="nav" id="mainNav" aria-label="Гол цэс">
+  <div class="nav-wrap">
+    <a class="nav-brand" href="#top">Buram.mn</a>
+    <div class="nav-links">
+      <a class="nl" href="#top">Нүүр</a>
+      <a class="nl" href="#about">Тухай</a>
+      <a class="nl" href="#articles">Бичвэр</a>
+      <a class="nl" href="#book">Ном</a>
+      <a class="nl" href="#training">Сургалт</a>
+      <a class="nl nl-cta" href="#contact">Захиа бичих</a>
+    </div>
+    <button id="authBtn" type="button">Нэвтрэх</button>
+    <button class="ham-btn" id="hamBtn" type="button" aria-label="Цэс" aria-expanded="false" onclick="toggleMob()">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<!-- PAGE -->
 <div class="page">
-
-  <!-- HERO -->
-  <div class="hero rv" id="heroSection">
-    <div class="hero-photo" id="heroPhoto">
-      <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#b8845a" stroke-width="1.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span class="ph-label">Таны зураг энд орно</span>
+  <section class="hero" aria-label="Танилцуулга">
+    <div class="hero-photo">
+      <img src="images/burmaa.jpg" alt="Батмөнх Бурмаа" width="1229" height="1600" fetchpriority="high">
     </div>
     <div class="hero-body">
-      <p class="hero-tag" id="heroTag">Онцлох бичвэр</p>
-      <h1 class="hero-h1 art-skeleton" id="heroTitle" style="min-height:40px">&#8203;</h1>
-      <p class="hero-excerpt" id="heroExcerpt"></p>
-      <div class="hero-meta" id="heroMeta"></div>
-      <a href="#" class="read-more" id="heroReadMore" onclick="return false" style="visibility:hidden">
-        Цааш унших
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      <p class="hero-tag">Танилцуулга</p>
+      <h2 class="hero-h1">Үгээр ойр байя</h2>
+      <p class="hero-excerpt">Монголын үндэсний телевизэд 22 жил ажилласан. Ном редакторлодог. Бичих, түүх ярихыг заадаг.</p>
+      <a class="read-more" href="#about">
+        Миний тухай
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
-  </div>
+  </section>
 
-  <!-- 2-COL LAYOUT -->
   <div class="layout">
-
-    <!-- MAIN COLUMN -->
     <main>
-
-      <!-- Card grid -->
-      <div id="articles">
-        <div class="sec-label"><h2>Шинэ бичвэрүүд</h2></div>
-        <div class="card-grid" id="cardGrid">
-          <div style="padding:40px;text-align:center;color:var(--ink3);font-size:14px;grid-column:1/-1" class="art-skeleton">Ачааллаж байна...</div>
-        </div>
-      </div>
-
-      <div class="sec-label" style="margin-top:8px"><h2>Сүүлд нийтлэгдсэн</h2></div>
-      <div class="art-list" id="artList">
-        <div style="padding:20px;text-align:center;color:var(--ink3);font-size:14px" class="art-skeleton">Ачааллаж байна...</div>
-      </div>
-
-    </main>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-      <div class="s-author rv">
-        <div class="s-author-top">
-          <div class="s-avatar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.3"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <section id="about" class="rv">
+        <div class="sec-label"><h2>Миний тухай</h2></div>
+        <div class="about-card">
+          <div class="about-photo">
+            <img src="images/burmaa.jpg" alt="Батмөнх Бурмаа" width="1229" height="1600" loading="lazy">
           </div>
           <div>
-            <p class="s-name">Бурмаа Батмөнх</p>
-            <p class="s-role">Сэтгүүлч · Зохиолч · 🌊 Бали</p>
-          </div>
-        </div>
-        <div class="s-body">
-          <p class="s-bio">25 жилийн сэтгүүлч. Ганц бие ээж. Сэтгэл зүйн оюутан. Хүмүүсийн нууцыг сонсдог найз.</p>
-          <div class="s-tags">
-            <span class="s-tag">📰 Сэтгүүлч</span>
-            <span class="s-tag">📖 Зохиолч</span>
-            <span class="s-tag">🧠 Сэтгэл зүй</span>
-          </div>
-          <div class="s-stats">
-            <div class="s-stat"><div class="s-stat-n">25</div><div class="s-stat-l">Жилийн туршлага</div></div>
-            <div class="s-stat"><div class="s-stat-n">100+</div><div class="s-stat-l">Бичвэрийн хуудас</div></div>
-          </div>
-          <a href="#appointment" class="s-btn">💙 Цаг авах</a>
-        </div>
-      </div>
-
-      <div class="s-sub rv">
-        <h3>Шинэ бичвэрийг хамгийн түрүүнд уншаарай</h3>
-        <p>Долоо хоног бүрийн шинэ нийтлэл, нуугдмал подкаст таны имэйлд ирнэ.</p>
-        <input type="email" placeholder="Таны имэйл хаяг...">
-        <button>Захиалах →</button>
-        <small>Спам илгээхгүй. Хэзээ ч татгалзаж болно.</small>
-      </div>
-
-      <div class="s-box rv" id="podcast">
-        <div class="s-box-head"><h3>Подкаст</h3></div>
-        <div class="s-box-body">
-          <div class="pod-row">
-            <div class="pod-ico"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="17" height="17"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
-            <div class="pod-info">
-              <p class="pod-title">Тэр өглөөний тухай ярилаа</p>
-              <p class="pod-meta">Анги 1 · 34 мин · Үнэгүй</p>
+            <p class="about-name">Бурмаа Батмөнх</p>
+            <p class="about-role">Сэтгүүлч · Номын редактор · Бичгийн багш</p>
+            <p class="about-bio">Би Бурмаа Батмөнх. Сэтгүүлч мэргэжилтэй, «Дээдсийн хүрээлэн» сонин, Хэвлэлийн хүрээлэнгийн СЗДК, МҮОНТ-д сэтгүүлчээр, City Channel Home Shopping-д захирлаар ажиллаж байсан. Монголын үндэсний телевизэд 22 жил. Хоёр хүүхэдтэй. Хувийн нэр маань Дотно.</p>
+            <div class="s-tags">
+              <span class="s-tag">Сэтгүүлч</span>
+              <span class="s-tag">Номын редактор</span>
+              <span class="s-tag">Бичгийн багш</span>
             </div>
-            <button class="play-btn"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></button>
-          </div>
-          <div class="pod-row">
-            <div class="pod-ico"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="17" height="17"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
-            <div class="pod-info">
-              <p class="pod-title">Нулимс ч гэсэн хариулт болдог</p>
-              <p class="pod-meta">Анги 2 · 41 мин · Захиалагч</p>
+            <div class="s-stats">
+              <div class="s-stat"><div class="s-stat-n">22</div><div class="s-stat-l">Жил, Үндэсний телевиз</div></div>
+              <div class="s-stat"><div class="s-stat-n">20+</div><div class="s-stat-l">Жил, хэвлэл мэдээлэлд</div></div>
             </div>
-            <button class="play-btn"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="s-box rv" id="services">
-        <div class="s-box-head"><h3>Үйлчилгээ</h3></div>
-        <div class="s-box-body">
-          <div class="svc-row"><span class="svc-em">🎬</span><span class="svc-name">Рийл бэлтгэх</span><span class="svc-price">₮2,500,000/сар</span><span class="svc-arr">›</span></div>
-          <div class="svc-row"><span class="svc-em">📺</span><span class="svc-name">Нэвтрүүлэг</span><span class="svc-price">Үнэ тохиролцооны</span><span class="svc-arr">›</span></div>
-          <div class="svc-row"><span class="svc-em">✍️</span><span class="svc-name">Намтар бичих</span><span class="svc-price">Үнэ тохиролцооны</span><span class="svc-arr">›</span></div>
-          <div class="svc-row"><span class="svc-em">💬</span><span class="svc-name">Сонсогч найз</span><span class="svc-price">₮25,000–50,000/цаг</span><span class="svc-arr">›</span></div>
+      <section id="articles" class="rv">
+        <div class="sec-label"><h2>Бичвэрүүд</h2></div>
+        <p class="quiet-note" id="articlesEmpty">Шинэ бичвэр энд гарна. Одоогоор нийтлэл алга.</p>
+        <div class="card-grid is-hidden" id="cardGrid"></div>
+        <div id="artListBlock" class="is-hidden">
+          <div class="sec-label"><h2>Бусад бичвэр</h2></div>
+          <div class="art-list" id="artList"></div>
         </div>
-      </div>
+      </section>
+
+      <section id="book" class="rv">
+        <div class="sec-label"><h2>Ном</h2></div>
+        <article class="book-card">
+          <div class="book-cover" id="bookCover" aria-hidden="true"></div>
+          <div>
+            <p class="book-badge">Удахгүй</p>
+            <h3 class="book-title">Хичээхгүй байх эрх</h3>
+            <p class="book-sub">Унаад босохын тэмдэглэл</p>
+            <p class="book-desc">Энэ ном "Бос!" гэж хашгирсан ном биш. "Чи тэнд байгаа бол би ойлгож байна" гэж чиний чихэнд шивнэсэн ном.</p>
+            <p class="book-desc">Чи ганцаараа биш.</p>
+            <button class="book-read" id="bookRead" type="button" onclick="openBook(0)">Оршлоос унших</button>
+          </div>
+        </article>
+        <ol class="toc" id="bookToc">
+          <li><button type="button" data-ch="0"><span>Оршил</span><span class="toc-go">Унших</span></button></li>
+          <li class="toc-part">I хэсэг · Нурах</li>
+          <li><button type="button" data-ch="1"><span>1. Инээмсэглэж сурсан, гэхдээ жаргалтай байж сурсангүй</span><span class="toc-go">Унших</span></button></li>
+          <li><button type="button" data-ch="2"><span>2. Наймаа</span><span class="toc-go">Унших</span></button></li>
+          <li><button type="button" data-ch="3"><span>3. Хоёр дахь уналт</span><span class="toc-go">Унших</span></button></li>
+          <li class="toc-locked"><span>4. Үхвэл үх дээ</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-part">II хэсэг · Гэрэл</li>
+          <li class="toc-locked"><span>5. Хоёр жижигхэн гэрэл</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-locked"><span>6. Ганган машин</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-locked"><span>7. Сэтгэлийн өрийн данс</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-locked"><span>8. Жижиг жаргалууд</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-part">III хэсэг · Тэнцвэр</li>
+          <li class="toc-locked"><span>9. Өвлийн идэш</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-locked"><span>10. Хоёр ах, хоёр итгэл</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-locked"><span>11. Ганцаараа байхыг сурах</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-locked"><span>12. Хичээхгүй байх эрх</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-locked"><span>13. Нам гүмийн захидал</span><span class="toc-soon">Удахгүй</span></li>
+          <li class="toc-locked"><span>Эпилог</span><span class="toc-soon">Удахгүй</span></li>
+        </ol>
+      </section>
+
+      <section id="training" class="rv">
+        <div class="sec-label"><h2>Сургалт</h2></div>
+        <div class="place-card">
+          <div class="teach-visual" aria-hidden="true"></div>
+          <div>
+            <h3>Бичих, түүх ярих</h3>
+            <p>Бичих, өөрийн түүхээ ярихыг хүссэн хүмүүстэй хамт суудаг. Өдөр, бүлэг тогтсон хойно энд бичнэ. Сонирхож байвал захиа үлдээгээрэй.</p>
+            <a class="place-link" href="#contact" data-topic="Сургалт">Сургалтын талаар асуух</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <form class="s-sub rv" id="subForm" onsubmit="return false">
+        <h3>Шинэ бичвэр гарахад хэлье</h3>
+        <p>Имэйл хаягаа үлдээгээрэй. Нийтлэл гарахад эндээс мэдэгдэнэ.</p>
+        <input id="subEmail" type="email" autocomplete="email" placeholder="Имэйл хаяг" aria-label="Имэйл хаяг">
+        <button type="submit" id="subBtn">Захиалах</button>
+        <small>Өөр зүйлд ашиглахгүй.</small>
+      </form>
 
       <div class="s-box rv">
-        <div class="s-box-head"><h3>Уншигчдын сэтгэгдэл</h3></div>
+        <div class="s-box-head"><h3>Юу хийдэг вэ</h3></div>
         <div class="s-box-body">
-          <div class="testi-row">
-            <div class="testi-stars">★★★★★</div>
-            <p class="testi-txt">"Ганцаараа биш гэдгээ ойлголоо. Маш их баярлалаа."</p>
-            <p class="testi-nm">— Болормаа Д.</p>
-          </div>
-          <div class="testi-row">
-            <div class="testi-stars">★★★★★</div>
-            <p class="testi-txt">"Миний өнгөрсөн таван жилийг үгэнд буулгасан юм шиг санагдлаа. Нулимстайгаар уншлаа."</p>
-            <p class="testi-nm">— Ганбаатар Х.</p>
-          </div>
-          <div class="testi-row">
-            <div class="testi-stars">★★★★★</div>
-            <p class="testi-txt">"Монгол хэл дээр ийм гүнзгий, үнэнч бичигдсэн зүйл удаан хугацаанд уншаагүй байлаа."</p>
-            <p class="testi-nm">— Номин-Эрдэнэ С.</p>
-          </div>
+          <a class="svc-row" href="#about"><span class="svc-name">Телевизийн сэтгүүл зүй</span><span class="svc-arr" aria-hidden="true">›</span></a>
+          <a class="svc-row" href="#book"><span class="svc-name">Хичээхгүй байх эрх</span><span class="svc-arr" aria-hidden="true">›</span></a>
+          <a class="svc-row" href="#training"><span class="svc-name">Бичих, түүх ярих</span><span class="svc-arr" aria-hidden="true">›</span></a>
         </div>
       </div>
-
     </aside>
-  </div><!-- /layout -->
-
-</div><!-- /page -->
-
-<!-- PULLQUOTE -->
-<div class="pq-band rv">
-  <q>Бусдад хуваалцсан зовлон хоёр дахин хөнгөрч, хуваалцаагүй нь хоёр дахин хүндэрдэг.</q>
-  <cite>— Бурмаа Батмөнх · Buram.mn</cite>
+  </div>
 </div>
 
-<!-- TWO STRIPS: Цаг захиалах + Захиа илгээх -->
-<div class="two-strips rv" id="appointment">
+<div class="band rv">
+  <p>Хорин гаруй жил хүний түүх сонсож, бичиж ирлээ. Энд ч тэр үгээ үлдээе.</p>
+  <cite>Бурмаа Батмөнх</cite>
+</div>
 
-  <!-- Цаг захиалах -->
-  <div class="strip strip-appt">
-    <p class="strip-label">Онлайн уулзалт</p>
-    <h3 class="strip-h">"Зүгээр л хуваалцаарай. Би сонсож байна."</h3>
-    <p class="strip-p">Шүүмжлэлгүй, буруутгалгүй — зүгээр л чамайг сонсох хүн энд байна. Чат, дуудлага, видео дуудлагаар холбогдоно.</p>
-    <div class="appt-prices">
-      <div class="aprice"><div class="aprice-dur">30 минут</div><div class="aprice-amt">₮25,000</div></div>
-      <div class="aprice"><div class="aprice-dur">60 минут</div><div class="aprice-amt">₮45,000</div></div>
-      <div class="aprice"><div class="aprice-dur">Сарын дэмжлэг</div><div class="aprice-amt">₮150,000</div></div>
+<section class="contact-band rv" id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="contact-kicker">Холбоо барих</p>
+      <h2>Надад захиа бичээрэй.</h2>
+      <p class="contact-lead">Ном, сургалт, хамтын ажил, эсвэл зүгээр мэндчилгээ. Доор үлдээгээрэй, эсвэл шууд имэйлээр явуулаарай.</p>
+      <a class="contact-mail" href="mailto:buramhan9910@gmail.com">buramhan9910@gmail.com</a>
+      <a class="contact-fb" href="https://www.facebook.com/burmaa.batmunkh.2025/" target="_blank" rel="noopener noreferrer me">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.1 5.66 21.24 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.1 22 12.07z"/></svg>
+        Facebook
+      </a>
     </div>
-    <button class="strip-btn">Цаг захиалах →</button>
-  </div>
-
-  <!-- Захиа илгээх -->
-  <div class="strip strip-letter" id="letter">
-    <p class="strip-label">Чиний түүх</p>
-    <h3 class="strip-h">"Надад захидал бичээрэй."</h3>
-    <p class="strip-p">Таны нэрийг нуун, таны түүхийг найруулж бичээд бусдад хүргэнэ. Мэргэжлийн сэтгэл зүйч болон холбогдох мэргэжилтний зөвлөгөөг хамт хүргэнэ.</p>
-    <div class="ltr-form">
+    <form class="ltr-form" id="letterForm" onsubmit="return false">
       <div class="ltr-field">
-        <label>Нэр (нууцлах боломжтой)</label>
-        <input type="text" placeholder="Таны нэр эсвэл хоч нэр...">
+        <label for="letterName">Нэр</label>
+        <input id="letterName" name="name" type="text" autocomplete="name" placeholder="Таны нэр">
       </div>
       <div class="ltr-field">
-        <label>Сэдэв</label>
-        <select>
-          <option>Өөрийн түүхийг хуваалцах</option>
-          <option>Надаар түүхээ бичүүлэх</option>
-          <option>Зүгээр л хуваалцах</option>
+        <label for="letterEmail">Имэйл</label>
+        <input id="letterEmail" name="email" type="email" autocomplete="email" placeholder="Таны имэйл" required>
+      </div>
+      <div class="ltr-field">
+        <label for="letterTopic">Сэдэв</label>
+        <select id="letterTopic" name="topic">
+          <option>Мэндчилгээ</option>
+          <option>Ном, редактор</option>
+          <option>Сургалт</option>
+          <option>Хамтран ажиллах</option>
         </select>
       </div>
       <div class="ltr-field">
-        <label>Захиа</label>
-        <textarea placeholder="Чиний хуваалцмаар зүйл энд байна..."></textarea>
+        <label for="letterMessage">Захиа</label>
+        <textarea id="letterMessage" name="message" placeholder="Энд бичээрэй" required></textarea>
       </div>
-      <button class="strip-btn">Илгээх 💙</button>
-    </div>
+      <button class="strip-btn" id="letterSend" type="submit">Илгээх</button>
+      <p class="form-note" id="letterNote" role="status"></p>
+    </form>
   </div>
+</section>
 
-</div>
-
-<!-- FOOTER -->
-<footer class="footer" id="contact">
+<footer class="footer">
   <div class="footer-grid">
     <div>
       <div class="f-logo">Buram.mn</div>
-      <p class="f-tag">Чи ганцаараа биш.<br>Хамтдаа давъя. 💙</p>
-      <div class="f-socs">
-        <a class="f-soc" href="https://www.facebook.com/profile.php?id=61580819760713" target="_blank">f</a>
-        <a class="f-soc" href="#">ig</a>
-        <a class="f-soc" href="#">yt</a>
-        <a class="f-soc" href="mailto:info@buram.mn">@</a>
-      </div>
+      <p class="f-tag">Дотно. Бурмаа Батмөнхийн хуудас.</p>
+      <a class="f-soc" href="https://www.facebook.com/burmaa.batmunkh.2025/" target="_blank" rel="noopener noreferrer me" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.1 5.66 21.24 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.1 22 12.07z"/></svg>
+      </a>
     </div>
     <div>
-      <p class="f-col-title">Бичвэрүүд</p>
+      <p class="f-col-title">Хуудас</p>
       <div class="f-links">
-        <a class="f-link" href="#">Намтар · Миний зам</a>
-        <a class="f-link" href="#">Ганцаардал</a>
-        <a class="f-link" href="#">Харилцаа</a>
-        <a class="f-link" href="#">Санхүү</a>
-        <a class="f-link" href="#">Аялал · Бали</a>
-      </div>
-    </div>
-    <div>
-      <p class="f-col-title">Үйлчилгээ</p>
-      <div class="f-links">
-        <a class="f-link" href="#">Ном · E-book</a>
-        <a class="f-link" href="#">Подкаст</a>
-        <a class="f-link" href="#">Цаг авах</a>
-        <a class="f-link" href="#">Сургалт</a>
-        <a class="f-link" href="#">Ghostwriting</a>
+        <a class="f-link" href="#about">Миний тухай</a>
+        <a class="f-link" href="#articles">Бичвэрүүд</a>
+        <a class="f-link" href="#book">Ном</a>
+        <a class="f-link" href="#training">Сургалт</a>
       </div>
     </div>
     <div>
       <p class="f-col-title">Холбоо барих</p>
       <div class="f-links">
-        <a class="f-link" href="mailto:info@buram.mn">info@buram.mn</a>
-        <a class="f-link" href="#">Захиа илгээх</a>
-        <a class="f-link" href="#">Хамтран ажиллах</a>
+        <a class="f-link" href="mailto:buramhan9910@gmail.com">buramhan9910@gmail.com</a>
+        <a class="f-link" href="#contact">Захиа бичих</a>
+        <a class="f-link f-fb" href="https://www.facebook.com/burmaa.batmunkh.2025/" target="_blank" rel="noopener noreferrer me">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.1 5.66 21.24 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.1 22 12.07z"/></svg>
+          Facebook
+        </a>
       </div>
     </div>
   </div>
   <div class="footer-copy">
-    <span>© 2026 Бурмаа Батмөнх · Buram.mn · Бүх эрх хамгаалагдсан</span>
-    <span><a href="/admin" style="color:rgba(250,246,241,.22);text-decoration:none;transition:color .15s" onmouseover="this.style.color='rgba(250,246,241,.55)'" onmouseout="this.style.color='rgba(250,246,241,.22)'">⚙ Админ</a> · info@buram.mn</span>
+    <span>© 2026 Бурмаа Батмөнх · Buram.mn</span>
+    <a href="/admin">Админ</a>
   </div>
 </footer>
 
-<script>
-/* Scroll shadow */
-const nav = document.getElementById('mainNav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
-
-/* Mobile nav */
-function toggleMob() {
-  document.getElementById('mobileNav').classList.toggle('open');
-  document.getElementById('hamBtn').classList.toggle('open');
-  document.body.style.overflow = document.getElementById('mobileNav').classList.contains('open') ? 'hidden' : '';
-}
-function closeMob() {
-  document.getElementById('mobileNav').classList.remove('open');
-  document.getElementById('hamBtn')?.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-/* Scroll reveal */
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
-}, { threshold: 0.06 });
-document.querySelectorAll('.rv').forEach(el => obs.observe(el));
-</script>
-
-<!-- ══ ARTICLE READING MODAL ══ -->
-<div id="articleModal" style="display:none;position:fixed;inset:0;z-index:2000;align-items:flex-start;justify-content:center;background:rgba(20,12,5,.65);backdrop-filter:blur(4px);padding:24px 16px;overflow-y:auto">
+<div id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
   <div class="art-modal-inner">
-    <button class="art-modal-close" onclick="closeArticleModal()">✕</button>
+    <button class="art-modal-close" type="button" onclick="closeBook()" aria-label="Хаах">✕</button>
+    <p class="art-modal-cat" id="bookModalKicker">Хичээхгүй байх эрх</p>
+    <h2 class="art-modal-title" id="bookModalTitle"></h2>
+    <div class="art-body" id="bookModalBody"></div>
+    <div class="book-end is-hidden" id="bookEnd">
+      <p>Үргэлжлэлийг удахгүй Mbook дээрээс сонсоорой</p>
+      <a class="book-mbook is-hidden" id="bookMbook" target="_blank" rel="noopener noreferrer">Mbook</a>
+    </div>
+    <div class="book-turn">
+      <button type="button" id="bookPrev">Өмнөх бүлэг</button>
+      <button type="button" id="bookNext">Дараагийн бүлэг</button>
+    </div>
+  </div>
+</div>
+
+<div id="articleModal" role="dialog" aria-modal="true" aria-labelledby="artModalTitle">
+  <div class="art-modal-inner">
+    <button class="art-modal-close" type="button" onclick="closeArticleModal()" aria-label="Хаах">✕</button>
     <div id="artModalContent"></div>
   </div>
 </div>
 
-<!-- ══ AUTH MODAL ══ -->
-<div id="authModal" style="display:none;position:fixed;inset:0;z-index:500;background:rgba(30,18,8,.55);backdrop-filter:blur(4px);align-items:center;justify-content:center">
-  <div style="background:#fff;border-radius:10px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden">
-    <div style="display:flex;border-bottom:1px solid var(--line)">
-      <button id="tabLogin" onclick="switchAuthTab('login')" style="flex:1;padding:16px;background:none;border:none;cursor:pointer;font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--w5);border-bottom:2px solid var(--w3)">Нэвтрэх</button>
-      <button id="tabReg" onclick="switchAuthTab('register')" style="flex:1;padding:16px;background:none;border:none;cursor:pointer;font-family:var(--sans);font-size:13.5px;color:var(--ink3);border-bottom:2px solid transparent">Бүртгүүлэх</button>
+<div class="modal-bg" id="authModal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Нэвтрэх">
+    <div class="auth-tabs">
+      <button type="button" id="tabLogin" class="on" onclick="switchAuthTab('login')">Нэвтрэх</button>
+      <button type="button" id="tabReg" onclick="switchAuthTab('register')">Бүртгүүлэх</button>
     </div>
-    <div style="padding:24px">
-      <!-- Login -->
+    <div class="modal-pad">
       <div id="authLoginForm">
-        <div style="margin-bottom:12px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px">Имэйл</label><input id="aEmail" type="email" placeholder="name@example.com" style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:14px;outline:none;background:var(--bg)" onfocus="this.style.borderColor='var(--w3)'" onblur="this.style.borderColor='var(--line)'"></div>
-        <div style="margin-bottom:16px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px">Нууц үг</label><input id="aPwd" type="password" placeholder="••••••••" style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:14px;outline:none;background:var(--bg)" onfocus="this.style.borderColor='var(--w3)'" onblur="this.style.borderColor='var(--line)'" onkeydown="if(event.key==='Enter')doAuth('login')"></div>
-        <button onclick="doAuth('login')" style="width:100%;padding:12px;background:var(--w5);color:#fff;border:none;border-radius:6px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer">Нэвтрэх →</button>
+        <div class="field"><label for="aEmail">Имэйл</label><input id="aEmail" type="email" autocomplete="username" placeholder="Имэйл хаяг"></div>
+        <div class="field"><label for="aPwd">Нууц үг</label><input id="aPwd" type="password" autocomplete="current-password" placeholder="Нууц үг"></div>
+        <button class="primary-btn" type="button" onclick="doAuth('login')">Нэвтрэх</button>
       </div>
-      <!-- Register -->
-      <div id="authRegForm" style="display:none">
-        <div style="margin-bottom:12px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px">Нэр</label><input id="aName" type="text" placeholder="Таны нэр" style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:14px;outline:none;background:var(--bg)" onfocus="this.style.borderColor='var(--w3)'" onblur="this.style.borderColor='var(--line)'"></div>
-        <div style="margin-bottom:12px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px">Имэйл</label><input id="aRegEmail" type="email" placeholder="name@example.com" style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:14px;outline:none;background:var(--bg)" onfocus="this.style.borderColor='var(--w3)'" onblur="this.style.borderColor='var(--line)'"></div>
-        <div style="margin-bottom:16px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px">Нууц үг</label><input id="aRegPwd" type="password" placeholder="••••••••" style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:14px;outline:none;background:var(--bg)" onfocus="this.style.borderColor='var(--w3)'" onblur="this.style.borderColor='var(--line)'" onkeydown="if(event.key==='Enter')doAuth('register')"></div>
-        <button onclick="doAuth('register')" style="width:100%;padding:12px;background:var(--w5);color:#fff;border:none;border-radius:6px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer">Бүртгүүлэх →</button>
+      <div id="authRegForm" class="is-hidden">
+        <div class="field"><label for="aName">Нэр</label><input id="aName" type="text" autocomplete="name" placeholder="Таны нэр"></div>
+        <div class="field"><label for="aRegEmail">Имэйл</label><input id="aRegEmail" type="email" autocomplete="email" placeholder="Имэйл хаяг"></div>
+        <div class="field"><label for="aRegPwd">Нууц үг</label><input id="aRegPwd" type="password" autocomplete="new-password" placeholder="6-аас дээш тэмдэгт"></div>
+        <button class="primary-btn" type="button" onclick="doAuth('register')">Бүртгүүлэх</button>
       </div>
-      <p id="authErr" style="font-size:12.5px;color:#c0392b;margin-top:10px;min-height:18px"></p>
-      <button onclick="closeAuthModal()" style="width:100%;margin-top:8px;padding:10px;background:none;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:13px;cursor:pointer;color:var(--ink3)">Хаах</button>
+      <p class="auth-err" id="authErr" role="status"></p>
+      <button class="ghost-btn" type="button" onclick="closeAuthModal()">Хаах</button>
     </div>
   </div>
 </div>
 
-<!-- ══ APPOINTMENT MODAL ══ -->
-<div id="apptModal" style="display:none;position:fixed;inset:0;z-index:500;background:rgba(30,18,8,.55);backdrop-filter:blur(4px);align-items:center;justify-content:center">
-  <div style="background:#fff;border-radius:10px;width:460px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)">
-    <div style="padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between">
-      <h3 style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--w5)">Цаг захиалах 💙</h3>
-      <button onclick="closeApptModal()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--ink3);line-height:1">✕</button>
-    </div>
-    <div style="padding:20px 24px">
-      <div style="margin-bottom:12px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;font-weight:600">Нэр</label><input id="apptName" type="text" placeholder="Таны нэр..." style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:13.5px;outline:none;background:var(--bg)" onfocus="this.style.borderColor='var(--w3)'" onblur="this.style.borderColor='var(--line)'"></div>
-      <div style="margin-bottom:12px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;font-weight:600">Имэйл</label><input id="apptEmail" type="email" placeholder="name@example.com" style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:13.5px;outline:none;background:var(--bg)" onfocus="this.style.borderColor='var(--w3)'" onblur="this.style.borderColor='var(--line)'"></div>
-      <div style="margin-bottom:12px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;font-weight:600">Утасны дугаар</label><input id="apptPhone" type="tel" placeholder="+976 xxxxxxxx" style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:13.5px;outline:none;background:var(--bg)" onfocus="this.style.borderColor='var(--w3)'" onblur="this.style.borderColor='var(--line)'"></div>
-      <div style="margin-bottom:12px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;font-weight:600">Ярилцах сэдэв</label><select id="apptType" style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:13.5px;outline:none;background:var(--bg);appearance:none;cursor:pointer"><option>Ганцаардал · Сэтгэл зүй</option><option>Харилцаа · Гэр бүл</option><option>Санхүү · Амьдрал</option><option>Зүгээр л ярих</option></select></div>
-      <div style="margin-bottom:14px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;font-weight:600">Цагийн урт</label>
-        <div style="display:flex;gap:8px">
-          <button class="dur-btn" data-dur="30 минут" data-price="₮25,000" onclick="selectDur(this)" style="flex:1;padding:10px 6px;border:1.5px solid var(--w3);border-radius:6px;background:var(--w1);cursor:pointer;font-family:var(--sans);font-size:12.5px;text-align:center;transition:all .15s">30 мин<br><strong style="color:var(--w4)">₮25,000</strong></button>
-          <button class="dur-btn" data-dur="60 минут" data-price="₮45,000" onclick="selectDur(this)" style="flex:1;padding:10px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-family:var(--sans);font-size:12.5px;text-align:center;transition:all .15s">60 мин<br><strong style="color:var(--w4)">₮45,000</strong></button>
-          <button class="dur-btn" data-dur="Сарын дэмжлэг" data-price="₮150,000" onclick="selectDur(this)" style="flex:1;padding:10px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-family:var(--sans);font-size:12.5px;text-align:center;transition:all .15s">Сарын<br><strong style="color:var(--w4)">₮150,000</strong></button>
-        </div>
-      </div>
-      <div style="margin-bottom:18px"><label style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;font-weight:600">Нэмэлт мессеж (заавал биш)</label><textarea id="apptMsg" placeholder="Юу ярилцмаар байна..." style="width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;font-family:var(--sans);font-size:13.5px;outline:none;background:var(--bg);height:80px;resize:none" onfocus="this.style.borderColor='var(--w3)'" onblur="this.style.borderColor='var(--line)'"></textarea></div>
-      <button id="apptSubmitBtn" onclick="submitAppt()" style="width:100%;padding:13px;background:var(--w4);color:#fff;border:none;border-radius:6px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:background .15s">Цаг захиалах →</button>
-    </div>
-  </div>
-</div>
+<div id="toastWrap" aria-live="polite"></div>
 
-<!-- TOAST -->
-<div id="toastWrap" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none"></div>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 
-<!-- ══ FIREBASE ══ -->
+<script>
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+
+function toggleMob() {
+  const open = document.getElementById('mobileNav').classList.toggle('open');
+  const ham = document.getElementById('hamBtn');
+  ham.classList.toggle('open', open);
+  ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeMob() {
+  document.getElementById('mobileNav').classList.remove('open');
+  const ham = document.getElementById('hamBtn');
+  ham.classList.remove('open');
+  ham.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, {threshold: 0.08});
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+document.querySelectorAll('[data-topic]').forEach(link => {
+  link.addEventListener('click', () => {
+    const sel = document.getElementById('letterTopic');
+    if (sel) sel.value = link.dataset.topic;
+  });
+});
+</script>
+
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
 <script>
-// ── Init ──
 const firebaseConfig = {
   apiKey: "AIzaSyDsybsYv4YT-7v1_HVmaeruinjY_dAKQJM",
   authDomain: "burammn-7389c.firebaseapp.com",
@@ -970,38 +879,51 @@ const firebaseConfig = {
   appId: "1:803561902606:web:ec320cc70107cf5488e25f",
   measurementId: "G-9W14FZJ5J6"
 };
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db   = firebase.firestore();
-firebase.analytics();
 
-// ── Toast ──
-function toast(msg, type='') {
-  const wrap = document.getElementById('toastWrap');
-  const el = document.createElement('div');
-  const bg = type==='success' ? '#27ae60' : type==='error' ? '#c0392b' : '#1e1208';
-  el.style.cssText = `background:${bg};color:#fff;padding:12px 18px;border-radius:6px;font-family:var(--sans);font-size:13.5px;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:auto;min-width:220px`;
-  el.textContent = msg;
-  wrap.appendChild(el);
-  setTimeout(() => el.remove(), 3500);
+let auth = null, db = null, currentUser = null;
+try {
+  if (typeof firebase === 'undefined') throw new Error('Firebase SDK ачаалсангүй');
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  try { firebase.analytics(); } catch (err) { console.warn(err); }
+} catch (err) {
+  console.warn(err);
 }
 
-// ── Auth state ──
-let currentUser = null;
-let selectedDur = '30 минут', selectedPrice = '₮25,000';
+function toast(msg, type) {
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast' + (type ? ' ' + type : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3600);
+}
 
-auth.onAuthStateChanged(user => {
-  currentUser = user;
-  const btn = document.getElementById('authBtn');
-  if (user) {
-    btn.textContent = '👤 ' + (user.displayName || user.email.split('@')[0]);
-  } else {
-    btn.textContent = 'Нэвтрэх';
-  }
-  updatePaywall();
+function openAuthModal() {
+  document.getElementById('authModal').style.display = 'flex';
+}
+function closeAuthModal() {
+  const modal = document.getElementById('authModal');
+  if (!modal) return;
+  modal.style.display = 'none';
+  const err = document.getElementById('authErr');
+  if (err) err.textContent = '';
+}
+document.getElementById('authModal').addEventListener('click', e => {
+  if (e.target.id === 'authModal') closeAuthModal();
 });
 
+function switchAuthTab(tab) {
+  const login = tab === 'login';
+  document.getElementById('authLoginForm').classList.toggle('is-hidden', !login);
+  document.getElementById('authRegForm').classList.toggle('is-hidden', login);
+  document.getElementById('tabLogin').classList.toggle('on', login);
+  document.getElementById('tabReg').classList.toggle('on', !login);
+}
+
 document.getElementById('authBtn').addEventListener('click', () => {
+  if (!auth) { toast('Нэвтрэх одоогоор боломжгүй. Имэйлээр бичээрэй.', 'error'); return; }
   if (currentUser) {
     if (confirm('Гарах уу?')) auth.signOut().then(() => toast('Гарлаа.'));
   } else {
@@ -1009,342 +931,397 @@ document.getElementById('authBtn').addEventListener('click', () => {
   }
 });
 
-// ── Paywall ──
-function updatePaywall() {
-  document.querySelectorAll('.card[data-paid]').forEach(card => {
-    const locked = !currentUser;
-    let overlay = card.querySelector('.pw-overlay');
-    if (locked) {
-      if (!overlay) {
-        overlay = document.createElement('div');
-        overlay.className = 'pw-overlay';
-        overlay.style.cssText = 'position:absolute;inset:0;background:rgba(250,246,241,.88);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:10;border-radius:inherit;cursor:pointer';
-        overlay.innerHTML = '<span style="font-size:20px">🔒</span><span style="font-size:12px;font-weight:600;color:var(--w5)">Нэвтэрч уншаарай</span>';
-        overlay.addEventListener('click', openAuthModal);
-        card.style.position = 'relative';
-        card.appendChild(overlay);
-      }
-    } else {
-      overlay?.remove();
-    }
+if (auth) {
+  auth.onAuthStateChanged(user => {
+    currentUser = user;
+    const btn = document.getElementById('authBtn');
+    btn.textContent = user ? (user.displayName || user.email.split('@')[0]) : 'Нэвтрэх';
   });
 }
 
-// ── Auth Modal ──
-function openAuthModal() {
-  document.getElementById('authModal').style.display = 'flex';
-}
-function closeAuthModal() {
-  document.getElementById('authModal').style.display = 'none';
-  document.getElementById('authErr').textContent = '';
-}
-document.getElementById('authModal').addEventListener('click', e => {
-  if (e.target === document.getElementById('authModal')) closeAuthModal();
-});
-
-function switchAuthTab(tab) {
-  const isLogin = tab === 'login';
-  document.getElementById('authLoginForm').style.display = isLogin ? '' : 'none';
-  document.getElementById('authRegForm').style.display  = isLogin ? 'none' : '';
-  document.getElementById('tabLogin').style.cssText = `flex:1;padding:16px;background:none;border:none;cursor:pointer;font-family:var(--sans);font-size:13.5px;font-weight:600;color:${isLogin?'var(--w5)':'var(--ink3)'};border-bottom:2px solid ${isLogin?'var(--w3)':'transparent'}`;
-  document.getElementById('tabReg').style.cssText   = `flex:1;padding:16px;background:none;border:none;cursor:pointer;font-family:var(--sans);font-size:13.5px;font-weight:600;color:${!isLogin?'var(--w5)':'var(--ink3)'};border-bottom:2px solid ${!isLogin?'var(--w3)':'transparent'}`;
-}
+const authMsgs = {
+  'auth/user-not-found': 'Хэрэглэгч олдсонгүй.',
+  'auth/wrong-password': 'Нууц үг буруу байна.',
+  'auth/invalid-credential': 'Имэйл эсвэл нууц үг буруу байна.',
+  'auth/invalid-login-credentials': 'Имэйл эсвэл нууц үг буруу байна.',
+  'auth/email-already-in-use': 'Энэ имэйл бүртгэлтэй байна.',
+  'auth/weak-password': 'Нууц үг хэтэрхий богино. 6-аас дээш тэмдэгт оруулна уу.',
+  'auth/invalid-email': 'Имэйл буруу байна.',
+  'auth/too-many-requests': 'Хэт олон оролдлого. Түр хүлээнэ үү.'
+};
 
 async function doAuth(type) {
   const errEl = document.getElementById('authErr');
   errEl.textContent = '';
-  const authMsgs = {
-    'auth/user-not-found':'Хэрэглэгч олдсонгүй.',
-    'auth/wrong-password':'Нууц үг буруу байна.',
-    'auth/invalid-credential':'Имэйл эсвэл нууц үг буруу байна.',
-    'auth/email-already-in-use':'Энэ имэйл бүртгэлтэй байна.',
-    'auth/weak-password':'Нууц үг хэтэрхий богино (6+ тэмдэгт).',
-    'auth/invalid-email':'Имэйл буруу форматтай байна.'
-  };
+  if (!auth || !db) { errEl.textContent = 'Нэвтрэх одоогоор боломжгүй.'; return; }
   try {
     if (type === 'login') {
       const email = document.getElementById('aEmail').value.trim();
-      const pwd   = document.getElementById('aPwd').value;
-      if (!email || !pwd) { errEl.textContent = 'Бүх талбарыг бөглөнө үү.'; return; }
+      const pwd = document.getElementById('aPwd').value;
+      if (!email || !pwd) { errEl.textContent = 'Имэйл, нууц үгээ оруулна уу.'; return; }
       await auth.signInWithEmailAndPassword(email, pwd);
       closeAuthModal();
-      toast('Амжилттай нэвтэрлээ! 💙', 'success');
+      toast('Амжилттай нэвтэрлээ.', 'success');
     } else {
-      const name  = document.getElementById('aName').value.trim();
+      const name = document.getElementById('aName').value.trim();
       const email = document.getElementById('aRegEmail').value.trim();
-      const pwd   = document.getElementById('aRegPwd').value;
-      if (!email || !pwd) { errEl.textContent = 'Бүх талбарыг бөглөнө үү.'; return; }
-      const cred  = await auth.createUserWithEmailAndPassword(email, pwd);
+      const pwd = document.getElementById('aRegPwd').value;
+      if (!email || !pwd) { errEl.textContent = 'Имэйл, нууц үгээ оруулна уу.'; return; }
+      const cred = await auth.createUserWithEmailAndPassword(email, pwd);
       if (name) await cred.user.updateProfile({ displayName: name });
       await db.collection('users').doc(cred.user.uid).set({
         email, displayName: name || null, role: 'user',
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
       closeAuthModal();
-      toast('Бүртгэл амжилттай үүслээ! 💙', 'success');
+      toast('Бүртгэл үүслээ.', 'success');
     }
-  } catch(e) { errEl.textContent = authMsgs[e.code] || 'Алдаа гарлаа.'; }
+  } catch (e) {
+    errEl.textContent = authMsgs[e.code] || 'Алдаа гарлаа. Дахин оролдоно уу.';
+  }
 }
 
-// ── Newsletter ──
-document.querySelector('.s-sub button').addEventListener('click', async function() {
-  const input = document.querySelector('.s-sub input');
+document.getElementById('aPwd').addEventListener('keydown', e => { if (e.key === 'Enter') doAuth('login'); });
+document.getElementById('aRegPwd').addEventListener('keydown', e => { if (e.key === 'Enter') doAuth('register'); });
+
+function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+document.getElementById('subForm').addEventListener('submit', async () => {
+  const input = document.getElementById('subEmail');
+  const btn = document.getElementById('subBtn');
   const email = input.value.trim();
-  if (!email || !email.includes('@')) { toast('Зөв имэйл оруулна уу.'); return; }
-  this.disabled = true;
+  if (!validEmail(email)) { toast('Имэйл хаягаа зөв оруулна уу.'); return; }
+  if (!db) { toast('Одоогоор бүртгэж чадсангүй. Имэйлээр бичээрэй.', 'error'); return; }
+  btn.disabled = true;
   try {
-    const exist = await db.collection('subscribers').where('email','==',email).get();
-    if (!exist.empty) { toast('Та аль хэдийн захиалсан байна! 💙'); this.disabled=false; return; }
-    await db.collection('subscribers').add({ email, subscribedAt: firebase.firestore.FieldValue.serverTimestamp() });
-    toast('Амжилттай захиалагдлаа! 💙', 'success');
+    await db.collection('subscribers').add({
+      email,
+      subscribedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    toast('Хүлээн авлаа. Баярлалаа.', 'success');
     input.value = '';
-  } catch(e) { toast('Алдаа гарлаа.', 'error'); }
-  this.disabled = false;
+  } catch (e) {
+    console.warn(e);
+    toast('Бүртгэж чадсангүй. Имэйлээр бичээрэй.', 'error');
+  }
+  btn.disabled = false;
 });
 
-// ── Letter form ──
-document.querySelector('.strip-letter .strip-btn').addEventListener('click', async function() {
-  const name    = document.querySelector('.ltr-field input').value.trim();
-  const topic   = document.querySelector('.ltr-field select').value;
-  const message = document.querySelector('.ltr-field textarea').value.trim();
-  if (!message) { toast('Захиа бичнэ үү.'); return; }
-  this.textContent = 'Илгээж байна...'; this.disabled = true;
+document.getElementById('letterForm').addEventListener('submit', async () => {
+  const name = document.getElementById('letterName').value.trim();
+  const email = document.getElementById('letterEmail').value.trim();
+  const topic = document.getElementById('letterTopic').value;
+  const message = document.getElementById('letterMessage').value.trim();
+  const note = document.getElementById('letterNote');
+  const btn = document.getElementById('letterSend');
+  note.textContent = '';
+  if (!validEmail(email)) { note.textContent = 'Имэйл хаягаа зөв оруулна уу.'; return; }
+  if (!message) { note.textContent = 'Захиагаа бичнэ үү.'; return; }
+  if (!db) { note.textContent = 'Яг одоо илгээж чадсангүй. Шууд имэйлээр явуулаарай.'; return; }
+  btn.disabled = true;
+  btn.textContent = 'Илгээж байна…';
   try {
     await db.collection('messages').add({
-      name: name || 'Нэргүй', isAnonymous: !name,
-      email: currentUser?.email || null,
-      topic, message, status: 'unread',
+      name: name || 'Нэргүй',
+      isAnonymous: !name,
+      email,
+      topic,
+      message: message.slice(0, 5000),
+      status: 'unread',
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    toast('Захиа илгээгдлээ! Баярлалаа 💙', 'success');
-    document.querySelector('.ltr-field input').value = '';
-    document.querySelector('.ltr-field textarea').value = '';
-  } catch(e) { toast('Алдаа гарлаа.', 'error'); }
-  this.textContent = 'Илгээх 💙'; this.disabled = false;
-});
-
-// ── Appointment Modal ──
-function openApptModal() {
-  document.getElementById('apptModal').style.display = 'flex';
-  if (currentUser) {
-    if (currentUser.displayName) document.getElementById('apptName').value = currentUser.displayName;
-    document.getElementById('apptEmail').value = currentUser.email;
+    note.textContent = 'Захиа ирлээ. Баярлалаа.';
+    document.getElementById('letterName').value = '';
+    document.getElementById('letterEmail').value = '';
+    document.getElementById('letterMessage').value = '';
+  } catch (e) {
+    console.warn(e);
+    note.textContent = 'Илгээж чадсангүй. Шууд имэйлээр явуулаарай.';
   }
-}
-function closeApptModal() {
-  document.getElementById('apptModal').style.display = 'none';
-}
-document.getElementById('apptModal').addEventListener('click', e => {
-  if (e.target === document.getElementById('apptModal')) closeApptModal();
+  btn.disabled = false;
+  btn.textContent = 'Илгээх';
 });
 
-function selectDur(btn) {
-  selectedDur   = btn.dataset.dur;
-  selectedPrice = btn.dataset.price;
-  document.querySelectorAll('.dur-btn').forEach(b => {
-    b.style.borderColor = 'var(--line)'; b.style.background = 'var(--bg)';
-  });
-  btn.style.borderColor = 'var(--w3)'; btn.style.background = 'var(--w1)';
-}
-
-// Wire all "Цаг захиалах" buttons
-document.querySelectorAll('.strip-btn').forEach(btn => {
-  if (btn.textContent.includes('Цаг захиалах')) btn.addEventListener('click', openApptModal);
-});
-document.querySelector('.s-btn')?.addEventListener('click', openApptModal);
-
-async function submitAppt() {
-  const name  = document.getElementById('apptName').value.trim();
-  const email = document.getElementById('apptEmail').value.trim();
-  const phone = document.getElementById('apptPhone').value.trim();
-  const type  = document.getElementById('apptType').value;
-  const msg   = document.getElementById('apptMsg').value.trim();
-  if (!name || !email) { toast('Нэр болон имэйлийг оруулна уу.'); return; }
-  const btn = document.getElementById('apptSubmitBtn');
-  btn.textContent = 'Илгээж байна...'; btn.disabled = true;
-  try {
-    await db.collection('appointments').add({
-      name, email, phone, type,
-      duration: selectedDur, price: selectedPrice,
-      message: msg, status: 'pending',
-      userId: currentUser?.uid || null,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-    toast('Цаг амжилттай захиалагдлаа! 💙 Удахгүй холбогдно.', 'success');
-    closeApptModal();
-    ['apptName','apptEmail','apptPhone','apptMsg'].forEach(id => document.getElementById(id).value = '');
-  } catch(e) { toast('Алдаа гарлаа.', 'error'); }
-  btn.textContent = 'Цаг захиалах →'; btn.disabled = false;
-}
-
-// updatePaywall is called after dynamic cards render
-
-/* ═══════════════════════════════════════════════════
-   ARTICLES — dynamic loading from Firestore
-   ═══════════════════════════════════════════════════ */
 let allArticles = [];
-
-function esc2(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-
-function fmtD(ts){
-  if(!ts) return '';
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function fmtD(ts) {
+  if (!ts) return '';
   const d = ts.toDate ? ts.toDate() : new Date(ts);
-  return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+  if (isNaN(d.getTime())) return '';
+  return d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
+}
+const ARTICLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#b8845a" stroke-width="1.3" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+
+function showArticlesQuiet() {
+  document.getElementById('articlesEmpty').classList.remove('is-hidden');
+  document.getElementById('cardGrid').classList.add('is-hidden');
+  document.getElementById('artListBlock').classList.add('is-hidden');
 }
 
-const ARTICLE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#b8845a" stroke-width="1.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
-
-async function loadArticles() {
-  try {
-    const snap = await db.collection('articles').orderBy('createdAt','desc').get();
-    allArticles = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    const pub = allArticles.filter(a => a.published !== false);
-    const featured = pub.find(a => a.featured) || null;
-    const cards = pub.filter(a => !a.featured).slice(0, 4);
-    const list = pub.slice(0, 8);
-    if (featured) renderHero(featured);
-    else resetHeroDefault();
-    renderCardGrid(cards);
-    renderArtList(list);
-    updatePaywall();
-  } catch(e) {
-    console.warn('Articles load:', e);
-    resetHeroDefault();
-  }
-}
-
-function resetHeroDefault() {
-  const t = document.getElementById('heroTitle');
-  t.classList.remove('art-skeleton');
-  t.textContent = 'Чи ганцаараа биш — нурсан амьдралаас Балид хүрсэн зам';
-  document.getElementById('heroExcerpt').textContent = 'Салалт, санхүүгийн хямрал, нойргүй шөнүүдийн дундаас яаж дахин боссоноо 100 хуудсанд нүцгэнээр бичсэн.';
-  document.getElementById('heroMeta').innerHTML = '<span>Бурмаа Батмөнх</span><span class="hero-meta-dot"></span><span>2026.04.25</span>';
-  document.getElementById('heroReadMore').style.visibility = 'visible';
-  document.getElementById('heroReadMore').onclick = null;
-}
-
-function renderHero(a) {
-  const photo = document.getElementById('heroPhoto');
-  if (a.imageUrl) {
-    photo.innerHTML = `<img src="${esc2(a.imageUrl)}" alt="${esc2(a.title)}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;
-  }
-  const tag = document.getElementById('heroTag');
-  tag.textContent = a.category || 'Онцлох бичвэр';
-  const title = document.getElementById('heroTitle');
-  title.classList.remove('art-skeleton');
-  title.textContent = a.title || '';
-  document.getElementById('heroExcerpt').textContent = a.excerpt || '';
-  const meta = document.getElementById('heroMeta');
-  meta.innerHTML = `<span>Бурмаа Батмөнх</span><span class="hero-meta-dot"></span><span>${fmtD(a.createdAt)}</span>${a.readTime ? `<span class="hero-meta-dot"></span><span>${a.readTime} мин унших</span>` : ''}`;
-  const btn = document.getElementById('heroReadMore');
-  btn.style.visibility = 'visible';
-  btn.onclick = (e) => { e.preventDefault(); openArticleModal(a.id); };
-}
-
-function renderCardGrid(cards) {
+function renderArticles(list) {
+  const pub = list.filter(a => a.published !== false);
+  if (!pub.length) { showArticlesQuiet(); return; }
+  const featured = pub.find(a => a.featured) || null;
+  const rest = featured ? pub.filter(a => a.id !== featured.id) : pub.slice();
+  const ordered = featured ? [featured, ...rest] : rest;
+  const cards = ordered.slice(0, 3);
+  const more = ordered.slice(3);
+  document.getElementById('articlesEmpty').classList.add('is-hidden');
   const grid = document.getElementById('cardGrid');
-  if (!grid) return;
-  if (cards.length === 0) {
-    grid.innerHTML = `<div style="padding:48px;text-align:center;color:var(--ink3);font-size:14px;grid-column:1/-1">Удахгүй нийтлэгдэнэ...</div>`;
-    return;
-  }
+  grid.classList.remove('is-hidden');
   grid.innerHTML = cards.map((a, i) => {
-    const wide = i === 0;
-    const paid = a.isPaid;
-    const badge = paid ? '<span class="card-badge b-paid">Захиалагчид</span>' : '<span class="card-badge b-free">Үнэгүй</span>';
-    const meta = paid ? `<span>Захиалагчдад нээлттэй</span>` : `<span>${a.readTime || ''}${a.readTime ? ' мин унших' : ''}</span>`;
+    const wide = i === 0 && cards.length !== 2;
+    const paid = !!a.isPaid;
+    const badge = paid ? '<span class="card-badge b-paid">Нэвтэрсэн уншигчдад</span>' : '<span class="card-badge b-free">Нээлттэй</span>';
     const thumb = a.imageUrl
-      ? `<div class="card-thumb" style="background:url('${esc2(a.imageUrl)}') center/cover no-repeat"></div>`
+      ? `<div class="card-thumb"><img src="${esc(a.imageUrl)}" alt=""></div>`
       : `<div class="card-thumb">${ARTICLE_SVG}</div>`;
-    return `<div class="card ${wide?'w2 ':''}rv" ${paid?'data-paid="true"':''} onclick="openArticleModal('${a.id}')" style="cursor:pointer">
+    const bits = [fmtD(a.createdAt), a.readTime ? a.readTime + ' мин' : ''].filter(Boolean);
+    return `<article class="card${wide ? ' w2' : ''}" onclick="openArticleModal('${esc(a.id)}')">
       ${thumb}
       <div class="card-body">
         ${badge}
-        <p class="card-cat">${esc2(a.category||'')}${a.chapter?' · '+esc2(a.chapter):''}</p>
-        <h2 class="card-title">${esc2(a.title||'')}</h2>
-        <p class="card-excerpt">${esc2(a.excerpt||'')}</p>
-        <div class="card-meta">${meta}</div>
+        <p class="card-cat">${esc(a.category || '')}</p>
+        <h3 class="card-title">${esc(a.title || '')}</h3>
+        <p class="card-excerpt">${esc(a.excerpt || '')}</p>
+        <p class="card-meta">${bits.map(esc).join(' · ')}</p>
       </div>
-    </div>`;
+    </article>`;
   }).join('');
-  // re-observe for reveal animation
-  grid.querySelectorAll('.rv').forEach(el => obs.observe(el));
-}
-
-function renderArtList(arts) {
-  const list = document.getElementById('artList');
-  if (!list) return;
-  if (arts.length === 0) {
-    list.innerHTML = `<div style="padding:24px;text-align:center;color:var(--ink3);font-size:14px">Нийтлэл байхгүй байна.</div>`;
-    return;
+  const block = document.getElementById('artListBlock');
+  if (!more.length) {
+    block.classList.add('is-hidden');
+  } else {
+    block.classList.remove('is-hidden');
+    document.getElementById('artList').innerHTML = more.map(a => {
+      const thumb = a.imageUrl
+        ? `<div class="art-thumb"><img src="${esc(a.imageUrl)}" alt=""></div>`
+        : `<div class="art-thumb">${ARTICLE_SVG}</div>`;
+      return `<div class="art-item" onclick="openArticleModal('${esc(a.id)}')">
+        ${thumb}
+        <div>
+          <p class="art-cat">${esc(a.category || '')}</p>
+          <p class="art-item-title">${esc(a.title || '')}</p>
+          <p class="art-item-meta">${esc(fmtD(a.createdAt))}</p>
+        </div>
+      </div>`;
+    }).join('');
   }
-  list.innerHTML = arts.map((a, i) => `
-    <div class="art-item" onclick="openArticleModal('${a.id}')" style="cursor:pointer">
-      <span class="art-num">${String(i+1).padStart(2,'0')}</span>
-      <div class="art-thumb">${ARTICLE_SVG}</div>
-      <div class="art-info">
-        <p class="art-cat">${esc2(a.category||'')}</p>
-        <p class="art-item-title">${esc2(a.title||'')}</p>
-        <p class="art-item-meta">${fmtD(a.createdAt)}${a.readTime?' · '+a.readTime+' мин унших':''}</p>
-      </div>
-    </div>`).join('');
 }
 
-/* ════════════════���═════════════════════════��════════
-   ARTICLE READING MODAL
-   ═══════════════════════════════════════════════════ */
+function sortByDate(arr) {
+  return arr.slice().sort((a, b) => {
+    const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+    const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+    return tb - ta;
+  });
+}
+
+async function loadArticles() {
+  if (!db) { showArticlesQuiet(); return; }
+  const withTimeout = (p) => Promise.race([
+    p,
+    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))
+  ]);
+  try {
+    let snap;
+    try {
+      snap = await withTimeout(db.collection('articles').orderBy('createdAt', 'desc').get());
+    } catch (err) {
+      console.warn(err);
+      snap = await withTimeout(db.collection('articles').get());
+    }
+    allArticles = sortByDate(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+    renderArticles(allArticles);
+  } catch (err) {
+    console.warn(err);
+    showArticlesQuiet();
+  }
+}
+
 function openArticleModal(id) {
   const a = allArticles.find(x => x.id === id);
   if (!a) return;
-  const modal = document.getElementById('articleModal');
-  const content = document.getElementById('artModalContent');
-  const locked = a.isPaid && !currentUser;
-  const paras = (a.content || '').split('\n').filter(p => p.trim());
-  let bodyHtml;
+  const locked = !!(a.isPaid && !currentUser);
+  const paras = String(a.content || '').split('\n').filter(p => p.trim());
+  let body;
   if (locked) {
-    const preview = paras.slice(0,2).map(p=>`<p>${esc2(p)}</p>`).join('');
-    bodyHtml = `<div class="art-body-preview">${preview || '<p><em>Агуулга удахгүй нэмэгдэнэ...</em></p>'}</div>
-    <div class="art-paywall"><div class="art-paywall-inner">
-      <span>🔒</span>
-      <p>Энэ нийтлэл захиалагчдад зориулагдсан</p>
-      <button class="art-pw-btn" onclick="closeArticleModal();openAuthModal()">Нэвтрэн бүрэн уншаарай →</button>
-    </div></div>`;
+    const preview = paras.slice(0, 2).map(p => `<p>${esc(p)}</p>`).join('');
+    body = `${preview || '<p>Энэ бичвэрийн эхлэл энд байна.</p>'}
+      <div class="art-paywall">
+        <p>Үргэлжлэлийг нь нэвтэрч уншина.</p>
+        <button class="art-pw-btn" type="button" onclick="closeArticleModal();openAuthModal()">Нэвтрэх</button>
+      </div>`;
   } else {
-    bodyHtml = `<div class="art-body">${paras.length ? paras.map(p=>`<p>${esc2(p)}</p>`).join('') : '<p><em>Агуулга удахгүй нэмэгдэнэ...</em></p>'}</div>`;
+    body = `<div class="art-body">${paras.length ? paras.map(p => `<p>${esc(p)}</p>`).join('') : '<p>Энэ бичвэрт текст хараахан алга.</p>'}</div>`;
   }
-  content.innerHTML = `
-    <div class="art-modal-meta">
-      ${a.category?`<span class="art-modal-cat">${esc2(a.category)}${a.chapter?' · '+esc2(a.chapter):''}</span>`:''}
-      ${a.isPaid?'<span class="card-badge b-paid" style="margin-left:6px">Захиалагчид</span>':'<span class="card-badge b-free" style="margin-left:6px">Үнэгүй</span>'}
-    </div>
-    <h1 class="art-modal-title">${esc2(a.title||'')}</h1>
+  document.getElementById('artModalContent').innerHTML = `
+    <p class="art-modal-cat">${esc(a.category || 'Бичвэр')}</p>
+    <h2 class="art-modal-title" id="artModalTitle">${esc(a.title || '')}</h2>
     <div class="art-modal-info">
-      <span>Бурмаа Батмөнх</span><span class="hero-meta-dot"></span>
-      <span>${fmtD(a.createdAt)}</span>
-      ${a.readTime?`<span class="hero-meta-dot"></span><span>${a.readTime} мин унших</span>`:''}
+      <span>Бурмаа Батмөнх</span>
+      ${fmtD(a.createdAt) ? '<span>' + esc(fmtD(a.createdAt)) + '</span>' : ''}
     </div>
-    ${bodyHtml}`;
+    ${body}`;
+  const modal = document.getElementById('articleModal');
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
 }
-
 function closeArticleModal() {
-  document.getElementById('articleModal').style.display = 'none';
-  document.body.style.overflow = '';
+  const modal = document.getElementById('articleModal');
+  if (!modal || modal.style.display === 'none') return;
+  modal.style.display = 'none';
+  if (!document.getElementById('mobileNav').classList.contains('open')) document.body.style.overflow = '';
 }
-
-// Close modal on backdrop click
-document.getElementById('articleModal').addEventListener('click', function(e) {
+document.getElementById('articleModal').addEventListener('click', function (e) {
   if (e.target === this) closeArticleModal();
 });
-
-// Close on Escape key
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeArticleModal();
+  if (e.key !== 'Escape') return;
+  closeArticleModal();
+  closeBook();
+  closeAuthModal();
+  closeMob();
 });
 
-// Kick off article loading
+const BOOK_ID = 'hicheehgui';
+const BOOK_TITLE = 'Хичээхгүй байх эрх';
+let bookChapters = [];
+let bookMeta = { description: '', coverUrl: '', mbookUrl: '' };
+let bookIndex = 0;
+
+function safeHttpUrl(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  try {
+    const url = new URL(raw);
+    if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
+  } catch (err) { /* not a url */ }
+  return '';
+}
+
+function renderBookCover() {
+  const cover = document.getElementById('bookCover');
+  const coverUrl = safeHttpUrl(bookMeta.coverUrl);
+  if (coverUrl) {
+    cover.removeAttribute('aria-hidden');
+    cover.innerHTML = `<img src="${esc(coverUrl)}" alt="${esc(BOOK_TITLE)}">`;
+  }
+}
+
+function renderBookMd(src) {
+  const inline = (s) => {
+    let t = esc(s);
+    t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    t = t.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    return t;
+  };
+  const blocks = String(src || '').replace(/\r\n/g, '\n').trim().split(/\n{2,}/);
+  return '<div class="book-md">' + blocks.map(block => {
+    const lines = block.split('\n');
+    if (lines.every(l => /^\s*>/.test(l))) {
+      const inner = lines.map(l => l.replace(/^\s*>\s?/, '')).join(' ');
+      return '<blockquote><p>' + inline(inner) + '</p></blockquote>';
+    }
+    return '<p>' + inline(lines.join(' ')) + '</p>';
+  }).join('') + '</div>';
+}
+
+function openBook(index) {
+  const readable = bookChapters.filter(ch => ch.free !== false && String(ch.content || '').trim() && Number(ch.number) <= 3);
+  if (!readable.length) return;
+  bookChapters = readable;
+  bookIndex = Math.max(0, Math.min(index, bookChapters.length - 1));
+  const ch = bookChapters[bookIndex];
+  const label = Number(ch.number) === 0 ? 'Оршил' : ('Бүлэг ' + ch.number);
+  document.getElementById('bookModalKicker').textContent = BOOK_TITLE + ' · ' + label;
+  document.getElementById('bookModalTitle').textContent = ch.title || label;
+  document.getElementById('bookModalBody').innerHTML = renderBookMd(ch.content);
+  const last = bookIndex === bookChapters.length - 1;
+  document.getElementById('bookEnd').classList.toggle('is-hidden', !last);
+  const link = document.getElementById('bookMbook');
+  const mbook = safeHttpUrl(bookMeta.mbookUrl);
+  if (last && mbook) {
+    link.href = mbook;
+    link.classList.remove('is-hidden');
+  } else {
+    link.removeAttribute('href');
+    link.classList.add('is-hidden');
+  }
+  document.getElementById('bookPrev').classList.toggle('is-hidden', bookIndex === 0);
+  document.getElementById('bookNext').classList.toggle('is-hidden', last);
+  document.querySelector('#bookModal .book-turn').classList.toggle('is-hidden', bookIndex === 0 && last);
+  const modal = document.getElementById('bookModal');
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  modal.scrollTop = 0;
+}
+
+function closeBook() {
+  const modal = document.getElementById('bookModal');
+  if (!modal || modal.style.display === 'none') return;
+  modal.style.display = 'none';
+  if (!document.getElementById('mobileNav').classList.contains('open') &&
+      document.getElementById('articleModal').style.display !== 'flex') {
+    document.body.style.overflow = '';
+  }
+}
+
+document.getElementById('bookModal').addEventListener('click', function (e) {
+  if (e.target === this) closeBook();
+});
+document.getElementById('bookPrev').addEventListener('click', () => openBook(bookIndex - 1));
+document.getElementById('bookNext').addEventListener('click', () => openBook(bookIndex + 1));
+document.getElementById('bookToc').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-ch]');
+  if (!btn) return;
+  const n = Number(btn.dataset.ch);
+  const idx = bookChapters.findIndex(ch => Number(ch.number) === n);
+  if (idx >= 0) openBook(idx);
+});
+
+async function loadBook() {
+  try {
+      const res = await fetch('/data/book-free.json');
+    if (res.ok) {
+      const data = await res.json();
+      bookChapters = (data.chapters || [])
+        .filter(ch => Number(ch.number) <= 3 && String(ch.content || '').trim())
+        .sort((a, b) => Number(a.number) - Number(b.number));
+    }
+  } catch (err) {
+    console.warn(err);
+  }
+  if (!db) return;
+  try {
+    const bookSnap = await db.collection('books').doc(BOOK_ID).get();
+    if (bookSnap.exists) {
+      const data = bookSnap.data() || {};
+      if (data.coverUrl) bookMeta.coverUrl = data.coverUrl;
+      if (data.mbookUrl) bookMeta.mbookUrl = data.mbookUrl;
+      renderBookCover();
+    }
+  } catch (err) { console.warn(err); }
+  try {
+    const chapSnap = await db.collection('chapters').where('published', '==', true).get();
+    chapSnap.docs.forEach(d => {
+      const data = d.data() || {};
+      const n = Number(data.number);
+      if (!(n >= 0 && n <= 3)) return;
+      if (!String(data.content || '').trim()) return;
+      const ch = bookChapters.find(c => Number(c.number) === n);
+      if (ch) {
+        ch.content = data.content;
+        if (data.title) ch.title = data.title;
+      }
+    });
+  } catch (err) { console.warn(err); }
+}
+
 loadArticles();
+loadBook();
 </script>
 </body>
 </html>
