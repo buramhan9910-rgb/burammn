@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Төлбөр — Buram.mn</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shop.css">
+</head>
+<body>
+<header><a class="brand" href="/shop">Buram.mn</a></header>
+<main>
+  <h1>Төлбөр</h1>
+  <p id="productLine" class="muted"></p>
+  <form id="form">
+    <div class="hp" aria-hidden="true"><label>Компани<input name="company" id="company" tabindex="-1" autocomplete="off"></label></div>
+    <label for="name">Нэр</label>
+    <input id="name" autocomplete="name" required>
+    <label for="email">Имэйл</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="phone">Утас (заавал биш)</label>
+    <input id="phone" inputmode="tel" autocomplete="tel">
+    <p class="note" id="note"></p>
+    <button type="submit">Төлөх</button>
+  </form>
+  <section id="paybox" class="card" hidden>
+    <h2>Төлбөрөө дуусгана уу</h2>
+    <img id="qr" class="qr" alt="Төлбөрийн QR" hidden>
+    <div class="links" id="links"></div>
+    <p><a class="btn" id="cardLink" hidden target="_blank" rel="noopener">Картаар төлөх</a></p>
+    <p class="muted" id="wait">Төлбөр хүлээгдэж байна.</p>
+  </section>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const productId = params.get('product') || '';
+const form = document.getElementById('form');
+const note = document.getElementById('note');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  note.textContent = '';
+  const body = {
+    productId,
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    company: document.getElementById('company').value,
+  };
+  const response = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await response.json();
+  if (!response.ok) { note.textContent = data.error || 'Төлбөр эхлүүлж чадсангүй.'; return; }
+  if (data.ignored) { note.textContent = 'Хүлээн авлаа.'; return; }
+  form.hidden = true;
+  const box = document.getElementById('paybox');
+  box.hidden = false;
+  const pay = data.payment || {};
+  if (pay.imageUrl) {
+    const img = document.getElementById('qr');
+    img.src = pay.imageUrl;
+    img.hidden = false;
+  }
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  document.getElementById('links').innerHTML = (pay.deeplinks || []).map(item => `<a href="${esc(item.url)}">${esc(item.name)}</a>`).join('');
+  if (pay.redirectUrl) {
+    const card = document.getElementById('cardLink');
+    card.href = pay.redirectUrl;
+    card.hidden = false;
+  }
+  const email = body.email.trim().toLowerCase();
+  const timer = setInterval(async () => {
+    const status = await fetch(`/api/order?id=${encodeURIComponent(data.orderId)}&email=${encodeURIComponent(email)}`).then(r => r.json()).catch(() => null);
+    if (!status) return;
+    if (status.status === 'paid') location.href = `/order?id=${encodeURIComponent(data.orderId)}&email=${encodeURIComponent(email)}`;
+    if (status.status === 'expired' || status.status === 'failed') {
+      clearInterval(timer);
+      document.getElementById('wait').textContent = status.status === 'expired' ? 'Төлбөрийн хугацаа дууссан.' : 'Төлбөр амжаагүй.';
+    }
+  }, 4000);
+});
+</script>
+</body>
+</html>

@@ -1,3 +1,7 @@
 .vercel
 *-firebase-adminsdk-*.json
 deploy-rules.js
+.env
+.env.local
+.env*.local
+node_modules
