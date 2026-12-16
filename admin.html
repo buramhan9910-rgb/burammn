@@ -62,6 +62,9 @@
       box-shadow: 0 8px 40px rgba(30,18,8,.15);
       border: 1px solid var(--line);
     }
+    @media (max-width: 480px) {
+      .login-card { margin: 16px; padding: 32px 20px; width: auto; }
+    }
 
     .login-logo {
       text-align: center;
@@ -431,6 +434,9 @@
     .status-user     { background: #ececec; color: #555; }
     .status-active   { background: #d1f7e4; color: #1a6640; }
     .status-inactive { background: #fde8e8; color: #8b1a1a; }
+    .status-new      { background: #e3f0fb; color: #1a4d7a; }
+    .status-editing  { background: #fff3cd; color: #856404; }
+    .status-published { background: #d1f7e4; color: #1a6640; }
 
     /* ── Toolbar ───────────────────────────────────────── */
     .toolbar {
@@ -718,7 +724,7 @@
     <div id="loginError"></div>
     <div class="form-group">
       <label>И-мэйл</label>
-      <input type="email" id="loginEmail" placeholder="admin@buram.mn" autocomplete="username" />
+      <input type="email" id="loginEmail" placeholder="И-мэйл хаяг" autocomplete="username" />
     </div>
     <div class="form-group">
       <label>Нууц үг</label>
@@ -747,6 +753,12 @@
       <button class="nav-item" onclick="nav('articles')" id="nav-articles">
         <span class="nav-emoji">📝</span> Нийтлэлүүд
       </button>
+      <button class="nav-item" onclick="nav('book')" id="nav-book">
+        <span class="nav-emoji">📖</span> Ном
+      </button>
+      <button class="nav-item" onclick="nav('courses')" id="nav-courses">
+        <span class="nav-emoji">🎓</span> Сургалт
+      </button>
       <button class="nav-item" onclick="nav('appointments')" id="nav-appointments">
         <span class="nav-emoji">📅</span> Цаг захиалгууд
         <span class="badge hidden" id="badge-appointments">0</span>
@@ -754,6 +766,12 @@
       <button class="nav-item" onclick="nav('messages')" id="nav-messages">
         <span class="nav-emoji">💌</span> Захиааны ирсэн
         <span class="badge hidden" id="badge-messages">0</span>
+      </button>
+      <button class="nav-item" onclick="nav('stories')" id="nav-stories">
+        <span class="nav-emoji">📜</span> Ирсэн түүхүүд
+      </button>
+      <button class="nav-item" onclick="openLetters()" id="nav-letters">
+        <span class="nav-emoji">✉️</span> Захидал
       </button>
       <button class="nav-item" onclick="nav('subscribers')" id="nav-subscribers">
         <span class="nav-emoji">📬</span> Захиалагчид
@@ -835,6 +853,9 @@ const STATUS_LABELS = {
   cancelled: 'Цуцлагдсан',
   unread:    'Уншаагүй',
   read:      'Уншсан',
+  new:       'Шинэ',
+  editing:   'Найруулж байна',
+  published: 'Нийтэлсэн',
   admin:     'Админ',
   user:      'Хэрэглэгч',
   active:    'Идэвхтэй',
@@ -1033,8 +1054,11 @@ function loadBadges() {
 const PAGE_TITLES = {
   dashboard:    'Хяналтын самбар',
   articles:     'Нийтлэлүүд',
+  book:         'Ном',
+  courses:      'Сургалт',
   appointments: 'Цаг захиалгууд',
   messages:     'Захиааны ирсэн',
+  stories:      'Ирсэн түүхүүд',
   subscribers:  'Захиалагчид',
   users:        'Хэрэглэгчид'
 };
@@ -1047,7 +1071,7 @@ function nav(page) {
   document.getElementById('topbarActions').innerHTML = '';
   document.getElementById('pageContent').innerHTML = '<div class="spinner-wrap"><div class="spinner"></div></div>';
 
-  const pages = { dashboard, articles, appointments, messages, subscribers, users };
+  const pages = { dashboard, articles, book: bookAdmin, courses: coursesAdmin, appointments, messages, stories, subscribers, users };
   if (pages[page]) pages[page]();
 }
 
@@ -1191,12 +1215,15 @@ function renderArticlesPage() {
 function openArticleForm(id) {
   const a = id ? articlesData.find(x => x.id === id) : null;
   const title = a ? 'Нийтлэл засах' : 'Нийтлэл нэмэх';
+  const currentCat = a?.category === 'Таны түүх' ? 'Уншигчдын түүх' : (a?.category || 'Амьдралын түүх');
+  const catOptions = ['Амьдралын түүх','Өдрийн тэмдэглэл','Аяллын тэмдэглэл','Бичих тухай','Уншигчдын түүх']
+    .map(c => '<option' + (currentCat === c ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
 
   const body = `
     <div class="form-group"><label>Гарчиг</label>
       <input type="text" id="af-title" value="${esc(a?.title || '')}" /></div>
     <div class="form-group"><label>Ангилал</label>
-      <input type="text" id="af-category" value="${esc(a?.category || '')}" /></div>
+      <select id="af-category">${catOptions}</select></div>
     <div class="form-group"><label>Бүлэг</label>
       <input type="text" id="af-chapter" value="${esc(a?.chapter || '')}" /></div>
     <div class="form-group"><label>Товч тайлбар</label>
@@ -1272,6 +1299,197 @@ async function confirmDeleteArticle(id) {
     toast('Нийтлэл устгагдлаа.', 'success');
     closeModal();
     articles();
+  } catch (e) {
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+/* =====================================================
+   PAGE: BOOK  (books/hicheehgui + chapters)
+   ===================================================== */
+const BOOK_DOC = 'hicheehgui';
+let chaptersData = [];
+
+function httpUrlOrEmpty(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  try {
+    const url = new URL(raw);
+    if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+  } catch (e) { /* invalid */ }
+  return null;
+}
+
+async function bookAdmin() {
+  document.getElementById('topbarActions').innerHTML = `
+    <button class="btn btn-primary" onclick="openChapterForm()">+ Бүлэг нэмэх</button>
+  `;
+  const pc = document.getElementById('pageContent');
+  try {
+    const [bookSnap, chapSnap] = await Promise.all([
+      db.collection('books').doc(BOOK_DOC).get(),
+      db.collection('chapters').get()
+    ]);
+    const book = bookSnap.exists ? bookSnap.data() : {};
+    chaptersData = chapSnap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (Number(a.number) || 0) - (Number(b.number) || 0));
+    pc.innerHTML = `
+      <div class="section-card" style="margin-bottom:18px">
+        <div class="section-header"><h3>Хичээхгүй байх эрх</h3></div>
+        <div style="padding:4px 4px 8px">
+          <p style="font-size:.9rem;color:#6b5344;line-height:1.6;margin-bottom:14px">Оршил ба эхний гурван бүлэг сайт дээр аль хэдийн уншигдана. Энд дарвал тэр текстийг админ дээр хадгалж, дараа нь засах боломжтой. 4-р бүлгээс хойшхийг оруулахгүй.</p>
+          <button class="btn btn-secondary" style="margin-bottom:16px" onclick="importFreeChapters()">Үнэгүй бүлгүүдийг оруулах</button>
+          <div class="form-group"><label>Богино тайлбар <span style="font-weight:400;color:#999">(хоосон бол сайт дээр гарахгүй)</span></label>
+            <textarea id="bk-desc">${esc(book.description || '')}</textarea></div>
+          <div class="form-group"><label>Хавтасны зургийн холбоос <span style="font-weight:400;color:#999">(хоосон бол зураг гарахгүй)</span></label>
+            <input type="url" id="bk-cover" value="${esc(book.coverUrl || '')}" placeholder="https://" /></div>
+          <div class="form-group"><label>Mbook холбоос <span style="font-weight:400;color:#999">(хоосон бол товч гарахгүй)</span></label>
+            <input type="url" id="bk-mbook" value="${esc(book.mbookUrl || '')}" placeholder="https://" /></div>
+          <button class="btn btn-primary" onclick="saveBookSettings()">Хадгалах</button>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-header"><h3>Бүлгүүд</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr>
+              <th>Дугаар</th><th>Гарчиг</th><th>Сайт дээр</th><th>Үйлдэл</th>
+            </tr></thead>
+            <tbody>
+              ${chaptersData.length === 0 ? `<tr><td colspan="4"><div class="empty-state">Бүлэг хараахан алга</div></td></tr>` :
+                chaptersData.map(c => `
+                  <tr>
+                    <td>${esc(String(c.number || '—'))}</td>
+                    <td>${esc(c.title || '—')}</td>
+                    <td>${c.published ? '<span style="color:#1a6640;font-size:12px;font-weight:600">Харуулна</span>' : '<span style="color:#8b1a1a;font-size:12px">Нуусан</span>'}</td>
+                    <td class="narrow"><div class="actions-cell">
+                      <button class="btn btn-secondary btn-sm" onclick="openChapterForm('${c.id}')">✏ Засах</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteChapter('${c.id}')">🗑</button>
+                    </div></td>
+                  </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    pc.innerHTML = `<div class="section-card"><div class="empty-state">Номыг уншиж чадсангүй. Firestore-ийн дүрэм шинэчлэгдсэн эсэхийг шалгана уу.</div></div>`;
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+async function importFreeChapters() {
+  if (!confirm('Оршил ба эхний гурван бүлгийг хадгалах уу? Дараагийн бүлгүүд орохгүй.')) return;
+  try {
+    const res = await fetch('/data/book-free.json');
+    if (!res.ok) throw new Error('Файл олдсонгүй');
+    const data = await res.json();
+    const list = (data.chapters || []).filter(ch => Number(ch.number) <= 3 && String(ch.content || '').trim());
+    if (!list.length) throw new Error('Үнэгүй бүлэг алга');
+    for (const ch of list) {
+      const n = Number(ch.number);
+      const id = n === 0 ? 'orshil' : String(n);
+      await db.collection('chapters').doc(id).set({
+        number: n,
+        title: ch.title || '',
+        content: ch.content,
+        published: true,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+    }
+    toast('Үнэгүй бүлгүүд хадгалагдлаа.', 'success');
+    bookAdmin();
+  } catch (e) {
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+async function saveBookSettings() {
+  const description = document.getElementById('bk-desc').value.trim();
+  const cover = httpUrlOrEmpty(document.getElementById('bk-cover').value);
+  const mbook = httpUrlOrEmpty(document.getElementById('bk-mbook').value);
+  if (cover === null || mbook === null) {
+    toast('Холбоос http эсвэл https байх ёстой.', 'error');
+    return;
+  }
+  try {
+    await db.collection('books').doc(BOOK_DOC).set({
+      title: 'Хичээхгүй байх эрх',
+      description,
+      coverUrl: cover,
+      mbookUrl: mbook,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    toast('Номын мэдээлэл хадгалагдлаа.', 'success');
+  } catch (e) {
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+function openChapterForm(id) {
+  const c = id ? chaptersData.find(x => x.id === id) : null;
+  const body = `
+    <div class="form-group"><label>Бүлгийн дугаар</label>
+      <input type="number" id="ch-number" min="1" value="${c?.number || ''}" /></div>
+    <div class="form-group"><label>Гарчиг</label>
+      <input type="text" id="ch-title" value="${esc(c?.title || '')}" /></div>
+    <div class="form-group"><label>Текст</label>
+      <textarea id="ch-content" style="min-height:200px">${esc(c?.content || '')}</textarea></div>
+    <div class="checkbox-row">
+      <input type="checkbox" id="ch-published" ${c?.published ? 'checked' : ''} />
+      <label for="ch-published">Сайт дээр харуулах</label>
+    </div>
+  `;
+  const footer = `
+    <button class="btn btn-secondary" onclick="closeModal()">Болих</button>
+    <button class="btn btn-primary" onclick="saveChapter('${id || ''}')">Хадгалах</button>
+  `;
+  openModal(c ? 'Бүлэг засах' : 'Бүлэг нэмэх', body, footer, true);
+}
+
+async function saveChapter(id) {
+  const number = parseInt(document.getElementById('ch-number').value, 10);
+  const title = document.getElementById('ch-title').value.trim();
+  const content = document.getElementById('ch-content').value.trim();
+  const published = document.getElementById('ch-published').checked;
+  if (!number || number < 1) { toast('Бүлгийн дугаараа оруулна уу.', 'error'); return; }
+  if (!title) { toast('Гарчиг оруулна уу.', 'error'); return; }
+  if (!content) { toast('Текстийг оруулна уу.', 'error'); return; }
+  const data = { number, title, content, published };
+  try {
+    if (id) {
+      await db.collection('chapters').doc(id).update({
+        ...data,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      toast('Бүлэг шинэчлэгдлээ.', 'success');
+    } else {
+      await db.collection('chapters').add({
+        ...data,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      toast('Бүлэг нэмэгдлээ.', 'success');
+    }
+    closeModal();
+    bookAdmin();
+  } catch (e) {
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+function deleteChapter(id) {
+  openModal('Устгах', '<p style="font-size:.95rem;color:var(--ink)">Энэ бүлгийг устгах уу?</p>',
+    `<button class="btn btn-secondary" onclick="closeModal()">Болих</button>
+     <button class="btn btn-danger" onclick="confirmDeleteChapter('${id}')">Устгах</button>`);
+}
+
+async function confirmDeleteChapter(id) {
+  try {
+    await db.collection('chapters').doc(id).delete();
+    toast('Бүлэг устгагдлаа.', 'success');
+    closeModal();
+    bookAdmin();
   } catch (e) {
     toast('Алдаа: ' + e.message, 'error');
   }
@@ -1480,6 +1698,203 @@ async function deleteMessage(id) {
 }
 
 /* =====================================================
+   PAGE: COURSES / LINKS
+   ===================================================== */
+const AFFILIATE_DEFAULTS = [
+  { id: 'online-business-mongolia', title: 'Online Business Mongolia' },
+  { id: 'samply-manifest-academy', title: 'Samply Manifest Academy' },
+  { id: 'dwa', title: 'DWA – Digital World Academy' }
+];
+
+async function coursesAdmin() {
+  const pc = document.getElementById('pageContent');
+  let ig = '';
+  const saved = {};
+  let waitRows = [];
+  try {
+    const contact = await db.collection('site').doc('contact').get();
+    if (contact.exists) ig = contact.data().instagram || '';
+  } catch (e) { /* rules may not be deployed yet */ }
+  try {
+    const snap = await db.collection('affiliates').get();
+    snap.docs.forEach(d => { saved[d.id] = d.data(); });
+  } catch (e) { /* ignore */ }
+  try {
+    const snap = await db.collection('waitlist').orderBy('createdAt','desc').get();
+    waitRows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { /* ignore */ }
+
+  const forms = AFFILIATE_DEFAULTS.map(item => {
+    const row = saved[item.id] || {};
+    return `<div class="section-card" style="margin-bottom:14px">
+      <div class="section-header"><h3>${esc(item.title)}</h3></div>
+      <div class="form-group"><label>Товч тайлбар</label>
+        <input type="text" id="aff-desc-${item.id}" value="${esc(row.description || '')}" /></div>
+      <div class="form-group"><label>Холбоос</label>
+        <input type="url" id="aff-url-${item.id}" value="${esc(row.url || '')}" placeholder="https://" /></div>
+      <button class="btn btn-primary" onclick="saveAffiliate('${item.id}')">Хадгалах</button>
+    </div>`;
+  }).join('');
+
+  pc.innerHTML = `
+    <div class="section-card" style="margin-bottom:18px">
+      <div class="section-header"><h3>Instagram</h3></div>
+      <p style="font-size:.9rem;color:#6b5344;margin-bottom:12px">Холбоос хоосон бол сайт дээр гарахгүй.</p>
+      <div class="form-group"><label>Холбоос</label>
+        <input type="url" id="igUrl" value="${esc(ig)}" placeholder="https://" /></div>
+      <button class="btn btn-primary" onclick="saveInstagram()">Хадгалах</button>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;color:var(--w5);margin:8px 0 12px">Холбоосууд</h3>
+    ${forms}
+    <div class="section-card">
+      <div class="section-header"><h3>Хүлээлгийн жагсаалт</h3></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>И-мэйл</th><th>Сургалт</th><th>Огноо</th></tr></thead>
+          <tbody>
+            ${waitRows.length ? waitRows.map(w => `<tr><td>${esc(w.email || '')}</td><td>${esc(w.course || '')}</td><td>${fmtDate(w.createdAt)}</td></tr>`).join('') : '<tr><td colspan="3"><div class="empty-state">Хоосон</div></td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+async function saveInstagram() {
+  const instagram = document.getElementById('igUrl').value.trim();
+  if (instagram && !/^https?:\/\//i.test(instagram)) { toast('Холбоос http эсвэл https байх ёстой.', 'error'); return; }
+  try {
+    await db.collection('site').doc('contact').set({ instagram }, { merge: true });
+    toast('Хадгалагдлаа.', 'success');
+  } catch (e) { toast('Алдаа: ' + e.message, 'error'); }
+}
+
+async function saveAffiliate(id) {
+  const item = AFFILIATE_DEFAULTS.find(x => x.id === id);
+  const description = document.getElementById('aff-desc-' + id).value.trim();
+  const url = document.getElementById('aff-url-' + id).value.trim();
+  if (url && !/^https?:\/\//i.test(url)) { toast('Холбоос http эсвэл https байх ёстой.', 'error'); return; }
+  try {
+    await db.collection('affiliates').doc(id).set({ title: item.title, description, url }, { merge: true });
+    toast('Хадгалагдлаа.', 'success');
+  } catch (e) { toast('Алдаа: ' + e.message, 'error'); }
+}
+
+/* =====================================================
+   PAGE: READER STORIES
+   ===================================================== */
+let storiesData = [];
+
+async function stories() {
+  const snap = await db.collection('stories').orderBy('createdAt','desc').get();
+  storiesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderStoriesPage();
+}
+
+function renderStoriesPage() {
+  const pc = document.getElementById('pageContent');
+  pc.innerHTML = `
+    <div class="section-card">
+      <div class="toolbar">
+        <input type="text" id="storySearch" placeholder="Хайх..." oninput="filterStories()" />
+        <select id="storyFilter" onchange="filterStories()">
+          <option value="">Бүх түүх</option>
+          <option value="new">Шинэ</option>
+          <option value="read">Уншсан</option>
+          <option value="editing">Найруулж байна</option>
+          <option value="published">Нийтэлсэн</option>
+        </select>
+      </div>
+      <div class="msg-list" id="storyList">
+        ${renderStoryCards(storiesData)}
+      </div>
+    </div>
+  `;
+}
+
+function storyHow(s) {
+  return s.publishAs === 'name' ? 'Нэрээрээ' : 'Нэрээ нууж';
+}
+
+function renderStoryCards(arr) {
+  if (!arr.length) return '<div class="empty-state">Ирсэн түүх алга</div>';
+  return arr.map(s => {
+    const initial = (s.name || 'Н')[0].toUpperCase();
+    return `<div class="msg-card ${s.status === 'new' ? 'unread' : ''}" onclick="viewStory('${s.id}')">
+      <div class="msg-avatar">${esc(initial)}</div>
+      <div class="msg-body">
+        <div class="msg-meta">
+          <span class="msg-name">${esc(s.name || 'Нэргүй')}</span>
+          ${statusBadge(s.status || 'new')}
+          <span class="msg-date">${fmtDate(s.createdAt)}</span>
+        </div>
+        <div class="msg-topic">${esc(storyHow(s))} · ${esc(s.email || '')}</div>
+        <div class="msg-preview">${esc(s.story || '')}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterStories() {
+  const q = (document.getElementById('storySearch')?.value || '').toLowerCase();
+  const f = document.getElementById('storyFilter')?.value || '';
+  const filtered = storiesData.filter(s => {
+    const txt = ((s.name || '') + (s.email || '') + (s.story || '')).toLowerCase();
+    return txt.includes(q) && (!f || s.status === f);
+  });
+  const list = document.getElementById('storyList');
+  if (list) list.innerHTML = renderStoryCards(filtered);
+}
+
+async function viewStory(id) {
+  const s = storiesData.find(x => x.id === id);
+  if (!s) return;
+  if (s.status === 'new') {
+    try {
+      await db.collection('stories').doc(id).update({ status: 'read' });
+      s.status = 'read';
+    } catch (e) { /* keep showing it */ }
+  }
+  const body = `
+    <div class="detail-row"><span class="detail-label">Нэр</span><span class="detail-value">${esc(s.name || 'Нэргүй')}</span></div>
+    <div class="detail-row"><span class="detail-label">И-мэйл</span><span class="detail-value">${esc(s.email || '—')}</span></div>
+    <div class="detail-row"><span class="detail-label">Нийтлэх</span><span class="detail-value">${esc(storyHow(s))}</span></div>
+    <div class="detail-row"><span class="detail-label">Зөвшөөрөл</span><span class="detail-value">${s.consent ? 'Тийм' : 'Үгүй'}</span></div>
+    <div class="detail-row"><span class="detail-label">Огноо</span><span class="detail-value">${fmtDate(s.createdAt)}</span></div>
+    <div class="form-group" style="margin-top:14px"><label>Төлөв</label>
+      <select id="storyStatus">
+        <option value="new" ${s.status === 'new' ? 'selected' : ''}>Шинэ</option>
+        <option value="read" ${s.status === 'read' ? 'selected' : ''}>Уншсан</option>
+        <option value="editing" ${s.status === 'editing' ? 'selected' : ''}>Найруулж байна</option>
+        <option value="published" ${s.status === 'published' ? 'selected' : ''}>Нийтэлсэн</option>
+      </select>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:16px 0"/>
+    <p style="font-size:.95rem;line-height:1.7;color:var(--ink);white-space:pre-wrap">${esc(s.story || '')}</p>
+  `;
+  const footer = `
+    <button class="btn btn-primary" onclick="saveStoryStatus('${id}')">Төлөв хадгалах</button>
+    <button class="btn btn-secondary" onclick="closeModal()">Хаах</button>
+  `;
+  openModal('Ирсэн түүх', body, footer, true);
+  renderStoriesPage();
+}
+
+async function saveStoryStatus(id) {
+  const status = document.getElementById('storyStatus').value;
+  try {
+    await db.collection('stories').doc(id).update({ status });
+    const s = storiesData.find(x => x.id === id);
+    if (s) s.status = status;
+    toast('Төлөв хадгалагдлаа.', 'success');
+    closeModal();
+    renderStoriesPage();
+  } catch (e) {
+    toast('Алдаа: ' + e.message, 'error');
+  }
+}
+
+/* =====================================================
    PAGE: SUBSCRIBERS
    ===================================================== */
 let subscribersData = [];
@@ -1624,5 +2039,7 @@ async function confirmMakeAdmin(id) {
   }
 }
 </script>
+<script src="/letters-shared.js"></script>
+<script src="/admin-letters.js"></script>
 </body>
 </html>

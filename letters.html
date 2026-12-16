@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Захидал — Buram.mn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f1;--white:#fff;--w3:#b8845a;--w4:#8f5c30;--w5:#5e3410;--w6:#321a04;
+  --ink:#1e1208;--ink2:#4a3020;--ink3:#8a6848;--line:#e6d6c4;
+  --sans:'DM Sans',sans-serif;--serif:'Cormorant Garamond',serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header,main,footer{max-width:820px;margin:0 auto;padding:24px 20px}
+.brand{font-family:var(--serif);font-size:28px;color:var(--w5)}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,48px);color:var(--w5);font-weight:600;margin:8px 0 12px}
+h2{font-family:var(--serif);font-size:30px;color:var(--w5);font-weight:600;margin:0 0 8px}
+.lead{font-size:16px;color:var(--ink2);max-width:62ch}
+.note{font-size:14px;font-style:italic;color:var(--ink3)}
+.care{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:16px 0}
+.care p{margin:0 0 8px}
+.care p:last-child{margin:0}
+.care a{border-bottom:1px solid var(--w3)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.filters button,.heart{
+  background:#fff;border:1px solid var(--line);color:var(--w5);
+  border-radius:99px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;
+}
+.filters button.on{background:var(--w5);color:#fff;border-color:var(--w5)}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin:0 0 12px}
+.card h2{font-size:26px}
+.meta{color:var(--ink3);font-size:13px;margin-bottom:8px}
+.excerpt{color:var(--ink2)}
+.letter{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;margin:12px 0 20px}
+.letter p,.reply p{white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.reply h3{font-family:var(--serif);font-size:26px;color:var(--w5);margin:0 0 8px}
+.heart.on{background:var(--w5);color:#fff}
+.related{margin-top:16px}
+.related a{color:var(--w5);border-bottom:1px solid var(--w3)}
+form{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:12px}
+label{display:block;font-size:13px;color:var(--ink3);margin:12px 0 4px}
+input,select,textarea{
+  width:100%;padding:12px;border:1px solid var(--line);border-radius:5px;
+  font:inherit;font-size:16px;background:#fff;color:var(--ink);
+}
+textarea{min-height:180px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14.5px;margin:14px 0}
+.consent input{width:auto;margin-top:4px}
+button.send{background:var(--w5);color:#fff;border:none;border-radius:5px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.form-note{min-height:1.2em;color:var(--w5);font-size:14px}
+.hp{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.back{color:var(--w4);font-size:14px}
+footer a{color:var(--ink3)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Buram.mn</a>
+</header>
+<main>
+  <p class="back"><a href="/">Нүүр</a></p>
+  <div id="listView">
+    <h1>Захидал</h1>
+    <p class="lead">Хэнд ч хэлж чадаагүй үгээ энд үлдээж болно. Гоё үг хайх хэрэггүй. Би уншина. Нэрээ нууцалж, хариуны хамт энд тавихад чиний имэйл хаана ч гарахгүй.</p>
+    <p class="lead">Талархлаа, дахин эхлэлийн түүхээ ч энд бичиж болно. Сэдвээс нь сонгоорой.</p>
+    <div class="care" id="careList"></div>
+    <div class="filters" id="filters"></div>
+    <div id="letters"></div>
+    <p class="note" id="empty">Удахгүй анхны захидлууд энд нийтлэгдэнэ.</p>
+
+    <h2>Захидал бичих</h2>
+    <form id="form">
+      <div class="hp" aria-hidden="true">
+        <label for="company">Компани</label>
+        <input id="company" name="company" tabindex="-1" autocomplete="off">
+      </div>
+      <label for="nickname">Хоч нэр <span>(заавал биш)</span></label>
+      <input id="nickname" maxlength="80" autocomplete="nickname">
+      <label for="email">Имэйл <span>(заавал биш, хаана ч гарахгүй)</span></label>
+      <input id="email" type="email" maxlength="120" autocomplete="email">
+      <label for="category">Сэдэв</label>
+      <select id="category" required></select>
+      <label for="body">Захидал</label>
+      <textarea id="body" maxlength="3000" required placeholder="Ярьж байгаа юм шиг бичээрэй"></textarea>
+      <p class="note" id="count">0 / 3000</p>
+      <label class="consent" for="consent">
+        <input id="consent" type="checkbox" required>
+        <span>Нэрээ нууцалж, захидлыг минь сайт дээр нийтлэхийг зөвшөөрч байна.</span>
+      </label>
+      <p class="note">Имэйл чинь хаана ч гарахгүй. Нийтлэхээс өмнө чамайг таниулах зүйлийг авна. Устгуулахыг хүсвэл холбоо барих хаягаар бичээрэй.</p>
+      <p class="form-note" id="note" role="status"></p>
+      <button class="send" id="send" type="submit">Захидал илгээх</button>
+    </form>
+  </div>
+
+  <article id="letterView" hidden>
+    <p><a class="back" href="/zahidal">← Бүх захидал</a></p>
+    <div class="care" id="careLetter"></div>
+    <div class="letter" id="letterCard"></div>
+  </article>
+</main>
+<footer><a href="/">Нүүр</a> · <a href="mailto:buramhan9910@gmail.com">buramhan9910@gmail.com</a></footer>
+
+<script src="/letters-shared.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+const CARE = '<p>Энэ бол сэтгэл засал биш, нэгэнт сонсож, хань болох орон зай.</p>'
+  + '<p>Сэтгэл санааны хямралд орсон бол <a href="tel:18002000">1800-2000</a> (СЭМҮТ, 24 цаг) утсаар залгаарай. Гадаадад байгаа бол тухайн улсын яаралтай тусламжийн дугаарт хандаарай.</p>';
+document.getElementById('careList').innerHTML = CARE;
+document.getElementById('careLetter').innerHTML = CARE;
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDsybsYv4YT-7v1_HVmaeruinjY_dAKQJM",
+  authDomain: "burammn-7389c.firebaseapp.com",
+  projectId: "burammn-7389c",
+  storageBucket: "burammn-7389c.firebasestorage.app",
+  messagingSenderId: "803561902606",
+  appId: "1:803561902606:web:ec320cc70107cf5488e25f"
+};
+let db = null;
+try {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+} catch (err) { console.warn(err); }
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function fmt(ts) {
+  if (!ts) return '';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  if (isNaN(d.getTime())) return '';
+  return d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
+}
+function letterId() {
+  const q = new URLSearchParams(location.search).get('id');
+  if (q) return q;
+  const parts = location.pathname.split('/').filter(Boolean);
+  if (parts[0] === 'zahidal' && parts[1]) return decodeURIComponent(parts[1]);
+  return '';
+}
+function safeUrl(url) {
+  return /^https?:\/\//i.test(url || '') ? url : '';
+}
+
+const select = document.getElementById('category');
+select.innerHTML = '<option value="">Сэдэв сонгоно уу</option>' + LETTER_CATEGORIES.map(c => `<option>${esc(c)}</option>`).join('');
+const bodyEl = document.getElementById('body');
+bodyEl.addEventListener('input', () => {
+  document.getElementById('count').textContent = bodyEl.value.length + ' / 3000';
+});
+
+let all = [];
+let active = '';
+
+function renderFilters() {
+  const buttons = ['Бүгд'].concat(LETTER_CATEGORIES);
+  document.getElementById('filters').innerHTML = buttons.map(name => {
+    const on = (name === 'Бүгд' && !active) || name === active;
+    return `<button type="button" class="${on ? 'on' : ''}" data-cat="${name === 'Бүгд' ? '' : esc(name)}">${esc(name)}</button>`;
+  }).join('');
+}
+function renderList() {
+  const rows = all.filter(item => !active || item.category === active);
+  const box = document.getElementById('letters');
+  const empty = document.getElementById('empty');
+  empty.hidden = rows.length > 0;
+  box.innerHTML = rows.map(item => {
+    const text = String(item.body || '').replace(/\s+/g, ' ').slice(0, 180);
+    return `<a class="card" href="/zahidal/${encodeURIComponent(item.id)}">
+      <p class="meta">${esc(item.category || '')}${item.publishedAt ? ' · ' + esc(fmt(item.publishedAt)) : ''}</p>
+      <h2>${esc(item.nickname || 'Нэрээ нууцалсан')}</h2>
+      <p class="excerpt">${esc(text)}</p>
+    </a>`;
+  }).join('');
+}
+document.getElementById('filters').addEventListener('click', (event) => {
+  const btn = event.target.closest('button');
+  if (!btn) return;
+  active = btn.dataset.cat || '';
+  renderFilters();
+  renderList();
+});
+
+async function loadList() {
+  renderFilters();
+  if (!db) { document.getElementById('empty').hidden = false; return; }
+  try {
+    const snap = await db.collection('publishedLetters').orderBy('publishedAt', 'desc').get();
+    all = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  } catch (err) {
+    console.warn(err);
+    all = [];
+  }
+  renderList();
+}
+
+function heartKey(id) { return 'buram-letter-heart:' + id; }
+
+async function toggleHeart(id, button) {
+  if (!db) return;
+  const on = localStorage.getItem(heartKey(id)) === '1';
+  const next = !on;
+  const ref = db.collection('publishedLetters').doc(id);
+  try {
+    await db.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists) return;
+      const hearts = Number(snap.data().hearts || 0);
+      const value = next ? hearts + 1 : Math.max(0, hearts - 1);
+      if (value === hearts) return;
+      tx.update(ref, { hearts: value });
+    });
+    localStorage.setItem(heartKey(id), next ? '1' : '0');
+    const shown = Number(button.dataset.hearts || 0) + (next ? 1 : -1);
+    button.dataset.hearts = String(Math.max(0, shown));
+    button.classList.toggle('on', next);
+    button.setAttribute('aria-pressed', next ? 'true' : 'false');
+    button.textContent = (next ? '♥ ' : '♡ ') + button.dataset.hearts;
+  } catch (err) { console.warn(err); }
+}
+
+function showLetter(item) {
+  document.getElementById('listView').hidden = true;
+  document.getElementById('letterView').hidden = false;
+  document.title = (item.nickname || 'Захидал') + ' — Buram.mn';
+  const link = safeUrl(item.relatedUrl);
+  const hearted = localStorage.getItem(heartKey(item.id)) === '1';
+  const hearts = Number(item.hearts || 0);
+  document.getElementById('letterCard').innerHTML = `
+    <p class="meta">${esc(item.category || '')}${item.publishedAt ? ' · ' + esc(fmt(item.publishedAt)) : ''}</p>
+    <h1>${esc(item.nickname || 'Нэрээ нууцалсан')}</h1>
+    <p>${esc(item.body || '')}</p>
+    ${item.reply ? `<div class="reply"><h3>Бурмаагийн хариу</h3><p>${esc(item.reply)}</p></div>` : ''}
+    <p><button class="heart ${hearted ? 'on' : ''}" type="button" id="heart" data-hearts="${hearts}" aria-pressed="${hearted ? 'true' : 'false'}">${hearted ? '♥' : '♡'} ${hearts}</button></p>
+    ${link ? `<p class="related"><a href="${esc(link)}">${esc(item.relatedTitle || link)}</a></p>` : ''}`;
+  document.getElementById('heart').addEventListener('click', (event) => toggleHeart(item.id, event.currentTarget));
+}
+
+async function loadLetter(id) {
+  if (!db) { showMissing(); return; }
+  try {
+    const doc = await db.collection('publishedLetters').doc(id).get();
+    if (!doc.exists) { showMissing(); return; }
+    showLetter({ id: doc.id, ...doc.data() });
+  } catch (err) {
+    console.warn(err);
+    showMissing();
+  }
+}
+function showMissing() {
+  document.getElementById('listView').hidden = true;
+  document.getElementById('letterView').hidden = false;
+  document.getElementById('letterCard').innerHTML = '<p>Энэ захидал алга.</p>';
+}
+
+document.getElementById('form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const note = document.getElementById('note');
+  const btn = document.getElementById('send');
+  note.textContent = '';
+  if (document.getElementById('company').value.trim()) { note.textContent = 'Хүлээн авлаа. Баярлалаа.'; return; }
+  const nickname = document.getElementById('nickname').value.trim().slice(0, 80);
+  const email = document.getElementById('email').value.trim().slice(0, 120);
+  const category = document.getElementById('category').value;
+  const body = bodyEl.value.trim().slice(0, 3000);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'Имэйл хаягаа зөв оруулна уу.'; return; }
+  if (!LETTER_CATEGORIES.includes(category)) { note.textContent = 'Сэдвээ сонгоно уу.'; return; }
+  if (body.length < 10) { note.textContent = 'Жаахан дэлгэрэнгүй бичээрэй.'; return; }
+  if (!document.getElementById('consent').checked) { note.textContent = 'Нийтлэхийн зөвшөөрлөө тэмдэглэнэ үү.'; return; }
+  if (!db) { note.textContent = 'Яг одоо хадгалж чадсангүй. Имэйлээр явуулаарай.'; return; }
+  const crisis = letterHasCrisis(body);
+  btn.disabled = true;
+  try {
+    await db.collection('letters').add({
+      nickname,
+      email,
+      category,
+      body,
+      consent: true,
+      crisis,
+      status: letterCreateStatus(body),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    document.getElementById('form').reset();
+    document.getElementById('count').textContent = '0 / 3000';
+    note.textContent = crisis
+      ? 'Хүлээн авлаа. Баярлалаа. Яг одоо хэцүү бол 1800-2000 руу залгаарай.'
+      : 'Хүлээн авлаа. Баярлалаа. Би уншина.';
+  } catch (err) {
+    console.warn(err);
+    note.textContent = 'Одоогоор хадгалж чадсангүй. Дараа дахин илгээнэ үү, эсвэл имэйлээр явуулаарай.';
+  }
+  btn.disabled = false;
+});
+
+const opened = letterId();
+if (opened) loadLetter(opened);
+else loadList();
+</script>
+</body>
+</html>
