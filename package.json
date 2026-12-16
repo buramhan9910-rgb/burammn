@@ -1,0 +1,12 @@
+{
+  "name": "buram",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/payments.test.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.6.0",
+    "qrcode": "^1.5.4"
+  }
+}

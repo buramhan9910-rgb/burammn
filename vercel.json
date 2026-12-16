@@ -3,6 +3,9 @@
     { "source": "/zahidal", "destination": "/letters.html" },
     { "source": "/zahidal/:id", "destination": "/letters.html" },
     { "source": "/", "destination": "/buram_v4.html" },
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/shop", "destination": "/shop.html" },
+    { "source": "/pay", "destination": "/pay.html" },
+    { "source": "/order", "destination": "/order.html" }
   ]
 }

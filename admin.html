@@ -759,6 +759,9 @@
       <button class="nav-item" onclick="nav('courses')" id="nav-courses">
         <span class="nav-emoji">🎓</span> Сургалт
       </button>
+      <button class="nav-item" onclick="nav('products')" id="nav-products">
+        <span class="nav-emoji">🛍️</span> Бүтээгдэхүүн
+      </button>
       <button class="nav-item" onclick="nav('appointments')" id="nav-appointments">
         <span class="nav-emoji">📅</span> Цаг захиалгууд
         <span class="badge hidden" id="badge-appointments">0</span>
@@ -1056,6 +1059,7 @@ const PAGE_TITLES = {
   articles:     'Нийтлэлүүд',
   book:         'Ном',
   courses:      'Сургалт',
+  products:     'Бүтээгдэхүүн',
   appointments: 'Цаг захиалгууд',
   messages:     'Захиааны ирсэн',
   stories:      'Ирсэн түүхүүд',
@@ -1071,7 +1075,7 @@ function nav(page) {
   document.getElementById('topbarActions').innerHTML = '';
   document.getElementById('pageContent').innerHTML = '<div class="spinner-wrap"><div class="spinner"></div></div>';
 
-  const pages = { dashboard, articles, book: bookAdmin, courses: coursesAdmin, appointments, messages, stories, subscribers, users };
+  const pages = { dashboard, articles, book: bookAdmin, courses: coursesAdmin, products: productsAdmin, appointments, messages, stories, subscribers, users };
   if (pages[page]) pages[page]();
 }
 
@@ -1695,6 +1699,68 @@ async function deleteMessage(id) {
   } catch (e) {
     toast('Алдаа: ' + e.message, 'error');
   }
+}
+
+/* =====================================================
+   PAGE: PRODUCTS
+   ===================================================== */
+const PRODUCT_DRAFTS = [
+  { title: 'Үл таних эмэгтэйн өдрийн тэмдэглэл', type: 'ebook' },
+  { title: 'Бичих ур чадварын сургалт', type: 'course' },
+  { title: 'Онлайн орлогын сургалт', type: 'course' }
+];
+
+async function productsAdmin() {
+  document.getElementById('topbarActions').innerHTML = '<button class="btn btn-secondary" onclick="createProductDrafts()">Ноорог үүсгэх</button>';
+  const snap = await db.collection('products').get();
+  const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const body = rows.map(p => {
+    const price = p.price == null ? '' : esc(String(p.price));
+    return '<div style="border-top:1px solid var(--line);padding:14px 0">'
+      + '<strong>' + esc(p.title || '') + '</strong> <span class="status-badge">' + esc(p.type || '') + '</span>'
+      + '<div class="form-group"><label>Тайлбар</label><input id="pd-desc-' + p.id + '" value="' + esc(p.description || '') + '"></div>'
+      + '<div class="form-group"><label>Үнэ (төгрөг)</label><input id="pd-price-' + p.id + '" type="number" min="1" value="' + price + '"></div>'
+      + '<div class="form-group"><label>Файлын зам (ном)</label><input id="pd-file-' + p.id + '" value="' + esc(p.storagePath || '') + '" placeholder="ebooks/file.pdf"></div>'
+      + '<label><input id="pd-on-' + p.id + '" type="checkbox" ' + (p.active ? 'checked' : '') + '> Идэвхтэй</label>'
+      + '<div style="margin-top:8px"><button class="btn btn-primary" onclick="saveProduct(\'' + p.id + '\')">Хадгалах</button></div></div>';
+  }).join('') || '<div class="empty-state">Бүтээгдэхүүн алга</div>';
+  document.getElementById('pageContent').innerHTML = '<div class="section-card"><p style="font-size:.9rem;color:#6b5344;margin-bottom:12px">Үнэ оруулж, идэвхжүүлсний дараа л дэлгүүрт гарна. Ноорог үнэгүй, идэвхгүй үүснэ.</p>' + body + '</div>';
+}
+
+async function createProductDrafts() {
+  const existing = await db.collection('products').get();
+  const titles = new Set(existing.docs.map(d => d.data().title));
+  let made = 0;
+  for (const draft of PRODUCT_DRAFTS) {
+    if (titles.has(draft.title)) continue;
+    await db.collection('products').add({
+      title: draft.title,
+      description: '',
+      price: null,
+      type: draft.type,
+      active: false,
+      storagePath: '',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    made += 1;
+  }
+  toast(made ? 'Ноорог үүслээ.' : 'Ноорог аль хэдийн байна.', 'success');
+  productsAdmin();
+}
+
+async function saveProduct(id) {
+  const priceRaw = document.getElementById('pd-price-' + id).value.trim();
+  const price = priceRaw === '' ? null : Number(priceRaw);
+  if (price !== null && (!Number.isInteger(price) || price < 1)) { toast('Үнэ бүхэл төгрөг байна.', 'error'); return; }
+  try {
+    await db.collection('products').doc(id).update({
+      description: document.getElementById('pd-desc-' + id).value.trim(),
+      price,
+      storagePath: document.getElementById('pd-file-' + id).value.trim(),
+      active: document.getElementById('pd-on-' + id).checked
+    });
+    toast('Хадгалагдлаа.', 'success');
+  } catch (e) { toast('Алдаа: ' + e.message, 'error'); }
 }
 
 /* =====================================================
