@@ -104,5 +104,62 @@ service cloud.firestore {
         ]
         && d.createdAt == request.time;
     }
+
+    // Anonymous letters. The submission stays private. Only the published copy is public.
+    match /letters/{id} {
+      allow create: if isValidLetter();
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /publishedLetters/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || isHeartOnly();
+    }
+
+    function isHeartOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hearts'])
+        && request.resource.data.hearts is int
+        && resource.data.hearts is int
+        && request.resource.data.hearts >= 0
+        && (request.resource.data.hearts == resource.data.hearts + 1
+          || request.resource.data.hearts == resource.data.hearts - 1);
+    }
+
+    function letterCrisis(text) {
+      return text.matches('(?i)[\\s\\S]*амиа хорлох[\\s\\S]*')
+        || text.matches('(?i)[\\s\\S]*үхмээр[\\s\\S]*')
+        || text.matches('(?i)[\\s\\S]*амьдрахыг хүсэхгүй[\\s\\S]*')
+        || text.matches('(?i)[\\s\\S]*өөрийгөө гэмтээх[\\s\\S]*');
+    }
+
+    function isValidLetter() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['nickname', 'email', 'category', 'body', 'consent', 'crisis', 'status', 'createdAt'])
+        && d.nickname is string
+        && d.nickname.size() <= 80
+        && d.email is string
+        && d.email.size() <= 120
+        && (d.email.size() == 0 || (d.email.size() >= 6 && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')))
+        && d.category in [
+          'Ганцаардал',
+          'Гадаадад амьдрах',
+          'Өөрийгөө хайх',
+          'Өр ба алдаа',
+          'Дахин эхлэл',
+          'Харилцаа',
+          'Талархал'
+        ]
+        && d.body is string
+        && d.body.size() >= 10
+        && d.body.size() <= 3000
+        && d.consent == true
+        && d.crisis is bool
+        && (
+          (d.crisis == true && d.status == 'withheld')
+          || (d.crisis == false && d.status == 'new' && !letterCrisis(d.body))
+        )
+        && d.createdAt == request.time;
+    }
   }
 }
