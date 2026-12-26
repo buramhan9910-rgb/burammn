@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/shop", "destination": "/shop.html" },
+    { "source": "/shop", "destination": "/catalog.html" },
     { "source": "/yariltsah", "destination": "/yariltsah.html" },
     { "source": "/zahidal", "destination": "/letters.html" },
     { "source": "/zahidal/:id", "destination": "/letters.html" },
