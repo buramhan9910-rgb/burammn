@@ -67,9 +67,10 @@ footer a{color:var(--ink3)}
   <p class="back"><a href="/">Нүүр</a></p>
   <div id="listView">
     <h1>Захидал</h1>
-    <p class="lead">Хэнд ч хэлж чадаагүй үгээ энд үлдээж болно. Гоё үг хайх хэрэггүй. Би уншина. Нэрээ нууцалж, хариуны хамт энд тавихад чиний имэйл хаана ч гарахгүй.</p>
+    <p class="lead">Хэнд ч хэлж чадаагүй үгээ, хэлэхийг хүссэн зүйлээ энд үлдээж болно. Гоё үг хайх хэрэггүй. Зүгээр л бичээрэй. Би бүгдийг нь уншина. Бас утга найруулгыг сайжруулан уншиж сонсох хүнд хүргэж болно. Нэрээ нууцлаад захидлаа илгээгээрэй. Чиний имэйл, нэр хаана ч гарахгүй.</p>
+    <p class="lead">Энэ бол зүгээр л чамайг сонсох орон зай.</p>
     <p class="lead">Талархлаа, дахин эхлэлийн түүхээ ч энд бичиж болно. Сэдвээс нь сонгоорой.</p>
-    <div class="care" id="careList"></div>
+    <p class="lead">Ярьж байгаа юм шиг л зүгээр л бичээд орхиорой. Яруу сайхан бичих гэж хичээх хэрэггүй.</p>
     <div class="filters" id="filters"></div>
     <div id="letters"></div>
     <p class="note" id="empty">Удахгүй анхны захидлууд энд нийтлэгдэнэ.</p>
@@ -93,7 +94,7 @@ footer a{color:var(--ink3)}
         <input id="consent" type="checkbox" required>
         <span>Нэрээ нууцалж, захидлыг минь сайт дээр нийтлэхийг зөвшөөрч байна.</span>
       </label>
-      <p class="note">Имэйл чинь хаана ч гарахгүй. Нийтлэхээс өмнө чамайг таниулах зүйлийг авна. Устгуулахыг хүсвэл холбоо барих хаягаар бичээрэй.</p>
+      <p class="note">Имэйл чинь хаана ч гарахгүй. Нийтлэгдсэн захидлаа устгуулахыг хүсвэл холбоо барих хаягаар бичээрэй.</p>
       <p class="form-note" id="note" role="status"></p>
       <button class="send" id="send" type="submit">Захидал илгээх</button>
     </form>
@@ -101,7 +102,7 @@ footer a{color:var(--ink3)}
 
   <article id="letterView" hidden>
     <p><a class="back" href="/zahidal">← Бүх захидал</a></p>
-    <div class="care" id="careLetter"></div>
+    <div class="care" id="careLetter"><p>Энэ бол зүгээр л чамайг сонсох орон зай.</p></div>
     <div class="letter" id="letterCard"></div>
   </article>
 </main>
@@ -111,11 +112,6 @@ footer a{color:var(--ink3)}
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script>
-const CARE = '<p>Энэ бол сэтгэл засал биш, нэгэнт сонсож, хань болох орон зай.</p>'
-  + '<p>Сэтгэл санааны хямралд орсон бол <a href="tel:18002000">1800-2000</a> (СЭМҮТ, 24 цаг) утсаар залгаарай. Гадаадад байгаа бол тухайн улсын яаралтай тусламжийн дугаарт хандаарай.</p>';
-document.getElementById('careList').innerHTML = CARE;
-document.getElementById('careLetter').innerHTML = CARE;
-
 const firebaseConfig = {
   apiKey: "AIzaSyDsybsYv4YT-7v1_HVmaeruinjY_dAKQJM",
   authDomain: "burammn-7389c.firebaseapp.com",
@@ -291,9 +287,7 @@ document.getElementById('form').addEventListener('submit', async (event) => {
     });
     document.getElementById('form').reset();
     document.getElementById('count').textContent = '0 / 3000';
-    note.textContent = crisis
-      ? 'Хүлээн авлаа. Баярлалаа. Яг одоо хэцүү бол 1800-2000 руу залгаарай.'
-      : 'Хүлээн авлаа. Баярлалаа. Би уншина.';
+    note.textContent = 'Хүлээн авлаа. Баярлалаа. Би уншина.';
   } catch (err) {
     console.warn(err);
     note.textContent = 'Одоогоор хадгалж чадсангүй. Дараа дахин илгээнэ үү, эсвэл имэйлээр явуулаарай.';
