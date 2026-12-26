@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Захиалга — Buram.mn</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shop.css">
+</head>
+<body>
+<header><a class="brand" href="/shop">Buram.mn</a></header>
+<main>
+  <h1>Захиалга</h1>
+  <form id="lookup">
+    <label for="id">Захиалгын дугаар</label>
+    <input id="id" required>
+    <label for="email">Имэйл</label>
+    <input id="email" type="email" required>
+    <p class="note" id="note"></p>
+    <button type="submit">Хайх</button>
+  </form>
+  <section id="result" class="card" hidden>
+    <h2 id="title"></h2>
+    <p id="message"></p>
+    <p><a class="btn" id="download" hidden>Татах</a></p>
+  </section>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+if (params.get('id')) document.getElementById('id').value = params.get('id');
+if (params.get('email')) document.getElementById('email').value = params.get('email');
+async function load() {
+  const id = document.getElementById('id').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const note = document.getElementById('note');
+  note.textContent = '';
+  const response = await fetch(`/api/order?id=${encodeURIComponent(id)}&email=${encodeURIComponent(email)}`);
+  const data = await response.json();
+  if (!response.ok) { note.textContent = data.error || 'Олдсонгүй.'; return; }
+  const box = document.getElementById('result');
+  box.hidden = false;
+  document.getElementById('title').textContent = data.title || '';
+  const messages = {
+    pending: 'Төлбөр хүлээгдэж байна.',
+    paid: data.message || 'Төлбөр хүлээн авлаа.',
+    expired: 'Төлбөрийн хугацаа дууссан.',
+    failed: 'Төлбөр амжаагүй.',
+  };
+  document.getElementById('message').textContent = messages[data.status] || data.message || '';
+  const download = document.getElementById('download');
+  if (data.downloadUrl) { download.href = data.downloadUrl; download.hidden = false; }
+  else download.hidden = true;
+}
+document.getElementById('lookup').addEventListener('submit', (event) => { event.preventDefault(); load(); });
+if (params.get('id') && params.get('email')) load();
+</script>
+</body>
+</html>

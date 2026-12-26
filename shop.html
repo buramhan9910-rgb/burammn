@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дэлгүүр — Buram.mn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shop.css">
+</head>
+<body>
+<header><a class="brand" href="/">Buram.mn</a></header>
+<main>
+  <h1>Дэлгүүр</h1>
+  <p class="muted">Нээлттэй бүтээгдэхүүн энд гарна.</p>
+  <div id="list"></div>
+  <p class="muted" id="empty">Одоогоор худалдаанд гараагүй.</p>
+</main>
+<footer><a href="/">Нүүр</a></footer>
+<script>
+function money(n) { return Number(n).toLocaleString('mn-MN') + ' ₮'; }
+function esc(s) { return String(s || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+function renderProducts(products) {
+  const list = document.getElementById('list');
+  const empty = document.getElementById('empty');
+  if (!products.length) { empty.hidden = false; list.innerHTML = ''; return; }
+  empty.hidden = true;
+  list.innerHTML = products.map(p => `
+    <article class="card">
+      <h2>${esc(p.title)}</h2>
+      ${p.description ? `<p>${esc(p.description)}</p>` : ''}
+      <p class="price">${money(p.price)}</p>
+      <a class="btn" href="/pay?product=${encodeURIComponent(p.id)}">Авах</a>
+    </article>`).join('');
+}
+fetch('/api/products').then(r => r.json()).then(data => renderProducts(data.products || [])).catch(() => renderProducts([]));
+</script>
+</body>
+</html>
