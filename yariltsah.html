@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Надтай ярилцах — Buram.mn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f1;--white:#fff;--w3:#b8845a;--w5:#5e3410;--ink:#1e1208;--ink2:#4a3020;--ink3:#8a6848;--line:#e6d6c4;--sans:'DM Sans',sans-serif;--serif:'Cormorant Garamond',serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header,main,footer{max-width:760px;margin:0 auto;padding:24px 20px}
+.brand{font-family:var(--serif);font-size:28px;color:var(--w5)}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,48px);color:var(--w5);font-weight:600;margin:8px 0 12px}
+.lead{color:var(--ink2)}
+.note{font-size:14px;font-style:italic;color:var(--ink3)}
+.settings{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:16px 0}
+.settings p{margin:0 0 6px}
+.formats{display:grid;gap:8px;margin:8px 0 4px}
+.formats label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--ink);font-size:15px}
+.formats input{width:auto;margin-top:4px}
+form{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:16px}
+label.field{display:block;font-size:13px;color:var(--ink3);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:16px;background:#fff}
+textarea{min-height:110px}
+button{background:var(--w5);color:#fff;border:none;border-radius:5px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+.form-note{min-height:1.2em;color:var(--w5);font-size:14px}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+footer a{color:var(--ink3)}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Buram.mn</a></header>
+<main>
+  <p><a href="/">Нүүр</a></p>
+  <h1>Надтай ярилцах</h1>
+  <p class="lead">Заримдаа хүн зүгээр л сонсогдохыг хүсдэг. Шүүмжлэхгүй, шоолохгүй, яаруулахгүй. Тэврэлт мэт дотно, найзтайгаа ярьж байгаа юм шиг.</p>
+  <p class="lead">Монголд байгаа ч, Солонгос, Япон зэрэг гадаадад байгаа ч болно. Цаг цөөн тул 7 хоногт цөөн уулзалт л авна.</p>
+  <p class="note">Энэ бол найзын хувьд сонсож, хань болох яриа. Эмнэлгийн болон мэргэжлийн сэтгэл засал биш.</p>
+  <div class="settings" id="settings">
+    <p id="priceLine">Төлбөртэй үйлчилгээ · Төлбөрийн мэдээллийг цаг баталгаажуулах үед илгээнэ</p>
+    <p id="durationLine" hidden></p>
+    <p id="weekLine" hidden></p>
+    <p id="payLine" hidden></p>
+  </div>
+
+  <form id="form">
+    <div class="hp" aria-hidden="true"><label>Компани<input id="company" tabindex="-1" autocomplete="off"></label></div>
+    <label class="field" for="name">Нэр эсвэл хоч нэр</label>
+    <input id="name" maxlength="80" required>
+    <p class="field">Ярилцах хэлбэр</p>
+    <div class="formats">
+      <label><input type="radio" name="format" value="Утсаар ярилцах" required> Утсаар ярилцах</label>
+      <label><input type="radio" name="format" value="Сошиалаар аудио ярилцах (Messenger / Instagram / KakaoTalk)"> Сошиалаар аудио ярилцах (Messenger / Instagram / KakaoTalk)</label>
+      <label><input type="radio" name="format" value="Чатлаж ярилцах"> Чатлаж ярилцах</label>
+    </div>
+    <label class="field" for="timezone">Таны байгаа цагийн бүс</label>
+    <select id="timezone" required>
+      <option value="">Сонгоно уу</option>
+      <option>Солонгос / Япон (UTC+9)</option>
+      <option>Монгол (UTC+8)</option>
+      <option>Европ (UTC+1 / UTC+2)</option>
+      <option>АНУ / Канад</option>
+      <option>Австрали</option>
+      <option>Бусад</option>
+    </select>
+    <label class="field" for="preferred">Боломжит өдөр, цаг</label>
+    <input id="preferred" maxlength="200" required>
+    <label class="field" for="contact">Холбогдох утас, Messenger / Instagram хаяг эсвэл имэйл</label>
+    <input id="contact" maxlength="200" required>
+    <label class="field" for="note">Юуны тухай хуваалцмаар байна? (заавал биш)</label>
+    <textarea id="note" maxlength="1000"></textarea>
+    <p class="note">Чиний мэдээлэл нууцлагдана.</p>
+    <p class="form-note" id="formNote" role="status"></p>
+    <button type="submit">Цаг хүсэх</button>
+  </form>
+</main>
+<footer><a href="/">Нүүр</a> · <a href="/shop">Шоп</a></footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDsybsYv4YT-7v1_HVmaeruinjY_dAKQJM",
+  authDomain: "burammn-7389c.firebaseapp.com",
+  projectId: "burammn-7389c",
+  storageBucket: "burammn-7389c.firebasestorage.app",
+  messagingSenderId: "803561902606",
+  appId: "1:803561902606:web:ec320cc70107cf5488e25f"
+};
+let db = null;
+try { firebase.initializeApp(firebaseConfig); db = firebase.firestore(); } catch (err) { console.warn(err); }
+
+const FORMATS = ['Утсаар ярилцах', 'Сошиалаар аудио ярилцах (Messenger / Instagram / KakaoTalk)', 'Чатлаж ярилцах'];
+const ZONES = ['Солонгос / Япон (UTC+9)', 'Монгол (UTC+8)', 'Европ (UTC+1 / UTC+2)', 'АНУ / Канад', 'Австрали', 'Бусад'];
+
+async function loadSettings() {
+  if (!db) return;
+  try {
+    const doc = await db.collection('talkSettings').doc('default').get();
+    if (!doc.exists) return;
+    const data = doc.data() || {};
+    const price = Number(data.price);
+    if (Number.isFinite(price) && price > 0) {
+      document.getElementById('priceLine').textContent = Number(price).toLocaleString('mn-MN') + ' ₮';
+    }
+    if (data.durationMinutes) {
+      const line = document.getElementById('durationLine');
+      line.hidden = false;
+      line.textContent = 'Үргэлжлэх хугацаа: ' + data.durationMinutes + ' минут';
+    }
+    if (data.weeklyNote) {
+      const line = document.getElementById('weekLine');
+      line.hidden = false;
+      line.textContent = data.weeklyNote;
+    }
+    if (data.paymentNote) {
+      const line = document.getElementById('payLine');
+      line.hidden = false;
+      line.textContent = data.paymentNote;
+    }
+  } catch (err) { console.warn(err); }
+}
+
+document.getElementById('form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const note = document.getElementById('formNote');
+  note.textContent = '';
+  if (document.getElementById('company').value.trim()) { note.textContent = 'Хүлээн авлаа. Баярлалаа.'; return; }
+  const name = document.getElementById('name').value.trim();
+  const format = document.querySelector('input[name="format"]:checked')?.value || '';
+  const timezone = document.getElementById('timezone').value;
+  const preferredTime = document.getElementById('preferred').value.trim();
+  const contact = document.getElementById('contact').value.trim();
+  const message = document.getElementById('note').value.trim();
+  if (!name) { note.textContent = 'Нэр эсвэл хоч нэрээ бичнэ үү.'; return; }
+  if (!FORMATS.includes(format)) { note.textContent = 'Ярилцах хэлбэрээ сонгоно уу.'; return; }
+  if (!ZONES.includes(timezone)) { note.textContent = 'Цагийн бүсээ сонгоно уу.'; return; }
+  if (preferredTime.length < 2) { note.textContent = 'Боломжит өдөр, цагаа бичнэ үү.'; return; }
+  if (contact.length < 5) { note.textContent = 'Холбогдох хаягаа бичнэ үү.'; return; }
+  if (!db) { note.textContent = 'Яг одоо хадгалж чадсангүй. Имэйлээр явуулаарай.'; return; }
+  try {
+    await db.collection('talkBookings').add({
+      name: name.slice(0, 80),
+      format,
+      timezone,
+      preferredTime: preferredTime.slice(0, 200),
+      contact: contact.slice(0, 200),
+      note: message.slice(0, 1000),
+      status: 'new',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    document.getElementById('form').reset();
+    note.textContent = 'Хүсэлтийг чинь хүлээн авлаа. Би уншаад цаг болон төлбөрийн мэдээллийг баталгаажуулж холбогдоно.';
+  } catch (err) {
+    console.warn(err);
+    note.textContent = 'Одоогоор хадгалж чадсангүй. Дараа дахин илгээнэ үү.';
+  }
+});
+loadSettings();
+</script>
+</body>
+</html>

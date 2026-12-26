@@ -161,5 +161,62 @@ service cloud.firestore {
         )
         && d.createdAt == request.time;
     }
+
+    // Shop catalog is public to read. Orders stay private.
+    match /shopItems/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /shopOrders/{id} {
+      allow create: if isValidShopOrder();
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Talk settings are public. Booking requests stay private.
+    match /talkSettings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /talkBookings/{id} {
+      allow create: if isValidTalkBooking();
+      allow read, update, delete: if isAdmin();
+    }
+
+    function isValidShopOrder() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['itemId', 'itemTitle', 'name', 'contact', 'address', 'message', 'status', 'createdAt'])
+        && d.itemId is string && d.itemId.size() > 0 && d.itemId.size() <= 80
+        && d.itemTitle is string && d.itemTitle.size() <= 120
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 80
+        && d.contact is string && d.contact.size() >= 5 && d.contact.size() <= 160
+        && d.address is string && d.address.size() <= 300
+        && d.message is string && d.message.size() <= 1000
+        && d.status == 'new'
+        && d.createdAt == request.time;
+    }
+
+    function isValidTalkBooking() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'format', 'timezone', 'preferredTime', 'contact', 'note', 'status', 'createdAt'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 80
+        && d.format in [
+          'Утсаар ярилцах',
+          'Сошиалаар аудио ярилцах (Messenger / Instagram / KakaoTalk)',
+          'Чатлаж ярилцах'
+        ]
+        && d.timezone in [
+          'Солонгос / Япон (UTC+9)',
+          'Монгол (UTC+8)',
+          'Европ (UTC+1 / UTC+2)',
+          'АНУ / Канад',
+          'Австрали',
+          'Бусад'
+        ]
+        && d.preferredTime is string && d.preferredTime.size() >= 2 && d.preferredTime.size() <= 200
+        && d.contact is string && d.contact.size() >= 5 && d.contact.size() <= 200
+        && d.note is string && d.note.size() <= 1000
+        && d.status == 'new'
+        && d.createdAt == request.time;
+    }
   }
 }

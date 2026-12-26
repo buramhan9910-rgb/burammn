@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шоп — Buram.mn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f1;--white:#fff;--w3:#b8845a;--w4:#8f5c30;--w5:#5e3410;--ink:#1e1208;--ink2:#4a3020;--ink3:#8a6848;--line:#e6d6c4;--sans:'DM Sans',sans-serif;--serif:'Cormorant Garamond',serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header,main,footer{max-width:980px;margin:0 auto;padding:24px 20px}
+.brand{font-family:var(--serif);font-size:28px;color:var(--w5)}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,48px);color:var(--w5);font-weight:600;margin:8px 0 12px}
+.lead{color:var(--ink2);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;background:#f3ebe3}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-family:var(--serif);font-size:26px;color:var(--w5);margin:0;line-height:1.2}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.price{font-family:var(--serif);font-size:24px;color:var(--w4)}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+.btn,button.send{margin-top:auto;align-self:flex-start;background:var(--w5);color:#fff;border:none;border-radius:5px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.note{color:var(--ink3);font-style:italic}
+.modal{position:fixed;inset:0;background:rgba(50,26,4,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.modal form{background:#fff;border-radius:8px;padding:20px;width:min(520px,100%);position:relative}
+label{display:block;font-size:13px;color:var(--ink3);margin:10px 0 4px}
+input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:16px}
+textarea{min-height:90px}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+.form-note{min-height:1.2em;color:var(--w5);font-size:14px}
+footer a{color:var(--ink3)}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Buram.mn</a></header>
+<main>
+  <p><a href="/">Нүүр</a></p>
+  <h1>Шоп</h1>
+  <p class="lead">Энд Бурмаагийн сонгосон зүйлс байна. Үнэ, холбоос байгаа үед л харагдана.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="empty">Удахгүй энд Бурмаагийн сонгосон бүтээгдэхүүн, дэвтэр, дэлгүүрийн холбоосууд орно.</p>
+</main>
+<footer><a href="/">Нүүр</a> · <a href="/yariltsah">Ярилцах</a></footer>
+
+<div class="modal" id="modal" hidden>
+  <form id="orderForm">
+    <div class="hp" aria-hidden="true"><label>Компани<input id="company" tabindex="-1" autocomplete="off"></label></div>
+    <h2 id="orderTitle">Захиалга</h2>
+    <label for="orderName">Нэр</label>
+    <input id="orderName" maxlength="80" required>
+    <label for="orderContact">Утас эсвэл имэйл</label>
+    <input id="orderContact" maxlength="160" required>
+    <label for="orderAddress">Хүргэлтийн хаяг, тэмдэглэл</label>
+    <input id="orderAddress" maxlength="300">
+    <label for="orderMessage">Зурвас</label>
+    <textarea id="orderMessage" maxlength="1000"></textarea>
+    <p class="form-note" id="orderNote" role="status"></p>
+    <button class="send" type="submit">Илгээх</button>
+    <button class="send" type="button" id="orderClose" style="background:#fff;color:var(--w5);border:1px solid var(--line);margin-left:8px">Хаах</button>
+  </form>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDsybsYv4YT-7v1_HVmaeruinjY_dAKQJM",
+  authDomain: "burammn-7389c.firebaseapp.com",
+  projectId: "burammn-7389c",
+  storageBucket: "burammn-7389c.firebasestorage.app",
+  messagingSenderId: "803561902606",
+  appId: "1:803561902606:web:ec320cc70107cf5488e25f"
+};
+let db = null;
+try { firebase.initializeApp(firebaseConfig); db = firebase.firestore(); } catch (err) { console.warn(err); }
+function esc(s){return String(s||'').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function money(n){return Number(n).toLocaleString('mn-MN') + ' ₮';}
+function safeUrl(url){return /^https?:\/\//i.test(url||'') ? url : '';}
+let current = null;
+
+function render(items) {
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  empty.hidden = items.length > 0;
+  grid.innerHTML = items.map(item => {
+    const img = safeUrl(item.imageUrl);
+    const price = Number(item.price);
+    const external = item.mode === 'external' ? safeUrl(item.externalUrl) : '';
+    const action = external
+      ? `<a class="btn" href="${esc(external)}" target="_blank" rel="noopener noreferrer">Дэлгүүр рүү очих</a>`
+      : `<button class="btn" type="button" data-order="${esc(item.id)}">Захиалах</button>`;
+    return `<article class="card">
+      ${img ? `<img src="${esc(img)}" alt="">` : ''}
+      <div class="body">
+        ${item.category ? `<p class="tag">${esc(item.category)}</p>` : ''}
+        <h2>${esc(item.title || '')}</h2>
+        ${item.description ? `<p>${esc(item.description)}</p>` : ''}
+        ${Number.isFinite(price) && price > 0 ? `<p class="price">${money(price)}</p>` : ''}
+        ${action}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+async function load() {
+  if (!db) { render([]); return; }
+  try {
+    const snap = await db.collection('shopItems').where('active', '==', true).get();
+    const items = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    items.sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0) || String(a.title||'').localeCompare(String(b.title||''), 'mn'));
+    window.__items = items;
+    render(items);
+  } catch (err) {
+    console.warn(err);
+    render([]);
+  }
+}
+
+document.getElementById('grid').addEventListener('click', (event) => {
+  const btn = event.target.closest('[data-order]');
+  if (!btn) return;
+  current = (window.__items || []).find(item => item.id === btn.dataset.order);
+  if (!current) return;
+  document.getElementById('orderTitle').textContent = current.title || 'Захиалга';
+  document.getElementById('orderNote').textContent = '';
+  document.getElementById('modal').hidden = false;
+});
+document.getElementById('orderClose').addEventListener('click', () => { document.getElementById('modal').hidden = true; });
+document.getElementById('orderForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const note = document.getElementById('orderNote');
+  if (document.getElementById('company').value.trim()) { note.textContent = 'Хүлээн авлаа. Баярлалаа.'; return; }
+  const name = document.getElementById('orderName').value.trim();
+  const contact = document.getElementById('orderContact').value.trim();
+  if (name.length < 2) { note.textContent = 'Нэрээ бичнэ үү.'; return; }
+  if (contact.length < 5) { note.textContent = 'Утас эсвэл имэйлээ бичнэ үү.'; return; }
+  if (!db || !current) { note.textContent = 'Яг одоо хадгалж чадсангүй. Имэйлээр явуулаарай.'; return; }
+  try {
+    await db.collection('shopOrders').add({
+      itemId: current.id,
+      itemTitle: String(current.title || '').slice(0, 120),
+      name: name.slice(0, 80),
+      contact: contact.slice(0, 160),
+      address: document.getElementById('orderAddress').value.trim().slice(0, 300),
+      message: document.getElementById('orderMessage').value.trim().slice(0, 1000),
+      status: 'new',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    document.getElementById('orderForm').reset();
+    note.textContent = 'Хүлээн авлаа. Би холбогдоно.';
+  } catch (err) {
+    console.warn(err);
+    note.textContent = 'Одоогоор хадгалж чадсангүй. Дараа дахин илгээнэ үү.';
+  }
+});
+load();
+</script>
+</body>
+</html>
