@@ -1,5 +1,15 @@
 {
   "rewrites": [
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/nom", "destination": "/nom.html" },
+    { "source": "/bichver", "destination": "/bichver.html" },
+    { "source": "/bichver/:id", "destination": "/bichver.html" },
+    { "source": "/video", "destination": "/video.html" },
+    { "source": "/surgalt", "destination": "/surgalt.html" },
+    { "source": "/shop", "destination": "/catalog.html" },
+    { "source": "/yariltsah", "destination": "/yariltsah.html" },
+    { "source": "/zahidal", "destination": "/letters.html" },
+    { "source": "/zahidal/:id", "destination": "/letters.html" },
     { "source": "/", "destination": "/buram_v4.html" },
     { "source": "/admin", "destination": "/admin.html" }
   ]

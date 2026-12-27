@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сургалт — Buram.mn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<div class="page-shell">
+  <section id="training">
+    <div class="sec-label"><h2>Сургалт</h2></div>
+    <div class="course-list">
+      <article class="course-card">
+        <p class="book-badge">Удахгүй</p>
+        <h3>Бичих ур чадварын сургалт</h3>
+        <p>Өөрийгөө илэрхийлж, түүхээ бичиж сурах сургалт.</p>
+      </article>
+      <article class="course-card">
+        <p class="book-badge">Удахгүй</p>
+        <h3>Онлайн орлогын сургалт</h3>
+      </article>
+      <article class="course-card">
+        <p class="book-badge">Удахгүй</p>
+        <h3>Асуудлаасаа гарсан арга замууд</h3>
+        <p>Асуудлаасаа гарахын тулд ашигласан арга хэлбэрүүдээ текст болон видео хэлбэрээр хуваалцана.</p>
+      </article>
+    </div>
+    <form class="wait-form" id="waitForm" onsubmit="return false">
+      <div class="hp" aria-hidden="true">
+        <label for="waitCompany">Компани</label>
+        <input id="waitCompany" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <select id="waitCourse" aria-label="Сургалт">
+        <option>Бичих ур чадварын сургалт</option>
+        <option>Онлайн орлогын сургалт</option>
+        <option>Асуудлаасаа гарсан арга замууд</option>
+      </select>
+      <input id="waitEmail" type="email" autocomplete="email" maxlength="120" placeholder="Имэйл" required aria-label="Имэйл">
+      <button type="submit">Нээгдэхэд мэдэгдээрэй</button>
+      <p class="form-note" id="waitNote" role="status"></p>
+    </form>
+    <div id="affiliateBlock" class="is-hidden">
+      <div class="course-list" id="affiliateList"></div>
+      <p class="aff-note">Эдгээр холбоосоор бүртгүүлбэл би бага хэмжээний шимтгэл авдаг.</p>
+    </div>
+  </section>
+</div>
+<script src="/chrome.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+<script src="/site-app.js"></script>
+</body>
+</html>

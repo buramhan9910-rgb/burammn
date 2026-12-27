@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ном — Buram.mn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<div class="page-shell">
+  <section id="book">
+    <div class="sec-label"><h2>Ном</h2></div>
+    <article class="book-card">
+      <div class="book-cover" id="bookCover" aria-hidden="true"></div>
+      <div>
+        <p class="book-badge">Удахгүй</p>
+        <h3 class="book-title">Хичээхгүй байх эрх</h3>
+        <p class="book-sub">Унаад босохын тэмдэглэл</p>
+        <p class="book-desc">Энэ ном "Бос!" гэж хашгирсан ном биш. "Чи тэнд байгаа бол би ойлгож байна" гэж чиний чихэнд шивнэсэн ном.</p>
+        <p class="book-desc">Чи ганцаараа биш.</p>
+        <button class="book-read" id="bookRead" type="button" onclick="openBook(0)">Оршлоос унших</button>
+      </div>
+    </article>
+    <ol class="toc" id="bookToc">
+      <li><button type="button" data-ch="0"><span>Оршил</span><span class="toc-go">Унших</span></button></li>
+      <li class="toc-part">I хэсэг · Нурах</li>
+      <li><button type="button" data-ch="1"><span>1. Инээмсэглэж сурсан, гэхдээ жаргалтай байж сурсангүй</span><span class="toc-go">Унших</span></button></li>
+      <li><button type="button" data-ch="2"><span>2. Наймаа</span><span class="toc-go">Унших</span></button></li>
+      <li><button type="button" data-ch="3"><span>3. Хоёр дахь уналт</span><span class="toc-go">Унших</span></button></li>
+      <li class="toc-locked"><span>4. Үхвэл үх дээ</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-part">II хэсэг · Гэрэл</li>
+      <li class="toc-locked"><span>5. Хоёр жижигхэн гэрэл</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-locked"><span>6. Ганган машин</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-locked"><span>7. Сэтгэлийн өрийн данс</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-locked"><span>8. Жижиг жаргалууд</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-part">III хэсэг · Тэнцвэр</li>
+      <li class="toc-locked"><span>9. Өвлийн идэш</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-locked"><span>10. Хоёр ах, хоёр итгэл</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-locked"><span>11. Ганцаараа байхыг сурах</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-locked"><span>12. Хичээхгүй байх эрх</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-locked"><span>13. Нам гүмийн захидал</span><span class="toc-soon">Удахгүй</span></li>
+      <li class="toc-locked"><span>Эпилог</span><span class="toc-soon">Удахгүй</span></li>
+    </ol>
+  </section>
+</div>
+<div id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+  <div class="art-modal-inner">
+    <button class="art-modal-close" type="button" onclick="closeBook()" aria-label="Хаах">✕</button>
+    <p class="art-modal-cat" id="bookModalKicker">Хичээхгүй байх эрх</p>
+    <h2 class="art-modal-title" id="bookModalTitle"></h2>
+    <div class="art-body" id="bookModalBody"></div>
+    <div class="book-end is-hidden" id="bookEnd">
+      <p>Үргэлжлэлийг удахгүй Mbook дээрээс сонсоорой</p>
+      <a class="book-mbook is-hidden" id="bookMbook" target="_blank" rel="noopener noreferrer">Mbook</a>
+    </div>
+    <div class="book-turn">
+      <button type="button" id="bookPrev">Өмнөх бүлэг</button>
+      <button type="button" id="bookNext">Дараагийн бүлэг</button>
+    </div>
+  </div>
+</div>
+<script src="/chrome.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+<script src="/site-app.js"></script>
+</body>
+</html>
