@@ -33,10 +33,11 @@ textarea{min-height:90px}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
 .form-note{min-height:1.2em;color:var(--w5);font-size:14px}
 footer a{color:var(--ink3)}
+footer.footer{max-width:none}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<header><a class="brand" href="/">Buram.mn</a></header>
 <main>
   <p><a href="/">Нүүр</a></p>
   <h1>Шоп</h1>
@@ -44,7 +45,6 @@ footer a{color:var(--ink3)}
   <div class="grid" id="grid"></div>
   <p class="note" id="empty">Удахгүй энд Бурмаагийн сонгосон бүтээгдэхүүн, дэвтэр, дэлгүүрийн холбоосууд орно.</p>
 </main>
-<footer><a href="/">Нүүр</a> · <a href="/yariltsah">Ярилцах</a></footer>
 
 <div class="modal" id="modal" hidden>
   <form id="orderForm">
@@ -64,7 +64,9 @@ footer a{color:var(--ink3)}
   </form>
 </div>
 
+<script src="/chrome.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig = {
@@ -76,7 +78,7 @@ const firebaseConfig = {
   appId: "1:803561902606:web:ec320cc70107cf5488e25f"
 };
 let db = null;
-try { firebase.initializeApp(firebaseConfig); db = firebase.firestore(); } catch (err) { console.warn(err); }
+try { if (!firebase.apps.length) firebase.initializeApp(firebaseConfig); db = firebase.firestore(); } catch (err) { console.warn(err); }
 function esc(s){return String(s||'').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function money(n){return Number(n).toLocaleString('mn-MN') + ' ₮';}
 function safeUrl(url){return /^https?:\/\//i.test(url||'') ? url : '';}

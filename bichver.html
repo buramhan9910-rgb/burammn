@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бичвэрүүд — Buram.mn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<div class="page">
+  <div class="layout">
+    <main>
+      <section id="articles">
+        <div class="sec-label"><h2>Бичвэрүүд</h2></div>
+        <div class="writings-intro">
+          <p>Амьдралын бүхий л асуудлууд, аялал амралтын дурсамж, хэн нэгэнд хэрэг болохоор сонирхолтой түүх, өдрийн тэмдэглэл, өөрийгөө илэрхийлж бас хуваалцаж сурахад бичих ур чадварын гайхамшигийг мэдрэх гээд олон сэдвээр бичсэн бичвэрүүдээ энд хуваалцах болно. Мэдээж зарим нь миний оюуны хөдөлмөрийг үнэлсэн бяцхан төлбөртэй.</p>
+          <p>Бас та өөрийн түүхээ надтай хуваалцан илгээж, би бичиж найруулан бусдад түгээх ч боломжтойг дуулгая.</p>
+          <p>Мэдээж мэргэжлийн ёс зүй, нууцлалын бодлогыг чанд баримтлан ажиллах болно.</p>
+        </div>
+        <div class="cat-filters" id="catFilters">
+          <button type="button" class="on" data-cat="">Бүгд</button>
+          <button type="button" data-cat="Амьдралын түүх">Амьдралын түүх</button>
+          <button type="button" data-cat="Өдрийн тэмдэглэл">Өдрийн тэмдэглэл</button>
+          <button type="button" data-cat="Аяллын тэмдэглэл">Аяллын тэмдэглэл</button>
+          <button type="button" data-cat="Бичих тухай">Бичих тухай</button>
+          <button type="button" data-cat="Уншигчдын түүх">Уншигчдын түүх</button>
+        </div>
+        <p class="quiet-note" id="articlesEmpty">Шинэ бичвэр энд гарна. Одоогоор нийтлэл алга.</p>
+        <div class="card-grid is-hidden" id="cardGrid"></div>
+        <div id="artListBlock" class="is-hidden">
+          <div class="sec-label"><h2>Бусад бичвэр</h2></div>
+          <div class="art-list" id="artList"></div>
+        </div>
+      </section>
+    </main>
+    <aside class="sidebar">
+      <form class="s-sub" id="subForm" onsubmit="return false">
+        <h3>Шинэ бичвэр гарахад хэлье</h3>
+        <p>Имэйл хаягаа үлдээгээрэй. Нийтлэл гарахад эндээс мэдэгдэнэ.</p>
+        <input id="subEmail" type="email" autocomplete="email" placeholder="Имэйл хаяг" aria-label="Имэйл хаяг">
+        <button type="submit" id="subBtn">Захиалах</button>
+        <small>Өөр зүйлд ашиглахгүй.</small>
+      </form>
+    </aside>
+  </div>
+</div>
+<div id="articleModal" role="dialog" aria-modal="true" aria-labelledby="artModalTitle">
+  <div class="art-modal-inner">
+    <button class="art-modal-close" type="button" onclick="closeArticleModal()" aria-label="Хаах">✕</button>
+    <div id="artModalContent"></div>
+  </div>
+</div>
+<script src="/chrome.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+<script src="/site-app.js"></script>
+</body>
+</html>

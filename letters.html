@@ -57,12 +57,11 @@ button.send{background:var(--w5);color:#fff;border:none;border-radius:5px;paddin
 .hp{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .back{color:var(--w4);font-size:14px}
 footer a{color:var(--ink3)}
+footer.footer{max-width:none;margin:0;padding:40px 28px 20px}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="/">Buram.mn</a>
-</header>
 <main>
   <p class="back"><a href="/">Нүүр</a></p>
   <div id="listView">
@@ -105,10 +104,11 @@ footer a{color:var(--ink3)}
     <div class="letter" id="letterCard"></div>
   </article>
 </main>
-<footer><a href="/">Нүүр</a> · <a href="mailto:buramhan9910@gmail.com">buramhan9910@gmail.com</a></footer>
 
+<script src="/chrome.js"></script>
 <script src="/letters-shared.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig = {
@@ -121,7 +121,7 @@ const firebaseConfig = {
 };
 let db = null;
 try {
-  firebase.initializeApp(firebaseConfig);
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   db = firebase.firestore();
 } catch (err) { console.warn(err); }
 
